@@ -35,7 +35,7 @@ def main():
 \author{Engin Dalga and Serkan Ball\i}
 \maketitle
 
-This online supplementary document provides full diagnostic tables referenced as Supplements~S1--S4 in the main manuscript. Every value is generated directly from the archived JSON outputs (\url{https://doi.org/10.5281/zenodo.24711723}) without manual rounding adjustments.
+This online supplementary document provides full diagnostic tables referenced as Supplements~S1--S4 in the main manuscript. Every value is generated directly from the archived JSON outputs (\url{https://doi.org/10.5281/zenodo.24711722}) without manual rounding adjustments.
 """)
 
     # ------------------------------------------------------------------ S1
@@ -197,7 +197,7 @@ Contamination Tolerance & Largest $\pi^*$ with $|\Delta\overline{\mathrm{FAR}}| 
 Synthetic Perturbations & Shape adequacy $\ge 75\%$, strong-shift loss $\ge 75\%$, re-ref recovery $\ge 75\%$ & Adequacy pass (98.1\%); loss pass (87.5\%); re-ref fails (66.7\%, recall) \\
 Phase I/II Monitoring & $\mathrm{ANOS}_0 \ge 4{,}000$, faster than $\mathrm{D}_0 \ge 75\%$, detect drops & First 2 pass (92.7\%); drop detection fails (1/5, $W=50$ discreteness) \\
 \midrule
-Post-hoc / Exploratory & Added during revision (not pre-registered) & MVTec shuffle (S1c), oracle \& clipped WCP (S2c), Phase~I $p$-charts \& $\alpha=0.01$ (S4c) \\
+Post-hoc / Exploratory & Added during revision (not pre-registered) & MVTec shuffle (S1c), oracle \& clipped WCP (S2c), matched-FAR regular-vs-shift control (S2d, registered as 6j before running), Phase~I $p$-charts \& $\alpha=0.01$ (S4c) \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -248,11 +248,12 @@ Category / Summary & DINOv3-HR Off. (\%) & DINOv3-HR Shuf. (\%) & AnomalyDINO Of
 \toprule
 Condition & Oracle@10\% Rec (\%) & $\Phi$ FAR / Rec (\%) & WCP$_{\mathrm{clip}}$ FAR / Rec (\%) & WCP$_{\mathrm{ex}}$ FAR / Rec (\%) & AUROC (\%) \\
 \midrule""")
-        reg = ea["auroc_oracle"]["anomalydino"]["regular"]
-        L.append(f"regular (clean) & {reg['oracle_rec_at_10far']:.1f} & --- & --- & --- & {reg['auroc_pct']:.1f} \\\\")
+        b1 = json.load(open(os.path.join(EXP, "w5", "b1_matched_far_control.json")))["results"]
+        reg = b1["anomalydino|shift_1|M6"]
+        L.append(f"regular (same cells) & {reg['rec_reg']:.1f} & --- & --- & --- & {reg['auc_reg']:.1f} \\\\")
         for tag in ("overexposed", "underexposed", "shift_1", "shift_2", "shift_3"):
             r = ea["ad2_wcp"][f"mvtec_ad2|{tag}|anomalydino|M6"]
-            auc = ea["auroc_oracle"]["anomalydino"][tag]["auroc_pct"]
+            auc = b1[f"anomalydino|{tag}|M6"]["auc_shift"]
             L.append(f"{tag.replace('_', '\\_')} & {r['oracle_rec']:.1f} & {r['S']['far']:.1f} / {r['S']['rec']:.1f} & "
                      f"{r['cap']['far']:.1f} / {r['cap']['rec']:.1f} & {r['ex']['far']:.1f} / {r['ex']['rec']:.1f} & {auc:.1f} \\\\")
         L.append(r"""\midrule
@@ -263,6 +264,19 @@ Condition & Oracle@10\% Rec (\%) & $\Phi$ FAR / Rec (\%) & WCP$_{\mathrm{clip}}$
             L.append(f"{dlab} & --- & {cm['S']['far']:.1f} / {cm['S']['rec']:.1f} & "
                      f"{cm['cap']['far']:.1f} / {cm['cap']['rec']:.1f} & {cm['ex']['far']:.1f} / {cm['ex']['rec']:.1f} & --- \\\\")
         L.append(r"""\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Table S2d (post-hoc, registered before first run as PIPELINE\_SPEC 6j): Recall at Matched 10\% FAR, Regular vs.\ Shifted Lighting in the Same MVTec AD 2 Cells}
+Oracle threshold = 90th percentile of the condition's normal scores in each cell; difference = shifted $-$ regular, paired within cell; 95\% CI by category-cluster bootstrap (2,000 resamples). Subsets $M_{\mathrm{rec}}=4/6$ are the cells used in the recalibration analyses (4 and 2 categories, so CIs are approximate); ``all'' uses every cell with both conditions. Descriptive only.
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Detector & Condition $|$ Subset & Cells & Rec.\ regular & Rec.\ shifted & $\Delta$ Rec.\ [95\% CI] (pp) & AUROC reg.\ / shifted \\
+\midrule
+%%S2D_ROWS%%
+\bottomrule
 \end{tabular}
 \end{center}
 
@@ -294,8 +308,24 @@ Dataset (Stage 4) & $\mathrm{D}_0$ (Lab) & $\mathrm{D}_1$ (Lab 2-s) & Phase I $3
     L.append(r"""\end{document}
 """)
 
+    b1p = os.path.join(EXP, "w5", "b1_matched_far_control.json")
+    rows = []
+    if os.path.exists(b1p):
+        b1r = json.load(open(b1p))["results"]
+        names = {"gate": "Hybrid Gate", "dinov3_hr": "DINOv3-HR", "anomalydino": "AnomalyDINO"}
+        for dk in ("gate", "dinov3_hr", "anomalydino"):
+            for tag in ("shift_1", "shift_2", "shift_3"):
+                for sub in ("M4", "M6", "all"):
+                    key = dk + "|" + tag + "|" + sub
+                    if key not in b1r:
+                        continue
+                    v = b1r[key]
+                    cond = tag.replace("_", "\\_") + " $|$ " + sub
+                    rows.append("%s & %s & %d & %.1f & %.1f & %+.1f [%+.1f, %+.1f] & %.1f / %.1f \\\\" % (
+                        names[dk], cond, v["n_cells"], v["rec_reg"], v["rec_shift"], v["d_rec"],
+                        v["d_rec_ci"][0], v["d_rec_ci"][1], v["auc_reg"], v["auc_shift"]))
     with open(OUT_TEX, "w", encoding="utf-8") as fh:
-        fh.write("\n".join(L))
+        fh.write("\n".join(L).replace("%%S2D_ROWS%%", "\n".join(rows)))
     print("Wrote", OUT_TEX)
 
 

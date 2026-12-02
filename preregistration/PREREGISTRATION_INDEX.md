@@ -14,10 +14,11 @@ Analysis plans and pass/fail criteria were written in `PIPELINE_SPEC.md` (in Tur
 | [`ecf1511`](https://github.com/EngindalgaMaku/clip-dinov3-cascade-anomaly-detection/commit/ecf15115c7d241af12371574394b882da1f7c1b9) | 2026-11-30 13:36 | 6g: prediction-verification consistency, PatchCore on VisA (|D| <= 5 pp) | MVTec excluded (partial PatchCore MVTec results seen earlier). |
 | [`389c81e`](https://github.com/EngindalgaMaku/clip-dinov3-cascade-anomaly-detection/commit/389c81ec0029132b42486f93dd8e20cb55a0de59) | 2026-11-30 17:12 | W4: comparison with PAC (Deng), weighted conformal (fixed threshold), ACI |  |
 | [`59e9a13`](https://github.com/EngindalgaMaku/clip-dinov3-cascade-anomaly-detection/commit/59e9a13294f5f5850786addd1bf035c8e66a3f8f) | 2026-11-30 17:19 | W8: monitoring, ARL0/ARL1, two-sided limits, Phase I/II (Jeffreys prior) |  |
+| [`0d111db`](https://github.com/EngindalgaMaku/clip-dinov3-cascade-anomaly-detection/commit/0d111dbee37f695c8f3d28787c4a1e6549512772) | 2026-12-02 09:46 | 6j (post-hoc, descriptive): recall at matched 10% FAR, regular vs. shifted lighting in the same MVTec AD 2 cells | Registered after the related oracle results had been seen, but before this control was run; reported as post-hoc (Table S2d). |
 
 ## Analyses added after pre-registration (exploratory)
 
-MVTec AD train/test shuffle control; strict target q = 0.99 on KSDD2; matched 10%-FAR oracle recall; pixel-saturation and effective-blur measurements; Phase I plug-in and 3-sigma p-chart baselines; score-space per-point WCP variants (cautionary diagnostic only). These are labelled post-hoc in the paper and supplement.
+MVTec AD train/test shuffle control; strict target q = 0.99 on KSDD2; matched 10%-FAR oracle recall; pixel-saturation and effective-blur measurements; Phase I plug-in and 3-sigma p-chart baselines; matched-FAR regular-vs-shift control (6j, Table S2d); score-space per-point WCP variants (cautionary diagnostic only). These are labelled post-hoc in the paper and supplement.
 
 ## Outcomes that did not meet a pre-registered criterion
 

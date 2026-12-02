@@ -68,17 +68,17 @@ def make_fig1():
     ax.axis("off")
 
     stages = [
-        (0.10, "#E8F1F8", C_BLUE, "Stage 1: Lab Calibration\n& Predictive Uncertainty",
-         "• N = 50 normal images\n• Conformal τ̂ = S_(r)\n• Beta(5,46): [3.3, 19.2]%\n• JCGM 106 guard band"),
-        (2.98, "#E8F6F1", C_GREEN, "Stage 2: Field Transfer\n& Conformity Verification",
-         "• M_ver field normals\n• Beta-Binom. consistency\n• Score shift η vs. FAR\n• Recall: verification-only"),
-        (5.86, "#FDF1E6", C_ORANGE, "Stage 3: Few-Shot Field\nRecalibration & Limits",
-         "• R1–R3, Φ (M_rec=4–20)\n• Unlabeled: π* ≤ 5%\n• Strong shift: recall ceiling\n• Optical limit: clip / blur"),
-        (8.74, "#F6ECF3", C_PURPLE, "Stage 4: Post-Verification\nAlarm-Rate Monitoring",
-         "• Verified Phase I baseline\n• n_I = 500, W = 50\n• Beta-Binom. limits (D2)\n• ANOS₀ tail: 12–31%→1%"),
+        (0.05, "#E8F1F8", C_BLUE, "Stage 1: Lab Calibration\n& Predictive Uncertainty",
+         "• N = 50 normal images\n• Conformal $\\hat{\\tau} = S_{(r)}$\n• Beta(5,46): [3.3, 19.2]%\n• JCGM 106 guard band"),
+        (2.90, "#E8F6F1", C_GREEN, "Stage 2: Field Transfer\n& Conformity Verification",
+         "• $M_{\\mathrm{ver}}$ field normals\n• Beta-Binom. consistency\n• Score shift η vs. FAR\n• Recall: verification-only"),
+        (5.75, "#FDF1E6", C_ORANGE, "Stage 3: Few-Shot Field\nRecalibration & Limits",
+         "• R1–R3, Φ ($M_{\\mathrm{rec}}$ = 4–20)\n• Unlabeled: π* ≤ 5%\n• Strong shift: recall ceiling\n• Optical limit: clip / blur"),
+        (8.60, "#F6ECF3", C_PURPLE, "Stage 4: Post-Verification\nAlarm-Rate Monitoring",
+         "• Verified Phase I baseline\n• $n_{\\mathrm{I}} = 500$, $W = 50$\n• Beta-Binom. limits (D2)\n• ANOS₀ tail: 12–31%→1%"),
     ]
 
-    bw = 2.55
+    bw = 2.72
     for x, fc, ec, title, body in stages:
         box = FancyBboxPatch((x, 0.85), bw, 2.62, boxstyle="round,pad=0.05,rounding_size=0.12",
                              facecolor=fc, edgecolor=ec, linewidth=1.3)
@@ -87,13 +87,13 @@ def make_fig1():
         ax.plot([x + 0.10, x + bw - 0.10], [2.70, 2.70], color=ec, lw=0.8, alpha=0.5)
         ax.text(x + 0.10, 2.54, body, ha="left", va="top", fontsize=6.3, color=C_DARK, linespacing=1.45)
 
-    for x_arr in (2.68, 5.56, 8.44):
-        arr = FancyArrowPatch((x_arr, 2.15), (x_arr + 0.27, 2.15),
+    for x_arr in (2.775, 5.625, 8.475):
+        arr = FancyArrowPatch((x_arr, 2.15), (x_arr + 0.12, 2.15),
                               arrowstyle="-|>,head_length=4.5,head_width=3.2", color=C_DARK, lw=1.3)
         ax.add_patch(arr)
 
-    ax.plot([10.01, 10.01, 1.38], [0.80, 0.42, 0.42], color=C_GRAY, lw=1.1, ls="--")
-    fb_tip = FancyArrowPatch((1.38, 0.42), (1.38, 0.82),
+    ax.plot([9.96, 9.96, 1.41], [0.80, 0.42, 0.42], color=C_GRAY, lw=1.1, ls="--")
+    fb_tip = FancyArrowPatch((1.41, 0.42), (1.41, 0.82),
                              arrowstyle="-|>,head_length=4.5,head_width=3.2", color=C_GRAY, lw=1.1, ls="--")
     ax.add_patch(fb_tip)
     ax.text(5.70, 0.16, "Strong shift (|η| ≥ 1 SD) or Phase II alarm → Re-reference bank / inspect optics & lighting",
@@ -118,8 +118,8 @@ def make_fig2():
     ad_cats = e_mv["detectors"]["anomalydino"]["describe"]["per_category"]
 
     for cats_dict, label, col, mk in [
-        (pc_cats, "PatchCore (WRN-50)", C_BLUE, "o"),
-        (ad_cats, "AnomalyDINO (DINOv2)", C_ORANGE, "s"),
+        (pc_cats, "PatchCore", C_BLUE, "o"),
+        (ad_cats, "AnomalyDINO", C_ORANGE, "s"),
     ]:
         xs = np.array([v["delta_sd"] for v in cats_dict.values()])
         ys = np.array([v["excess_pp"] for v in cats_dict.values()])
@@ -127,21 +127,28 @@ def make_fig2():
         ax1.scatter(xs, ys, color=col, marker=mk, s=34, alpha=0.88, edgecolor="white", lw=0.4,
                     label=f"{label} ($\\rho={rho:.2f}$)")
 
-    # Annotate top MVTec categories for PatchCore (including leather)
-    ann_offsets = {"leather": (-34, -4), "wood": (-12, -12), "grid": (6, -3), "zipper": (6, 4)}
-    for cname, (dx, dy) in ann_offsets.items():
-        if cname in pc_cats:
-            x0, y0 = pc_cats[cname]["delta_sd"], pc_cats[cname]["excess_pp"]
-            ax1.annotate(cname, (x0, y0), xytext=(dx, dy), textcoords="offset points",
-                         fontsize=7.2, fontweight="bold", color=C_DARK,
-                         arrowprops=dict(arrowstyle="-", color=C_GRAY, lw=0.6))
+    # Annotate each detector's three largest clean FAR excesses (selected from the JSON, not hard-coded).
+    # Label positions (data coordinates) are chosen only to avoid overlap; unknown names fall back to an offset.
+    label_pos = {("pc", "leather"): (1.50, 47.0), ("pc", "wood"): (1.00, 46.0), ("pc", "carpet"): (0.42, 22.0),
+                 ("ad", "grid"): (1.25, 55.0), ("ad", "wood"): (0.86, 55.0), ("ad", "leather"): (1.50, 24.0)}
+    for tag, cats_dict, col in [("pc", pc_cats, C_BLUE), ("ad", ad_cats, C_ORANGE)]:
+        top3 = sorted(cats_dict, key=lambda c: -cats_dict[c]["excess_pp"])[:3]
+        for cname in top3:
+            x0, y0 = cats_dict[cname]["delta_sd"], cats_dict[cname]["excess_pp"]
+            xt, yt = label_pos.get((tag, cname), (x0 - 0.25, y0 + 4.0))
+            ax1.annotate(cname, (x0, y0), xytext=(xt, yt), textcoords="data", ha="center", va="center",
+                         fontsize=7.2, fontweight="bold", color=col,
+                         arrowprops=dict(arrowstyle="-", color=C_GRAY, lw=0.6, shrinkA=1, shrinkB=3))
+    ax1.set_ylim(-13, 66)
+    ax1.set_yticks([0, 20, 40])
+    ax1.set_xlim(-0.45, 1.65)
 
     ax1.axhline(0, color=C_DARK, lw=0.9, ls=":")
     ax1.axvline(0, color=C_DARK, lw=0.9, ls=":")
     ax1.set_xlabel("Standardized median score shift $\\eta$ (calibration SD)")
     ax1.set_ylabel("Clean FAR excess\nover 9.80% (pp)")
     ax1.set_title("(a) MVTec AD Category-Level Transfer Bias")
-    ax1.legend(loc="upper left", frameon=True, framealpha=0.92)
+    ax1.legend(loc="upper left", frameon=True, framealpha=0.92, handletextpad=0.3, borderpad=0.35)
 
     # Panel (b): Mean clean FAR excess across 5 detectors (using primary disjoint Gate N=30, target 9.68%)
     w5 = json.load(open(os.path.join(EXP, "w5", "w5_numbers.json")))["part2_installations"]
