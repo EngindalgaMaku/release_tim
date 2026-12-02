@@ -1,0 +1,16 @@
+dataset,category,backbone,layers,n_bank,setup_s,n_test,runtime_s,fps,auroc_img,auroc_pix,vram_mb_peak
+mvtec,bottle,resnext50_32x4d,layer2+layer3,50,56.61,83,3.42,24.269,1.0,0.9835,110.5
+mvtec,cable,resnext50_32x4d,layer2+layer3,50,8.27,150,8.49,17.671,0.9754,0.9829,110.8
+mvtec,capsule,resnext50_32x4d,layer2+layer3,50,8.18,132,7.45,17.713,0.86,0.9872,110.8
+mvtec,carpet,resnext50_32x4d,layer2+layer3,50,8.35,117,6.59,17.757,0.9852,0.9885,110.8
+mvtec,grid,resnext50_32x4d,layer2+layer3,50,7.32,78,2.92,26.711,0.929,0.9665,110.8
+mvtec,hazelnut,resnext50_32x4d,layer2+layer3,50,8.27,110,5.83,18.87,0.9996,0.9895,110.8
+mvtec,leather,resnext50_32x4d,layer2+layer3,50,7.89,124,6.74,18.4,1.0,0.9916,110.8
+mvtec,metal_nut,resnext50_32x4d,layer2+layer3,50,7.19,115,4.03,28.544,0.9863,0.9855,110.8
+mvtec,pill,resnext50_32x4d,layer2+layer3,50,7.37,167,6.92,24.138,0.9152,0.9801,110.8
+mvtec,screw,resnext50_32x4d,layer2+layer3,50,7.5,160,5.99,26.714,0.7758,0.9744,110.8
+mvtec,tile,resnext50_32x4d,layer2+layer3,50,7.79,117,5.52,21.199,1.0,0.9505,110.8
+mvtec,toothbrush,resnext50_32x4d,layer2+layer3,50,8.4,42,2.28,18.432,0.8889,0.9868,110.8
+mvtec,transistor,resnext50_32x4d,layer2+layer3,50,8.19,100,5.83,17.148,0.9971,0.9777,110.8
+mvtec,wood,resnext50_32x4d,layer2+layer3,50,8.35,79,4.73,16.691,0.9825,0.9142,110.8
+mvtec,zipper,resnext50_32x4d,layer2+layer3,50,7.22,151,5.35,28.249,0.9698,0.9778,110.8

@@ -1,0 +1,146 @@
+{
+  "MVTec": {
+    "1-shot": {
+      "n_cats": 15,
+      "n_seeds": 3,
+      "auroc_mean": 96.5209,
+      "auroc_sd": 0.4895,
+      "ap_mean": 98.1512,
+      "ap_sd": 0.3082,
+      "f1_mean": 95.949,
+      "per_seed_auroc": [
+        97.0263,
+        96.0491,
+        96.4874
+      ]
+    },
+    "2-shot": {
+      "n_cats": 15,
+      "n_seeds": 3,
+      "auroc_mean": 96.7347,
+      "auroc_sd": 1.0008,
+      "ap_mean": 98.1104,
+      "ap_sd": 0.7959,
+      "f1_mean": 96.456,
+      "per_seed_auroc": [
+        97.5356,
+        97.0557,
+        95.6128
+      ]
+    },
+    "4-shot": {
+      "n_cats": 15,
+      "n_seeds": 3,
+      "auroc_mean": 97.5576,
+      "auroc_sd": 0.0967,
+      "ap_mean": 98.4471,
+      "ap_sd": 0.3456,
+      "f1_mean": 97.0225,
+      "per_seed_auroc": [
+        97.6692,
+        97.5061,
+        97.4977
+      ]
+    },
+    "8-shot": {
+      "n_cats": 15,
+      "n_seeds": 3,
+      "auroc_mean": 98.0272,
+      "auroc_sd": 0.0983,
+      "ap_mean": 99.0085,
+      "ap_sd": 0.226,
+      "f1_mean": 97.4008,
+      "per_seed_auroc": [
+        98.0532,
+        98.1099,
+        97.9185
+      ]
+    },
+    "16-shot": {
+      "n_cats": 15,
+      "n_seeds": 3,
+      "auroc_mean": 98.2938,
+      "auroc_sd": 0.1303,
+      "ap_mean": 99.2816,
+      "ap_sd": 0.0243,
+      "f1_mean": 97.6791,
+      "per_seed_auroc": [
+        98.4333,
+        98.1751,
+        98.2731
+      ]
+    }
+  },
+  "VisA": {
+    "1-shot": {
+      "n_cats": 12,
+      "n_seeds": 3,
+      "auroc_mean": 85.6398,
+      "auroc_sd": 1.8367,
+      "ap_mean": 86.5945,
+      "ap_sd": 1.6493,
+      "f1_mean": 83.1274,
+      "per_seed_auroc": [
+        86.3791,
+        83.5487,
+        86.9918
+      ]
+    },
+    "2-shot": {
+      "n_cats": 12,
+      "n_seeds": 3,
+      "auroc_mean": 88.2978,
+      "auroc_sd": 2.1213,
+      "ap_mean": 89.2207,
+      "ap_sd": 1.5407,
+      "f1_mean": 84.8278,
+      "per_seed_auroc": [
+        86.1328,
+        88.3879,
+        90.3726
+      ]
+    },
+    "4-shot": {
+      "n_cats": 12,
+      "n_seeds": 3,
+      "auroc_mean": 91.216,
+      "auroc_sd": 0.9396,
+      "ap_mean": 91.7729,
+      "ap_sd": 0.7245,
+      "f1_mean": 87.5104,
+      "per_seed_auroc": [
+        90.1311,
+        91.7481,
+        91.7687
+      ]
+    },
+    "8-shot": {
+      "n_cats": 12,
+      "n_seeds": 3,
+      "auroc_mean": 92.5411,
+      "auroc_sd": 0.1461,
+      "ap_mean": 92.9303,
+      "ap_sd": 0.2662,
+      "f1_mean": 88.6125,
+      "per_seed_auroc": [
+        92.399,
+        92.691,
+        92.5333
+      ]
+    },
+    "16-shot": {
+      "n_cats": 12,
+      "n_seeds": 3,
+      "auroc_mean": 93.7525,
+      "auroc_sd": 0.0642,
+      "ap_mean": 94.2597,
+      "ap_sd": 0.3688,
+      "f1_mean": 89.8891,
+      "per_seed_auroc": [
+        93.6895,
+        93.8178,
+        93.7501
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+dataset,category,backbone,layers,n_bank,setup_s,n_test,runtime_s,fps,auroc_img,auroc_pix,vram_mb_peak
+mvtec,bottle,wide_resnet50_2,layer2+layer3,209,84.72,83,6.06,13.696,1.0,0.9854,366.6
+mvtec,cable,wide_resnet50_2,layer2+layer3,224,101.23,150,13.85,10.828,0.9906,0.9848,384.1
+mvtec,capsule,wide_resnet50_2,layer2+layer3,219,98.21,132,11.61,11.371,0.9896,0.99,378.7
+mvtec,carpet,wide_resnet50_2,layer2+layer3,280,158.05,117,11.72,9.98,0.9864,0.9906,451.3
+mvtec,grid,wide_resnet50_2,layer2+layer3,264,135.69,78,5.9,13.215,0.9908,0.9816,432.1
+mvtec,hazelnut,wide_resnet50_2,layer2+layer3,391,304.45,110,12.4,8.869,1.0,0.9881,584.5
+mvtec,leather,wide_resnet50_2,layer2+layer3,245,119.83,124,10.91,11.365,1.0,0.9921,410.3
+mvtec,metal_nut,wide_resnet50_2,layer2+layer3,220,93.25,115,7.59,15.15,0.9976,0.9868,379.3
+mvtec,pill,wide_resnet50_2,layer2+layer3,267,136.81,167,13.53,12.343,0.9392,0.9806,435.7
+mvtec,screw,wide_resnet50_2,layer2+layer3,320,198.63,160,14.48,11.053,0.9691,0.9897,499.3
+mvtec,tile,wide_resnet50_2,layer2+layer3,230,109.43,117,9.42,12.422,1.0,0.9557,391.3
+mvtec,toothbrush,wide_resnet50_2,layer2+layer3,60,11.77,42,2.66,15.778,0.9167,0.9886,187.2
+mvtec,transistor,wide_resnet50_2,layer2+layer3,213,98.19,100,9.2,10.872,0.9942,0.9724,371.1
+mvtec,wood,wide_resnet50_2,layer2+layer3,247,126.02,79,7.63,10.359,0.9851,0.9307,411.7
+mvtec,zipper,wide_resnet50_2,layer2+layer3,240,112.43,151,10.7,14.11,0.9756,0.9813,403.3

@@ -1,0 +1,16 @@
+dataset,category,method,backbone,layers,n_bank,setup_s,n_test,runtime_s,fps,auroc_img,auroc_pix,vram_mb_peak
+mvtec,bottle,padim,resnet18,layer1+layer2+layer3,50,2.74,83,2.12,39.185,0.9976,0.9793,193.7
+mvtec,cable,padim,resnet18,layer1+layer2+layer3,50,3.06,150,6.18,24.281,0.7369,0.9516,194.3
+mvtec,capsule,padim,resnet18,layer1+layer2+layer3,50,2.91,132,5.19,25.457,0.7423,0.9804,194.3
+mvtec,carpet,padim,resnet18,layer1+layer2+layer3,50,3.06,117,4.94,23.669,0.9751,0.9883,194.3
+mvtec,grid,padim,resnet18,layer1+layer2+layer3,50,2.26,78,1.65,47.185,0.7978,0.8497,194.3
+mvtec,hazelnut,padim,resnet18,layer1+layer2+layer3,50,2.82,110,4.16,26.415,0.8761,0.9785,194.3
+mvtec,leather,padim,resnet18,layer1+layer2+layer3,50,3.03,124,4.76,26.029,0.9993,0.99,194.3
+mvtec,metal_nut,padim,resnet18,layer1+layer2+layer3,50,2.58,115,2.4,47.933,0.9467,0.9554,194.3
+mvtec,pill,padim,resnet18,layer1+layer2+layer3,50,2.36,167,4.43,37.714,0.7384,0.9533,194.3
+mvtec,screw,padim,resnet18,layer1+layer2+layer3,50,2.32,160,3.51,45.575,0.5647,0.9588,194.3
+mvtec,tile,padim,resnet18,layer1+layer2+layer3,50,2.66,117,3.59,32.615,0.9318,0.8875,194.3
+mvtec,toothbrush,padim,resnet18,layer1+layer2+layer3,50,2.91,42,1.52,27.597,0.9,0.9893,194.3
+mvtec,transistor,padim,resnet18,layer1+layer2+layer3,50,3.05,100,4.06,24.66,0.9287,0.9689,194.3
+mvtec,wood,padim,resnet18,layer1+layer2+layer3,50,3.04,79,4.02,19.676,0.9825,0.941,194.3
+mvtec,zipper,padim,resnet18,layer1+layer2+layer3,50,2.49,151,3.55,42.578,0.8632,0.9687,194.3
