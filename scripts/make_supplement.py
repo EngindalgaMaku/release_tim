@@ -81,7 +81,7 @@ Category & Gate (LOO) & DINOv3-HR & AnomalyDINO & PaDiM & PatchCore \\
     L.append(r"""\bottomrule
 \end{tabular}
 \\[2pt]
-{\footnotesize All five columns follow the primary Table~III run (for AnomalyDINO, mean clean FAR 15.74\%; cf.\ standalone paired shuffle re-run in Table~S1c).}
+{\footnotesize The DINOv3-HR, AnomalyDINO, PaDiM and PatchCore columns follow the primary Table~III run (for AnomalyDINO, mean clean FAR 15.74\%; cf.\ standalone paired shuffle re-run in Table~S1c). The Hybrid Gate column is the LOO variant ($N_{\mathrm{cal}}=50$, nominal 9.80\%), not the disjoint variant of Table~III.}
 \end{center}
 """)
 
@@ -134,6 +134,7 @@ Dataset $|$ Detector & Streams & ACI FAR (\%) & $\mathrm{R}_0$ FAR (\%) & ACI RM
     L.append(r"""\section*{Supplement S3: Controlled Synthetic Perturbations (Re-Referencing Q3 Cells) and Physical Mechanisms}
 
 \subsection*{Table S3a: All 18 Arm-2 Re-Referencing Cells (VisA and KSDD2)}
+The perturbation experiments use seeds 0--4 only, so the clean FAR here differs from the 20-seed values of Table~III (e.g., KSDD2 DINOv3-HR 6.3\% vs.\ 9.40\%). Equal re-referenced FAR values in different cells are coincidences of the alarm counts (e.g., 420 of 4,470 normals for both DINOv3-HR and AnomalyDINO under KSDD2 blur~2).
 \begin{center}
 \small
 \begin{tabular}{@{}lllrrrr@{}}
@@ -292,7 +293,7 @@ Dataset (Stage 4) & $\mathrm{D}_0$ (Lab) & $\mathrm{D}_1$ (Lab 2-s) & Phase I $3
             L.append(f"{dlab} & {ic['D0']['short_pct']:.1f}\\% & {ic['D1']['short_pct']:.1f}\\% & "
                      f"{ic['D_3sig']['short_pct']:.1f}\\% & {ic['D_plug']['short_pct']:.1f}\\% & {ic['D2']['short_pct']:.1f}\\% \\\\")
         L.append(r"""\midrule
-\multicolumn{6}{@{}l@{}}{\textit{Empirical KSDD2 at $q=0.99$ ($\alpha=0.01$, $N_{\mathrm{cal}}=100$ / $300$, 200 resampled splits; theoretical $P(>2\%)=13.3\%$, $P(>3\%)=0.6\%$):}} \\
+\multicolumn{6}{@{}l@{}}{\textit{Empirical KSDD2 at $q=0.99$ ($\alpha=0.01$, $N_{\mathrm{cal}}=100$ / $300$, 200 resampled splits; Beta-Binomial prediction $P(>2\%)=14.7\%$ at $N=100$, $P(>3\%)=1.6\%$ at $N=300$):}} \\
 """)
         for dk, dlab in (("gate", "Hybrid Gate"), ("dinov3_hr", "DINOv3-HR"), ("anomalydino", "AnomalyDINO"), ("padim", "PaDiM"), ("patchcore", "PatchCore")):
             n100, n300 = ec[dk]["N100"], ec[dk]["N300"]
@@ -301,7 +302,7 @@ Dataset (Stage 4) & $\mathrm{D}_0$ (Lab) & $\mathrm{D}_1$ (Lab 2-s) & Phase I $3
         L.append(r"""\bottomrule
 \end{tabular}
 \\[2pt]
-{\footnotesize KSDD2 $\alpha=0.01$ splits are resampled from the 894 clean test normals (non-independent across draws; per-split FAR SE $\approx \pm 0.33$~pp).}
+{\footnotesize Stage 4 rows are the post-hoc identical-draw run; in the pre-registered run (W8), the $\mathrm{D}_2$ share is 1.1/1.2/1.2/1.3\% (VisA/KSDD2/MVTec AD/MVTec AD 2). KSDD2 $\alpha=0.01$ splits are resampled from the 894 clean test normals, i.e., calibration and evaluation are exchangeable by construction (non-independent across draws; per-split FAR SE $\approx \pm 0.33$~pp). Beta-Binomial predictions use the evaluation size $894-N$.}
 \end{center}
 """)
 
