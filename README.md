@@ -6,7 +6,7 @@ Code and aggregated results for the manuscript *Metrological Characterization, F
 - `scripts/` - score extraction (GPU) and all analyses (CPU). Detector scoring: `run_cascade_final.py` (hybrid gate, DINOv3-HR), `run_cascade_ad_stage2.py` (AnomalyDINO, official code required), `run_g3_detectors.py` (PaDiM, PatchCore via anomalib 2.7.1), `run_g1_gate_disjoint.py`, `run_g2_family.py` + `perturb.py` (controlled perturbations), `run_mvtec_shuffle_control.py`.
 - `results/` - aggregated JSON outputs behind every table and figure.
 - `preregistration/` - the analysis plan with pass/fail criteria (`PIPELINE_SPEC.md`) and an index of the commits that registered each analysis before it was run (`PREREGISTRATION_INDEX.md`).
-- Per-image score files (`*.npz`, about 40 MB) are archived on Zenodo (see the DOI in the paper); unzip them into `scripts/experiments/` to rerun every analysis without a GPU.
+- Per-image score files (`release_tim_scores.zip`, 21 MB, 6,114 files) are archived on Zenodo: https://doi.org/10.5281/zenodo.24711722. Unzip them into `scripts/experiments/` to rerun every analysis without a GPU.
 
 ## Data
 MVTec AD, VisA (official 1-class split), KolektorSDD2 and MVTec AD 2 are downloaded from their official sources. Set `AD_DATA_ROOT` to the folder that contains them (layout in `scripts/ad_datasets.py`). AnomalyDINO: set `ANOMALYDINO_DIR` to a clone of the official repository.
