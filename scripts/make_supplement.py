@@ -20,6 +20,28 @@ def tex_esc(s):
 DAG = "$^{\\dagger}$"
 
 
+def reorder(tex):
+    """Puts every 'Table Sxy' block under its section 'Supplement Sx', tables sorted by letter (generation order varies)."""
+    import re
+    i = tex.index("\\section*{Supplement S1")
+    head, rest = tex[:i], tex[i:]
+    body, tail = rest.rsplit("\\end{document}", 1)
+    secs = {}
+    for part in re.split(r"(?=\\section\*\{Supplement S\d|\\subsection\*\{Table S\d[a-z])", body):
+        if not part.strip():
+            continue
+        m = re.match(r"\\section\*\{Supplement (S\d)", part)
+        if m:
+            secs.setdefault(m.group(1), {"head": "", "subs": []})["head"] = part
+            continue
+        m = re.match(r"\\subsection\*\{Table (S\d)([a-z])", part)
+        secs.setdefault(m.group(1), {"head": "", "subs": []})["subs"].append((m.group(2), part))
+    out = head
+    for k in sorted(secs):
+        out += secs[k]["head"] + "".join(p for _, p in sorted(secs[k]["subs"], key=lambda t: t[0]))
+    return out + "\\end{document}" + tail
+
+
 def main():
     w5 = json.load(open(os.path.join(EXP, "w5", "w5_numbers.json")))
     e_mv = json.load(open(os.path.join(EXP, "transfer_bias_e24", "e24_mvtec.json")))
@@ -49,7 +71,7 @@ This online supplementary document provides full diagnostic tables referenced as
 """)
 
     # ------------------------------------------------------------------ S1
-    L.append(r"""\section*{Supplement S1: Verification Wilson Intervals and MVTec AD 15-Category Transfer Bias}
+    L.append(r"""\section*{Supplement S1: Verification Uncertainty, Transfer Bias, and Station Acceptance}
 
 \subsection*{Table S1a: Verification Standard Uncertainty and 95\% Wilson Half-Widths}
 \begin{center}
@@ -223,10 +245,11 @@ Dataset $|$ Detector & Rule & $M_{\mathrm{rec}}$ & $k=1$ & $k=2$ & $k=3$ \\
 """)
 
     # ------------------------------------------------------------------ S4
-    L.append(r"""\section*{Supplement S4: Hardware Latency Note and Pre-Registration Summary}
+    L.append(r"""\section*{Supplement S4: Latency, Pre-Registration Summary, Monitoring Baselines, and Detector Checks}
 \subsection*{Table S4a: Component-Level Inference Latency (RTX 4060 Laptop 8 GB, 3 Repeats, ms/image)}
 \begin{center}
 \small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llrrrrrr@{}}
 \toprule
 Dataset & VLM Backbone & Read (ms) & VLM (ms) & LR-DINO (ms) & HR-DINO (ms) & DINO-only FPS & Dense VLM+HR FPS \\
@@ -248,12 +271,12 @@ LOO vs.\ Disjoint Calibration & Equivalence within $\pm 2$~pp & AnomalyDINO: pas
 Spread Consistency & Non-circular A/B ratio $\in [0.80, 1.25]$, CI $\ni 1$ & 9/12 pass (MVTec bias + KSDD2 ADINO negative bias) \\
 PatchCore VisA Consistency & Out-of-sample $|D| \le 5$~pp & Pass ($D = -2.92$~pp; CI $[-10.3, +5.4]$~pp) \\
 Automated Selector $\Phi$ & No-shift RMSE $\ge 75\%$, recall $\ge -2$~pp, alert $\le 5\%$; $M_{\mathrm{rec}}=4$ alert $\ge 80\%$ & First 3 pass (all 5 detectors); $M_{\mathrm{rec}}=4$ strong-shift alert fails \\
-Baseline Comparison & RMSE(WCP) $-$ RMSE($\Phi$) CI $<0$ in $\ge 50\%$ & Comparable (fixed 21.7\%, exact 25.0\% vs.\ $\Phi$ 41.7\%) \\
-Contamination Tolerance & Largest $\pi^*$ with $|\Delta\overline{\mathrm{FAR}}| \le 2$, $\Delta\overline{\mathrm{Rec}} \ge -2$~pp & $\mathrm{R}_1$: 5--10\%; $\Phi$: 5\% (16/18); $\mathrm{R}_3$: 0--1\% \\
-Synthetic Perturbations & Shape adequacy $\ge 75\%$, strong-shift loss $\ge 75\%$, re-ref recovery $\ge 75\%$ & Adequacy pass (98.1\%); loss pass (87.5\%); re-ref fails (66.7\%, recall) \\
-Phase I/II Monitoring & $\mathrm{ANOS}_0 \ge 4{,}000$, faster than $\mathrm{D}_0 \ge 75\%$, detect drops & First 2 pass (92.7\%); drop detection fails (1/5, $W=50$ discreteness) \\
+Baseline Comparison & RMSE(WCP) $-$ RMSE($\Phi$) CI $<0$ in $\ge 50\%$ & Comparable (fixed 21.7\%, exact 25.0\% vs.\ $\Phi$ 40.0\%; disjoint Gate) \\
+Contamination Tolerance & Largest $\pi^*$ with $|\Delta\overline{\mathrm{FAR}}| \le 2$, $\Delta\overline{\mathrm{Rec}} \ge -2$~pp & $\mathrm{R}_1$: 5--10\%; $\Phi$: 5\% (14/18); $\mathrm{R}_3$: 0--1\% \\
+Synthetic Perturbations & Shape adequacy $\ge 75\%$, strong-shift loss $\ge 75\%$, re-ref recovery $\ge 75\%$ & Adequacy pass (98.1\%); loss pass (75.0\%); re-ref fails (66.7\%, recall) \\
+Phase I/II Monitoring & $\mathrm{ANOS}_0 \ge 4{,}000$, faster than $\mathrm{D}_0 \ge 75\%$, detect drops & First 2 pass (100\% at nominal settings, not $\mathrm{ANOS}_0$-matched; see S4f); drop detection fails (1/5, $W=50$ discreteness) \\
 \midrule
-Post-hoc / Exploratory & Added during revision (not pre-registered) & MVTec shuffle (S1c), oracle \& clipped WCP (S2c), matched-FAR regular-vs-shift control (S2d, registered as 6j before running), fixed-$k$ contamination (S3c, registered as 6k before running), station acceptance rule (S1d--S1e, registered as 6l before running), Phase~I $p$-charts \& $\alpha=0.01$ (S4c) \\
+Post-hoc / Exploratory & Added during revision (not pre-registered) & MVTec shuffle (S1c), oracle \& clipped WCP (S2c), matched-FAR regular-vs-shift control (S2d, registered as 6j before running), fixed-$k$ contamination (S3c, registered as 6k before running), station acceptance rule (S1d--S1e, 6l), Phase~I $p$-charts \& $\alpha=0.01$ (S4c), disjoint-Gate re-runs of Stages 3--4 (S4d, 6m/6n), detector AUROC (S4e, 6o), charts at matched $\mathrm{ANOS}_0$ (S4f, 6p); 6j--6p were registered before running \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -351,7 +374,7 @@ Dataset (Stage 4) & $\mathrm{D}_0$ (Lab) & $\mathrm{D}_1$ (Lab 2-s) & Phase I $3
             L.append(f"{dlab} & {ic['D0']['short_pct']:.1f}\\% & {ic['D1']['short_pct']:.1f}\\% & "
                      f"{ic['D_3sig']['short_pct']:.1f}\\% & {ic['D_plug']['short_pct']:.1f}\\% & {ic['D2']['short_pct']:.1f}\\% \\\\")
         L.append(r"""\midrule
-\multicolumn{6}{@{}l@{}}{\textit{Empirical KSDD2 at $q=0.99$ ($\alpha=0.01$, $N_{\mathrm{cal}}=100$ / $300$, 200 resampled splits; Beta-Binomial prediction $P(>2\%)=14.7\%$ at $N=100$, $P(>3\%)=1.6\%$ at $N=300$):}} \\
+\multicolumn{6}{@{}l@{}}{\textit{Empirical KSDD2 check at $q=0.99$ (mean FAR and share above $L$; see note):}} \\
 """)
         for dk, dlab in (("gate", "Hybrid Gate"), ("dinov3_hr", "DINOv3-HR"), ("anomalydino", "AnomalyDINO"), ("padim", "PaDiM"), ("patchcore", "PatchCore")):
             n100, n300 = ec[dk]["N100"], ec[dk]["N300"]
@@ -360,7 +383,7 @@ Dataset (Stage 4) & $\mathrm{D}_0$ (Lab) & $\mathrm{D}_1$ (Lab 2-s) & Phase I $3
         L.append(r"""\bottomrule
 \end{tabular}
 \\[2pt]
-{\footnotesize Stage 4 rows are the post-hoc identical-draw run; VisA, KSDD2 and MVTec AD rows use Hybrid Gate with disjoint calibration and per-detector $\mathrm{D}_0$/$\mathrm{D}_1$ limits (PIPELINE\_SPEC 6n), MVTec AD 2 uses LOO Gate. In the pre-registered W8 run with disjoint Gate (6m, per-detector evaluation), the $\mathrm{D}_2$ share is 1.1/1.0/1.2/1.3\% (VisA/KSDD2/MVTec AD/MVTec AD 2). The $\alpha=0.01$ rows use LOO z-normalization for Hybrid Gate. KSDD2 $\alpha=0.01$ splits are resampled from the 894 clean test normals, i.e., calibration and evaluation are exchangeable by construction (non-independent across draws; per-split FAR SE $\approx \pm 0.33$~pp). Beta-Binomial predictions use the evaluation size $894-N$.}
+{\footnotesize Stage 4 rows are the post-hoc identical-draw run; VisA, KSDD2 and MVTec AD rows use Hybrid Gate with disjoint calibration and per-detector $\mathrm{D}_0$/$\mathrm{D}_1$ limits (PIPELINE\_SPEC 6n), MVTec AD 2 uses LOO Gate. In the pre-registered W8 run with disjoint Gate (6m, per-detector evaluation), the $\mathrm{D}_2$ share is 1.1/1.0/1.2/1.3\% (VisA/KSDD2/MVTec AD/MVTec AD 2). The $\alpha=0.01$ rows ($N_{\mathrm{cal}}=100$ / $300$, 200 resampled splits) compare with the Beta-Binomial predictions $P(>2\%)=14.7\%$ at $N=100$ and $P(>3\%)=1.6\%$ at $N=300$; they use LOO z-normalization for Hybrid Gate. KSDD2 $\alpha=0.01$ splits are resampled from the 894 clean test normals, i.e., calibration and evaluation are exchangeable by construction (non-independent across draws; per-split FAR SE $\approx \pm 0.33$~pp). Beta-Binomial predictions use the evaluation size $894-N$.}
 \end{center}
 """)
 
@@ -570,7 +593,7 @@ Dataset & $\mathrm{D}_0$ (lab) & Phase I $3\sigma$ & Phase I plug-in Binom. & $\
                         names[dk], cond, v["n_cells"], v["rec_reg"], v["rec_shift"], v["d_rec"],
                         v["d_rec_ci"][0], v["d_rec_ci"][1], v["auc_reg"], v["auc_shift"]))
     with open(OUT_TEX, "w", encoding="utf-8") as fh:
-        fh.write("\n".join(L).replace("%%S2D_ROWS%%", "\n".join(rows)))
+        fh.write(reorder("\n".join(L).replace("%%S2D_ROWS%%", "\n".join(rows))))
     print("Wrote", OUT_TEX)
 
 
