@@ -525,6 +525,31 @@ Method and setting & Reproduced & Published & Ours (Table above) \\
 \end{center}
 """)
 
+    # ------------------------------------------------------------------ S4f (6p: matched median ANOS0)
+    mt = dj("matched_anos0_6p.json")
+    if mt:
+        L.append(r"""\subsection*{Table S4f: Stage 4 Charts at Matched Median In-Control ANOS$_0$ (PIPELINE\_SPEC 6p)}
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Dataset & $\mathrm{D}_0$ (lab) & Phase I $3\sigma$ & Phase I plug-in Binom. & $\mathrm{D}_2$ (Beta-Binom.) \\
+\midrule""")
+        for ds, lab in (("visa", "VisA"), ("ksdd2", "KSDD2"), ("mvtec", "MVTec AD"), ("mvtec_ad2", "MVTec AD 2")):
+            c = mt["datasets"][ds]["charts"]
+            L.append(lab + " & " + " & ".join("%.1f\\%% (%s)" % (c[m]["short_pct"], "{:,.0f}".format(c[m]["median_ANOS0"]).replace(",", "{,}"))
+                                              for m in ("D0", "D_3sig", "D_plug", "D2")) + " \\\\")
+        gs = mt["groups_summary"]
+        L.append(r"\midrule")
+        L.append("Median $\\mathrm{ANOS}_1$, %d shift groups & %s \\\\" % (gs["n_groups"], " & ".join("%.0f" % gs["median_ANOS1"][m] for m in ("D0", "D_3sig", "D_plug", "D2"))))
+        L.append("Groups with $\\mathrm{D}_2$ at least as fast & %s & --- \\\\" % " & ".join("%.0f\\%%" % gs["pct_D2_le"][m] for m in ("D0", "D_3sig", "D_plug")))
+        L.append(r"""\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize Entries: share of stations with $\mathrm{ANOS}_0 < 2{,}500$ images (achieved median $\mathrm{ANOS}_0$ in parentheses). Each chart's single parameter ($\delta$ or the $3\sigma$ multiplier $k$) is tuned per dataset to the smallest median $\mathrm{ANOS}_0 \ge 5{,}000$ images on a fixed grid; achieved medians differ because the window count is discrete. Stations: W8 cells $\times$ 200 Phase~I draws ($n_{\mathrm{I}} = 500$), shared by all Phase~I charts. Hybrid Gate: disjoint calibration on VisA, KSDD2 and MVTec AD ($\mathrm{D}_0$ with $N = 30$), LOO on MVTec AD 2. Shift groups: $|\text{mean }\Delta f| \ge 5$~pp.}
+\end{center}
+""")
+
     L.append(r"""\end{document}
 """)
 

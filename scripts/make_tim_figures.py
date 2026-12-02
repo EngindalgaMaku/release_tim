@@ -83,7 +83,7 @@ def make_fig1():
         (5.75, "#FDF1E6", C_ORANGE, "Stage 3: Few-Shot Field\nRecalibration & Limits",
          "• R1–R3, Φ ($M_{\\mathrm{rec}}$ = 4–20)\n• Unlabeled: π* ≤ 5%\n• Strong shift: recall ceiling\n• Optical limit: clip / blur"),
         (8.60, "#F6ECF3", C_PURPLE, "Stage 4: Post-Verification\nAlarm-Rate Monitoring",
-         "• Verified Phase I baseline\n• $n_{\\mathrm{I}} = 500$, $W = 50$\n• Beta-Binom. limits (D2)\n• ANOS₀ tail: 7–31%→1%"),
+         "• Verified Phase I baseline\n• $n_{\\mathrm{I}} = 500$, $W = 50$\n• Phase I limits (D2)\n• Short-run share: 8–11%"),
     ]
 
     bw = 2.72
@@ -394,7 +394,10 @@ def make_fig6():
     w = 0.20
 
     pc = dj_json("pchart_6n.json")             # 6n: VisA/KSDD2/MVTec AD with disjoint Gate; MVTec AD 2 from exp_b
+    mt = dj_json("matched_anos0_6p.json")      # 6p: all charts at matched median ANOS0 (preferred when present)
     def ic(d, m):
+        if mt:
+            return mt["datasets"][d]["charts"][m]["short_pct"]
         if pc and d in pc["DJ"]:
             return pc["DJ"][d]["pooled"][m]["short_pct"]
         return ext_b[d]["in_control"][m]["short_pct"]
@@ -414,9 +417,9 @@ def make_fig6():
     ax1.set_xticks(x)
     ax1.set_xticklabels(dlabs, fontsize=7.6)
     ax1.set_ylabel("Stations with\n$\\mathrm{ANOS}_0 < 2500$ (%)")
-    ax1.set_ylim(0, 48)
-    ax1.set_yticks([0, 10, 20, 30, 40])
-    ax1.set_title("(a) In-Control False-Alarm Tail Collapse")
+    ax1.set_ylim(0, 80 if mt else 48)
+    ax1.set_yticks([0, 20, 40, 60] if mt else [0, 10, 20, 30, 40])
+    ax1.set_title("(a) Short In-Control Runs at Matched ANOS$_0$" if mt else "(a) In-Control False-Alarm Tail Collapse")
     ax1.legend(loc="upper center", ncol=2, frameon=True, framealpha=0.92, fontsize=6.2, columnspacing=0.8)
 
     # Panel (b): ANOS1 comparison D0 vs D2 across all 41 shift groups (|df| >= 5 pp), capped at 1e5 for display
@@ -425,6 +428,9 @@ def make_fig6():
     n_tot, n_cap = 0, 0
     sp = dj_json("w8_split.json")             # 6m: per-detector W8 with disjoint Gate (VisA, KSDD2, MVTec AD)
     def groups(d):
+        if mt:
+            return [{"mean_df_pp": g["mean_df_pp"], "median_ARL1_D0": g["D0"], "median_ARL1_D2": g["D2"]}
+                    for g in mt["datasets"][d]["groups"]]
         if sp and d in sp["DJ"]:
             p = sp["DJ"][d]["primary"]
             return list(p["gate"]["groups"].values()) + list(p["others"]["groups"].values())
@@ -458,7 +464,7 @@ def make_fig6():
     ax2.set_yticklabels(["$10^2$", "$10^3$", "$10^4$", "$\\geq 10^5$"])
     ax2.set_xlabel("Lab-only D0 median $\\mathrm{ANOS}_1$ (images)")
     ax2.set_ylabel("Phase I/II D2\nmedian $\\mathrm{ANOS}_1$")
-    ax2.set_title(f"(b) Detection Speed ({n_tot} groups, {100 * n_fast / n_tot:.1f}% D2 $\\leq$ D0)")
+    ax2.set_title(f"(b) Detection Speed ({n_tot} groups, {100 * n_fast / n_tot:.0f}% D2 $\\leq$ D0)")
     ax2.legend(loc="upper left", frameon=True, framealpha=0.92, fontsize=6.2)
 
     fig.tight_layout()
