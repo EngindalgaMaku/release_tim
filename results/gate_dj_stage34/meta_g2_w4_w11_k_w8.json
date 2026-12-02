@@ -1,0 +1,9 @@
+{
+ "design": "PIPELINE_SPEC 6m",
+ "target_far": 9.67741935483871,
+ "n_cal": 30,
+ "steps": "g2,w4,w11,k,w8",
+ "patched_files": 7420,
+ "ref_files_untouched": 585,
+ "missing_disjoint": []
+}
