@@ -24,7 +24,7 @@ MVTec AD, VisA (official 1-class split), KolektorSDD2 and MVTec AD 2 are downloa
 | Matched-FAR regular-vs-shift control (post-hoc, registered as 6j, Table S2d) | `run_b1_matched_far_control.py` |
 | Station acceptance rule (post-hoc, registered as 6l, Tables II, S1d, S1e) | `run_acceptance_rule.py` |
 | Stage 3-4 with disjoint Hybrid Gate (6m, 6n; Table S4d) | `run_gate_dj_stage34.py`, `run_gate_dj_w8_split.py`, `run_gate_dj_pchart.py` |
-| Detector AUROC vs published (6o, Table S4e) | `run_auroc_table.py` |
+| Detector AUROC vs published (6o, Table S4e) | `run_auroc_table.py`; published-protocol reproductions: AnomalyDINO with the authors' code (github.com/dammsi/AnomalyDINO; `run_anomalydino.py --shots 1 2 4 8 16 --num_seeds 3 --preprocess agnostic --faiss_on_cpu`, DINOv2 ViT-S/14 at 448 px; VisA official 1cls split via `prepare_visa_1cls.py`), PaDiM and PatchCore with `run_padim_anomalib.py`, `run_patchcore_anomalib.py` (anomalib 2.7.1) |
 | Monitoring | `analyze_w8_monitoring.py`, `run_extra_experiments.py` |
 | Figures / supplement tables | `make_tim_figures.py`, `make_supplement.py` |
 
