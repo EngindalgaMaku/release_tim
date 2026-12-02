@@ -167,6 +167,40 @@ Dataset & Med.\ $H \times W$ & Sat.\ Clean & Sat.\ g1.25 & Sat.\ g1.5 & Sat.\ $\
 \end{center}
 """)
 
+    # ------------------------------------------------------------------ S3c (post-hoc, 6k)
+    kp = os.path.join(EXP, "w11_contamination", "k_contamination.json")
+    if os.path.exists(kp):
+        kc = json.load(open(kp))["results"]
+        L.append(r"""\subsection*{Table S3c (post-hoc, registered before first run as PIPELINE\_SPEC 6k): Exactly $k$ Defective Items in the Field Sample $V$}
+Mean $\Delta$FAR / $\Delta$Recall (pp) relative to $k=0$ (paired within split); $^{*}$: tolerated ($\Delta$FAR CI within $\pm 2$~pp and $\Delta$Recall CI lower bound $\ge -2$~pp); in parentheses: share of installations losing $>5$~pp recall. Hybrid Gate is the LOO variant.
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}llrlll@{}}
+\toprule
+Dataset $|$ Detector & Rule & $M_{\mathrm{rec}}$ & $k=1$ & $k=2$ & $k=3$ \\
+\midrule""")
+        names = {"gate": "Hybrid Gate", "dinov3_hr": "DINOv3-HR", "anomalydino": "AnomalyDINO"}
+        dsn = {"visa": "VisA", "mvtec": "MVTec AD", "ksdd2": "KSDD2"}
+        for key in sorted(kc):
+            ds, det, mm = key.split("|")
+            for rule in ("R1", "R2", "R3", "S"):
+                if rule not in kc[key]:
+                    continue
+                cellv = []
+                for k in ("1", "2", "3"):
+                    v = kc[key][rule].get(k)
+                    if v is None:
+                        cellv.append("---")
+                        continue
+                    star = "$^{*}$" if v["tolerated"] else ""
+                    cellv.append("%+.1f / %+.1f%s (%.0f\\%%)" % (v["dFAR"], v["dRecall"], star, v["share_recall_loss_gt5"]))
+                rl = "$\\Phi$" if rule == "S" else "$\\mathrm{" + rule + "}$"
+                L.append("%s $|$ %s & %s & %s & %s & %s & %s \\\\" % (dsn[ds], names[det], rl, mm[1:], cellv[0], cellv[1], cellv[2]))
+        L.append(r"""\bottomrule
+\end{tabular}
+\end{center}
+""")
+
     # ------------------------------------------------------------------ S4
     L.append(r"""\section*{Supplement S4: Hardware Latency Note and Pre-Registration Summary}
 \subsection*{Table S4a: Component-Level Inference Latency (RTX 4060 Laptop 8 GB, 3 Repeats, ms/image)}
@@ -198,7 +232,7 @@ Contamination Tolerance & Largest $\pi^*$ with $|\Delta\overline{\mathrm{FAR}}| 
 Synthetic Perturbations & Shape adequacy $\ge 75\%$, strong-shift loss $\ge 75\%$, re-ref recovery $\ge 75\%$ & Adequacy pass (98.1\%); loss pass (87.5\%); re-ref fails (66.7\%, recall) \\
 Phase I/II Monitoring & $\mathrm{ANOS}_0 \ge 4{,}000$, faster than $\mathrm{D}_0 \ge 75\%$, detect drops & First 2 pass (92.7\%); drop detection fails (1/5, $W=50$ discreteness) \\
 \midrule
-Post-hoc / Exploratory & Added during revision (not pre-registered) & MVTec shuffle (S1c), oracle \& clipped WCP (S2c), matched-FAR regular-vs-shift control (S2d, registered as 6j before running), Phase~I $p$-charts \& $\alpha=0.01$ (S4c) \\
+Post-hoc / Exploratory & Added during revision (not pre-registered) & MVTec shuffle (S1c), oracle \& clipped WCP (S2c), matched-FAR regular-vs-shift control (S2d, registered as 6j before running), fixed-$k$ contamination (S3c, registered as 6k before running), Phase~I $p$-charts \& $\alpha=0.01$ (S4c) \\
 \bottomrule
 \end{tabularx}
 \end{center}

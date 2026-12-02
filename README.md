@@ -18,7 +18,7 @@ MVTec AD, VisA (official 1-class split), KolektorSDD2 and MVTec AD 2 are downloa
 | LOO vs disjoint audit | `analyze_g1.py` |
 | Transfer bias, recalibration, selector | `analyze_transfer_bias_e24.py`, `analyze_e24_controls.py`, `analyze_e24_intervals.py`, `analyze_e24_selection_rule.py`, `analyze_e24_g3.py` |
 | Baseline comparison (PAC, WCP, ACI) | `analyze_w4_baselines.py`; diagnostic: `verify_m3_exact_wcp.py` |
-| Contamination | `analyze_w11_contamination.py` |
+| Contamination | `analyze_w11_contamination.py`; fixed-k follow-up (post-hoc, 6k, Table S3c): `run_k_contamination.py` |
 | Controlled perturbations / re-referencing | `analyze_g2.py`, `audit_m2_g2.py` |
 | MVTec AD 2 oracle recall and score-space WCP diagnostics (post-hoc, Table S2c) | `run_extra_experiments.py` |
 | Matched-FAR regular-vs-shift control (post-hoc, registered as 6j, Table S2d) | `run_b1_matched_far_control.py` |
