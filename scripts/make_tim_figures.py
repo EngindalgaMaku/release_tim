@@ -61,6 +61,14 @@ def save(fig, name):
 # ============================================================================
 # FIG 1: Four-Stage Measurement-System Lifecycle Diagram
 # ============================================================================
+DJ = os.path.join(EXP, "gate_dj_stage34")   # 6m/6n: Hybrid Gate with disjoint calibration (VisA, KSDD2, MVTec AD)
+
+
+def dj_json(name):
+    p = os.path.join(DJ, name)
+    return json.load(open(p)) if os.path.exists(p) else None
+
+
 def make_fig1():
     fig, ax = plt.subplots(figsize=(7.16, 1.95))
     ax.set_xlim(0, 11.4)
@@ -75,7 +83,7 @@ def make_fig1():
         (5.75, "#FDF1E6", C_ORANGE, "Stage 3: Few-Shot Field\nRecalibration & Limits",
          "• R1–R3, Φ ($M_{\\mathrm{rec}}$ = 4–20)\n• Unlabeled: π* ≤ 5%\n• Strong shift: recall ceiling\n• Optical limit: clip / blur"),
         (8.60, "#F6ECF3", C_PURPLE, "Stage 4: Post-Verification\nAlarm-Rate Monitoring",
-         "• Verified Phase I baseline\n• $n_{\\mathrm{I}} = 500$, $W = 50$\n• Beta-Binom. limits (D2)\n• ANOS₀ tail: 12–31%→1%"),
+         "• Verified Phase I baseline\n• $n_{\\mathrm{I}} = 500$, $W = 50$\n• Beta-Binom. limits (D2)\n• ANOS₀ tail: 7–31%→1%"),
     ]
 
     bw = 2.72
@@ -185,6 +193,9 @@ def make_fig2():
 # ============================================================================
 def make_fig3():
     w4r = json.load(open(os.path.join(EXP, "w4", "w4_baselines.json")))["results"]
+    w4dj = dj_json("w4__w4_baselines.json")
+    if w4dj:
+        w4r.update(w4dj["results"])            # Gate clean cells: disjoint calibration (6m)
     ext_a = json.load(open(os.path.join(EXP, "w5", "extra_experiments.json")))["exp_a"]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 2.02))
@@ -238,6 +249,9 @@ def make_fig3():
 # ============================================================================
 def make_fig4():
     w11 = json.load(open(os.path.join(EXP, "w11_contamination", "w11_contamination.json")))
+    w11dj = dj_json("w11__w11_contamination.json")
+    if w11dj:
+        w11["results"].update(w11dj["results"])  # Gate cells: disjoint calibration (6m)
     pis = [float(p) for p in w11["pis"]]
     pi_pct = [100 * p for p in pis]
     rules = ["R1", "S", "R2", "R3"]
@@ -379,10 +393,15 @@ def make_fig6():
     x = np.arange(len(dss))
     w = 0.20
 
-    s_d0 = [ext_b[d]["in_control"]["D0"]["short_pct"] for d in dss]
-    s_3s = [ext_b[d]["in_control"]["D_3sig"]["short_pct"] for d in dss]
-    s_pl = [ext_b[d]["in_control"]["D_plug"]["short_pct"] for d in dss]
-    s_d2 = [ext_b[d]["in_control"]["D2"]["short_pct"] for d in dss]
+    pc = dj_json("pchart_6n.json")             # 6n: VisA/KSDD2/MVTec AD with disjoint Gate; MVTec AD 2 from exp_b
+    def ic(d, m):
+        if pc and d in pc["DJ"]:
+            return pc["DJ"][d]["pooled"][m]["short_pct"]
+        return ext_b[d]["in_control"][m]["short_pct"]
+    s_d0 = [ic(d, "D0") for d in dss]
+    s_3s = [ic(d, "D_3sig") for d in dss]
+    s_pl = [ic(d, "D_plug") for d in dss]
+    s_d2 = [ic(d, "D2") for d in dss]
 
     ax1.bar(x - 1.5 * w, s_d0, width=w, color=C_ORANGE, label="D0 (Lab-only)")
     ax1.bar(x - 0.5 * w, s_3s, width=w, color=C_AMBER, label="Phase I $3\\sigma$ $p$-chart")
@@ -404,12 +423,20 @@ def make_fig6():
     CAP = 1e5
     ds_col = {"visa": C_BLUE, "ksdd2": C_GREEN, "mvtec": C_ORANGE, "mvtec_ad2": C_PURPLE}
     n_tot, n_cap = 0, 0
+    sp = dj_json("w8_split.json")             # 6m: per-detector W8 with disjoint Gate (VisA, KSDD2, MVTec AD)
+    def groups(d):
+        if sp and d in sp["DJ"]:
+            p = sp["DJ"][d]["primary"]
+            return list(p["gate"]["groups"].values()) + list(p["others"]["groups"].values())
+        return list(prim[d].get("groups", {}).values())
+    n_fast = 0
     for d, dlab in zip(dss, dlabs):
         xs_d, ys_d = [], []
-        for g in prim[d].get("groups", {}).values():
+        for g in groups(d):
             if abs(g["mean_df_pp"]) >= 5.0:
                 n_tot += 1
                 v0, v2 = g["median_ARL1_D0"], g["median_ARL1_D2"]
+                n_fast += int(v2 <= v0)
                 if v0 > CAP or v2 > CAP:
                     n_cap += 1
                 xs_d.append(min(v0, CAP))
@@ -431,7 +458,7 @@ def make_fig6():
     ax2.set_yticklabels(["$10^2$", "$10^3$", "$10^4$", "$\\geq 10^5$"])
     ax2.set_xlabel("Lab-only D0 median $\\mathrm{ANOS}_1$ (images)")
     ax2.set_ylabel("Phase I/II D2\nmedian $\\mathrm{ANOS}_1$")
-    ax2.set_title(f"(b) Detection Speed ({n_tot} groups, 92.7% D2 $\\leq$ D0)")
+    ax2.set_title(f"(b) Detection Speed ({n_tot} groups, {100 * n_fast / n_tot:.1f}% D2 $\\leq$ D0)")
     ax2.legend(loc="upper left", frameon=True, framealpha=0.92, fontsize=6.2)
 
     fig.tight_layout()

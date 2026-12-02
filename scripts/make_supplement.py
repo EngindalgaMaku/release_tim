@@ -17,6 +17,9 @@ def tex_esc(s):
     return str(s).replace("_", r"\_")
 
 
+DAG = "$^{\\dagger}$"
+
+
 def main():
     w5 = json.load(open(os.path.join(EXP, "w5", "w5_numbers.json")))
     e_mv = json.load(open(os.path.join(EXP, "transfer_bias_e24", "e24_mvtec.json")))
@@ -25,6 +28,13 @@ def main():
     m3 = json.load(open(os.path.join(EXP, "w4", "m3_exact_wcp_audit.json")))["results"]
     g2 = json.load(open(os.path.join(EXP, "g2_family", "g2_analysis.json")))["cells"]
     aud = json.load(open(os.path.join(EXP, "w5", "audit_m2_g2.json")))["g2_resolution_saturation"]
+    DJ = os.path.join(EXP, "gate_dj_stage34")
+    dj = lambda n: json.load(open(os.path.join(DJ, n))) if os.path.exists(os.path.join(DJ, n)) else None
+    w4_loo = json.loads(json.dumps(w4))
+    w4dj = dj("w4__w4_baselines.json")
+    dj_keys = set()
+    if w4dj:                                   # 6m: Hybrid Gate clean cells with disjoint calibration
+        w4["results"].update(w4dj["results"]); w4["aci"].update(w4dj["aci"]); dj_keys = set(w4dj["results"])
 
     L = []
     L.append(r"""\documentclass[journal,onecolumn]{IEEEtran}
@@ -104,15 +114,22 @@ Dataset $|$ Scenario $|$ Detector $|$ $M_{\mathrm{rec}}$ & $\mathrm{R}_0$ (F/R/R
     ds_map = {"visa": "VisA", "mvtec": "MVTec AD", "ksdd2": "KSDD2", "mvtec_ad2_val": "MVTec AD 2"}
     det_map = {"gate": "Hybrid Gate", "dinov3_hr": "DINOv3-HR", "anomalydino": "AnomalyDINO", "padim": "PaDiM", "patchcore": "PatchCore"}
     for key, sm in w4["results"].items():
-        ex = m3[key]
+        if key in dj_keys:
+            ex = {"Wfix": sm["WCP"], "Wex": None}
+        else:
+            ex = m3[key]
         ds_k, sc_k, dt_k, m_k = key.split("|")
         sc_clean = sc_k.replace("shift:", "")
         row_label = f"{ds_map.get(ds_k, ds_k)} $|$ {tex_esc(sc_clean)} $|$ {det_map.get(dt_k, dt_k)} $|$ {m_k[1:]}"
         def fmt(d):
+            if d is None:
+                return "---"
             rc = d["recall"] if d["recall"] is not None else float("nan")
             return f"{d['far']:.1f}/{d['rmse']:.1f}/{rc:.1f}"
-        L.append(f"{row_label} & {fmt(sm['R0'])} & {fmt(sm['S'])} & {fmt(sm['PAC'])} & {fmt(ex['Wfix'])} & {fmt(ex['Wex'])} \\\\")
+        mark = DAG if key in dj_keys else ""
+        L.append(f"{row_label}{mark} & {fmt(sm['R0'])} & {fmt(sm['S'])} & {fmt(sm['PAC'])} & {fmt(ex['Wfix'])} & {fmt(ex['Wex'])} \\\\")
     L.append(r"""\bottomrule
+\multicolumn{6}{@{}p{0.95\linewidth}@{}}{\footnotesize $^{\dagger}$Hybrid Gate with disjoint calibration ($N_{\mathrm{cal}}=30$, RMSE vs.\ 9.68\%; PIPELINE\_SPEC 6m); exact score-space WCP not recomputed. MVTec AD 2 Gate rows: LOO.} \\
 \end{longtable}
 \end{center}
 
@@ -171,8 +188,12 @@ Dataset & Med.\ $H \times W$ & Sat.\ Clean & Sat.\ g1.25 & Sat.\ g1.5 & Sat.\ $\
     kp = os.path.join(EXP, "w11_contamination", "k_contamination.json")
     if os.path.exists(kp):
         kc = json.load(open(kp))["results"]
+        kc_loo = json.loads(json.dumps(kc))
+        kdj = dj("k__k_contamination.json")
+        if kdj:
+            kc.update(kdj["results"])
         L.append(r"""\subsection*{Table S3c (post-hoc, registered before first run as PIPELINE\_SPEC 6k): Exactly $k$ Defective Items in the Field Sample $V$}
-Mean $\Delta$FAR / $\Delta$Recall (pp) relative to $k=0$ (paired within split); $^{*}$: tolerated ($\Delta$FAR CI within $\pm 2$~pp and $\Delta$Recall CI lower bound $\ge -2$~pp); in parentheses: share of installations losing $>5$~pp recall. Hybrid Gate is the LOO variant.
+Mean $\Delta$FAR / $\Delta$Recall (pp) relative to $k=0$ (paired within split); $^{*}$: tolerated ($\Delta$FAR CI within $\pm 2$~pp and $\Delta$Recall CI lower bound $\ge -2$~pp); in parentheses: share of installations losing $>5$~pp recall. Hybrid Gate uses the disjoint calibration (PIPELINE\_SPEC 6m); LOO values are in Table~S4d.
 \begin{center}
 \scriptsize
 \begin{tabular}{@{}llrlll@{}}
@@ -275,6 +296,7 @@ Category / Summary & DINOv3-HR Off. (\%) & DINOv3-HR Shuf. (\%) & AnomalyDINO Of
         ext = json.load(open(ext_path))
         ea = ext["exp_a"]
         eb = ext["exp_b"]
+        pc6n = dj("pchart_6n.json")
         ec = ext["exp_c"]["ksdd2_empirical"]
         L.append(r"""\subsection*{Table S2c (post-hoc): MVTec AD 2 Matched 10\%-FAR Oracle Recall, with Score-Space WCP Variants as Cautionary Diagnostics (AnomalyDINO, $M_{\mathrm{rec}}=6$, Matched Seed)}
 \begin{center}
@@ -324,6 +346,8 @@ Dataset (Stage 4) & $\mathrm{D}_0$ (Lab) & $\mathrm{D}_1$ (Lab 2-s) & Phase I $3
 \midrule""")
         for ds, dlab in (("visa", "VisA"), ("ksdd2", "KSDD2"), ("mvtec", "MVTec AD"), ("mvtec_ad2", "MVTec AD 2")):
             ic = eb[ds]["in_control"]
+            if pc6n and ds in pc6n["DJ"]:
+                ic = pc6n["DJ"][ds]["pooled"]
             L.append(f"{dlab} & {ic['D0']['short_pct']:.1f}\\% & {ic['D1']['short_pct']:.1f}\\% & "
                      f"{ic['D_3sig']['short_pct']:.1f}\\% & {ic['D_plug']['short_pct']:.1f}\\% & {ic['D2']['short_pct']:.1f}\\% \\\\")
         L.append(r"""\midrule
@@ -336,7 +360,7 @@ Dataset (Stage 4) & $\mathrm{D}_0$ (Lab) & $\mathrm{D}_1$ (Lab 2-s) & Phase I $3
         L.append(r"""\bottomrule
 \end{tabular}
 \\[2pt]
-{\footnotesize Stage 4 rows are the post-hoc identical-draw run; in the pre-registered run (W8), the $\mathrm{D}_2$ share is 1.1/1.2/1.2/1.3\% (VisA/KSDD2/MVTec AD/MVTec AD 2). KSDD2 $\alpha=0.01$ splits are resampled from the 894 clean test normals, i.e., calibration and evaluation are exchangeable by construction (non-independent across draws; per-split FAR SE $\approx \pm 0.33$~pp). Beta-Binomial predictions use the evaluation size $894-N$.}
+{\footnotesize Stage 4 rows are the post-hoc identical-draw run; VisA, KSDD2 and MVTec AD rows use Hybrid Gate with disjoint calibration and per-detector $\mathrm{D}_0$/$\mathrm{D}_1$ limits (PIPELINE\_SPEC 6n), MVTec AD 2 uses LOO Gate. In the pre-registered W8 run with disjoint Gate (6m, per-detector evaluation), the $\mathrm{D}_2$ share is 1.1/1.0/1.2/1.3\% (VisA/KSDD2/MVTec AD/MVTec AD 2). The $\alpha=0.01$ rows use LOO z-normalization for Hybrid Gate. KSDD2 $\alpha=0.01$ splits are resampled from the 894 clean test normals, i.e., calibration and evaluation are exchangeable by construction (non-independent across draws; per-split FAR SE $\approx \pm 0.33$~pp). Beta-Binomial predictions use the evaluation size $894-N$.}
 \end{center}
 """)
 
@@ -388,6 +412,63 @@ Dataset & Detector & Units & Cells & Observed (\%) & Predicted (\%) & Diff. [95\
 \end{tabular}
 \\[2pt]
 {\footnotesize Each cell is a calibration--test split; $K$ is the alarm count on its $M$ test normals at the $\mathrm{R}_0$ conformal threshold, and the station is accepted if $K \le K_A(M)$. Observed and predicted (Beta-Binomial) acceptance are averaged within units (categories; splits for KSDD2) and then across units; CIs are cluster-bootstrap over units. Pre-stated expectation (6l): observed $\approx$ predicted on VisA and KSDD2, lower on MVTec AD.}
+\end{center}
+""")
+
+    # ------------------------------------------------------------------ S4d (6m/6n: LOO vs disjoint Hybrid Gate)
+    g2o_p = os.path.join(EXP, "g2_family", "g2_analysis.json")
+    if dj("w8_split.json") and dj("pchart_6n.json") and dj("w3_combined_6n.json") and dj("g2__g2_analysis.json"):
+        g2o = json.load(open(g2o_p))["criteria_by_group"]["primary_visa_ksdd2"]
+        g2d = dj("g2__g2_analysis.json")["criteria_by_group"]["primary_visa_ksdd2"]
+        w3c = dj("w3_combined_6n.json")["results"]["1.0"]
+        sp = dj("w8_split.json"); pc = dj("pchart_6n.json")
+        def w4pct(R):
+            cs = [v["WCP_minus_S_rmse"]["ci95"] for v in R.values()]
+            return 100.0 * sum(c[0] > 0 for c in cs) / len(cs), 100.0 * sum(c[1] < 0 for c in cs) / len(cs)
+        def ktol(K, r, k):
+            return sum(bool(K[c][r][k]["tolerated"]) for c in K)
+        rows = []
+        rows.append(("G2: strong-shift cells without recall recovery (VisA/KSDD2, Q2)",
+                     "%.1f\\%%" % g2o["Q2_pct_cells_supporting"], "%.1f\\%%" % g2d["Q2_pct_cells_supporting"]))
+        rows.append(("W3: no-shift re-reference alarm rate, three primary detectors",
+                     "%.2f\\%%" % w3c["criteria_LOO"]["S3_noshift_alarm_pct"], "%.2f\\%%" % w3c["criteria_combined"]["S3_noshift_alarm_pct"]))
+        for ds, lab in (("visa", "VisA"), ("ksdd2", "KSDD2"), ("mvtec", "MVTec AD")):
+            a = w3c["criteria_LOO"]["S2_mean_recall_cost"][ds + "/gate"]; b = w3c["criteria_combined"]["S2_mean_recall_cost"][ds + "/gate"]
+            rows.append(("W3: Gate mean recall cost of $\\Phi$, %s" % lab, "%+.2f pp" % a, "%+.2f pp" % b))
+        po, wo = w4pct(w4_loo["results"]); pn, wn = w4pct(w4["results"])
+        rows.append(("W4: combinations with $\\Phi$ / WCP better (of 60)", "%.1f / %.1f\\%%" % (po, wo), "%.1f / %.1f\\%%" % (pn, wn)))
+        for ds, lab in (("visa", "VisA"), ("ksdd2", "KSDD2"), ("mvtec", "MVTec AD")):
+            a, b = w4_loo["results"][f"{ds}|clean|gate|M10"], w4["results"][f"{ds}|clean|gate|M10"]
+            rows.append(("W4: Gate RMSE $\\mathrm{R}_0$ / $\\Phi$ / PAC FAR, %s, $M_{\\mathrm{rec}}=10$" % lab,
+                         "%.1f / %.1f pp / %.1f\\%%" % (a["R0"]["rmse"], a["S"]["rmse"], a["PAC"]["far"]),
+                         "%.1f / %.1f pp / %.1f\\%%" % (b["R0"]["rmse"], b["S"]["rmse"], b["PAC"]["far"])))
+        if kdj:
+            rows.append(("6k: $k=1$ tolerated, $\\mathrm{R}_1$ / $\\mathrm{R}_2$ / $\\Phi$ (of 18)",
+                         "%d / %d / %d" % tuple(ktol(kc_loo, r, "1") for r in ("R1", "R2", "S")),
+                         "%d / %d / %d" % tuple(ktol(kc, r, "1") for r in ("R1", "R2", "S"))))
+            rows.append(("6k: $k=2$ tolerated, $\\mathrm{R}_1$ (of 18)", "%d" % ktol(kc_loo, "R1", "2"), "%d" % ktol(kc, "R1", "2")))
+        for ds, lab in (("visa", "VisA"), ("ksdd2", "KSDD2"), ("mvtec", "MVTec AD")):
+            a, b = sp["LOO"][ds]["primary"]["pooled_share_lt_half_nominal"], sp["DJ"][ds]["primary"]["pooled_share_lt_half_nominal"]
+            rows.append(("W8: short-run share $\\mathrm{D}_0$ / $\\mathrm{D}_2$, %s" % lab,
+                         "%.1f / %.1f\\%%" % (100 * a["D0"], 100 * a["D2"]), "%.1f / %.1f\\%%" % (100 * b["D0"], 100 * b["D2"])))
+        for ds, lab in (("visa", "VisA"), ("ksdd2", "KSDD2"), ("mvtec", "MVTec AD")):
+            a, b = pc["LOO"][ds]["pooled"], pc["DJ"][ds]["pooled"]
+            rows.append(("6n: short-run share $3\\sigma$ / plug-in $p$-chart, %s" % lab,
+                         "%.1f / %.1f\\%%" % (a["D_3sig"]["short_pct"], a["D_plug"]["short_pct"]),
+                         "%.1f / %.1f\\%%" % (b["D_3sig"]["short_pct"], b["D_plug"]["short_pct"])))
+        L.append(r"""\subsection*{Table S4d: Stage 3--4 Results with LOO vs.\ Disjoint Hybrid Gate Calibration (PIPELINE\_SPEC 6m, 6n)}
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & LOO Gate ($N_{\mathrm{cal}}=50$) & Disjoint Gate ($N_{\mathrm{cal}}=30$) \\
+\midrule""")
+        for q, a, b in rows:
+            L.append("%s & %s & %s \\\\" % (q, a, b))
+        L.append(r"""\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize Analysis code unchanged; only the Gate calibration scores (and z-normalization) are replaced by the 30 disjoint calibration normals, with conformal target 9.68\%. Pooled rows combine Gate with the other two primary detectors. W8 and 6n rows evaluate $\mathrm{D}_0$/$\mathrm{D}_1$ limits per detector (Gate $N=30$, others $N=50$); the 6m runner had applied $N=30$ limits to all three detectors, which this per-detector evaluation corrects (it reproduces the original W8 values on LOO data). Toothbrush (MVTec AD) has 10 disjoint calibration normals; its RMSE is computed against 9.68\% as for the other categories. Not covered (LOO only): MVTec AD 2, re-referencing, the non-circular spread test, and the equal-total-$N$ control.}
 \end{center}
 """)
 

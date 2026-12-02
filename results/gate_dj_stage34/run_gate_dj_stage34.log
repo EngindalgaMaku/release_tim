@@ -1,0 +1,263 @@
+  [redirect] -> /tmp/dj/scripts/experiments/gate_dj_stage34/g2__g2_analysis.json
+== primary_visa_ksdd2
+{
+ "Q1_pct_cells_within_5pp": 98.14814814814815,
+ "Q1_pass": 1.0,
+ "Q1_n": 54,
+ "Q2_n_strong_cells": 8,
+ "Q2_pct_cells_supporting": 75.0,
+ "Q2_pass": 1.0,
+ "Q2_spearman_delta_vs_R1_drecall": -0.5037926434152848,
+ "Q3_n": 18,
+ "Q3_pct_cells_pass": 66.66666666666666,
+ "Q3_pass": 0.0,
+ "n_cells_complete": 72,
+ "n_cells_partial_excluded": 0,
+ "n_cells_missing": 9
+}
+== amendment_mvtec
+{
+ "Q1_pct_cells_within_5pp": 100.0,
+ "Q1_pass": 1.0,
+ "Q1_n": 27,
+ "Q2_n_strong_cells": 2,
+ "Q2_pct_cells_supporting": 0.0,
+ "Q2_pass": 0.0,
+ "Q2_spearman_delta_vs_R1_drecall": -0.4517704517704518,
+ "Q3_n": 0,
+ "Q3_pct_cells_pass": null,
+ "Q3_pass": null,
+ "n_cells_complete": 27,
+ "n_cells_partial_excluded": 0,
+ "n_cells_missing": 9
+}
+
+cells: 108 computed, partial excluded 0, missing 9 -> experiments/g2_family/g2_analysis.json
+  visa|gate|gain:0.6|test                  delta +1.07 FAR  30.6 (pred  32.3) recall  84.2 dAUROC -1.80 dRecall(R0,clean) +14.1
+  visa|gate|gain:0.8|test                  delta +0.38 FAR  12.7 (pred  15.2) recall  75.6 dAUROC -0.44 dRecall(R0,clean)  +5.5
+  visa|gate|gain:1.25|test                 delta +0.84 FAR  25.1 (pred  27.5) recall  79.3 dAUROC -2.48 dRecall(R0,clean)  +9.2
+  visa|gate|gain:1.5|test                  delta +1.98 FAR  52.8 (pred  54.7) recall  89.0 dAUROC -6.07 dRecall(R0,clean) +18.9
+  visa|gate|gamma:0.7|test                 delta +0.43 FAR  14.2 (pred  17.0) recall  75.5 dAUROC -1.08 dRecall(R0,clean)  +5.4
+  visa|gate|gamma:1.4|test                 delta +0.33 FAR  12.3 (pred  14.9) recall  75.3 dAUROC +0.39 dRecall(R0,clean)  +5.2
+  visa|gate|blur:1|test                    delta +0.09 FAR   8.5 (pred  10.4) recall  71.7 dAUROC -0.11 dRecall(R0,clean)  +1.6
+  visa|gate|blur:2|test                    delta +0.61 FAR  17.4 (pred  20.7) recall  79.1 dAUROC -0.97 dRecall(R0,clean)  +9.0
+  visa|gate|noise:5|test                   delta +0.07 FAR   8.9 (pred  10.1) recall  70.1 dAUROC -0.05 dRecall(R0,clean)  -0.0
+  visa|gate|gain:0.6|ref                   delta +0.03 FAR   9.9 (pred   9.8) recall  71.8 dAUROC -0.51 dRecall(R0,clean)  +1.6
+  visa|gate|gain:1.5|ref                   delta -0.01 FAR   8.8 (pred   9.1) recall  63.2 dAUROC -3.69 dRecall(R0,clean)  -6.9
+  visa|gate|blur:2|ref                     delta +0.03 FAR   9.2 (pred   9.7) recall  72.0 dAUROC -0.32 dRecall(R0,clean)  +1.9
+  visa|gate|none|clean                     delta +0.01 FAR   8.2 (pred   9.2) recall  70.1 dAUROC +0.00 dRecall(R0,clean)  +0.0
+  visa|dinov3_hr|gain:0.6|test             delta +0.08 FAR   9.9 (pred  10.1) recall  72.3 dAUROC +0.16 dRecall(R0,clean)  +0.1
+  visa|dinov3_hr|gain:0.8|test             delta +0.07 FAR  10.1 (pred  10.0) recall  72.5 dAUROC +0.08 dRecall(R0,clean)  +0.3
+  visa|dinov3_hr|gain:1.25|test            delta +0.22 FAR  11.8 (pred  12.4) recall  72.7 dAUROC -0.83 dRecall(R0,clean)  +0.5
+  visa|dinov3_hr|gain:1.5|test             delta +0.55 FAR  20.1 (pred  20.6) recall  73.3 dAUROC -3.90 dRecall(R0,clean)  +1.1
+  visa|dinov3_hr|gamma:0.7|test            delta +0.19 FAR  11.9 (pred  11.9) recall  73.2 dAUROC -0.65 dRecall(R0,clean)  +1.0
+  visa|dinov3_hr|gamma:1.4|test            delta +0.13 FAR  10.1 (pred  10.8) recall  73.2 dAUROC +0.58 dRecall(R0,clean)  +1.0
+  visa|dinov3_hr|blur:1|test               delta +0.07 FAR   9.8 (pred  10.0) recall  72.7 dAUROC +0.22 dRecall(R0,clean)  +0.5
+  visa|dinov3_hr|blur:2|test               delta +0.13 FAR   9.9 (pred  11.0) recall  72.6 dAUROC +0.15 dRecall(R0,clean)  +0.4
+  visa|dinov3_hr|noise:5|test              delta +0.23 FAR  12.3 (pred  12.9) recall  74.0 dAUROC -0.20 dRecall(R0,clean)  +1.8
+  visa|dinov3_hr|gain:0.6|ref              delta +0.04 FAR   9.6 (pred   9.8) recall  72.3 dAUROC +0.10 dRecall(R0,clean)  +0.1
+  visa|dinov3_hr|gain:1.5|ref              delta +0.06 FAR  10.1 (pred  10.1) recall  66.4 dAUROC -2.75 dRecall(R0,clean)  -5.8
+  visa|dinov3_hr|blur:2|ref                delta +0.05 FAR   9.4 (pred   9.6) recall  71.9 dAUROC +0.17 dRecall(R0,clean)  -0.3
+  visa|dinov3_hr|none|clean                delta +0.08 FAR  10.1 (pred  10.1) recall  72.2 dAUROC +0.00 dRecall(R0,clean)  +0.0
+  visa|anomalydino|gain:0.6|test           delta +0.12 FAR  11.6 (pred  11.6) recall  88.7 dAUROC -0.06 dRecall(R0,clean)  +0.3
+  visa|anomalydino|gain:0.8|test           delta +0.06 FAR  11.0 (pred  10.5) recall  88.5 dAUROC +0.00 dRecall(R0,clean)  +0.1
+  visa|anomalydino|gain:1.25|test          delta +0.52 FAR  21.4 (pred  22.1) recall  89.0 dAUROC -1.36 dRecall(R0,clean)  +0.6
+  visa|anomalydino|gain:1.5|test           delta +1.58 FAR  43.8 (pred  46.0) recall  91.9 dAUROC -4.80 dRecall(R0,clean)  +3.5
+  visa|anomalydino|gamma:0.7|test          delta +0.21 FAR  13.1 (pred  12.9) recall  88.8 dAUROC -0.36 dRecall(R0,clean)  +0.3
+  visa|anomalydino|gamma:1.4|test          delta +0.26 FAR  14.3 (pred  14.3) recall  90.4 dAUROC +0.21 dRecall(R0,clean)  +2.0
+  visa|anomalydino|blur:1|test             delta +0.05 FAR  11.1 (pred  10.3) recall  88.7 dAUROC +0.05 dRecall(R0,clean)  +0.2
+  visa|anomalydino|blur:2|test             delta +0.22 FAR  13.1 (pred  13.1) recall  89.9 dAUROC -0.00 dRecall(R0,clean)  +1.5
+  visa|anomalydino|noise:5|test            delta +0.07 FAR  10.5 (pred  10.4) recall  87.9 dAUROC -0.20 dRecall(R0,clean)  -0.6
+  visa|anomalydino|gain:0.6|ref            delta +0.06 FAR  10.4 (pred  10.7) recall  88.1 dAUROC +0.09 dRecall(R0,clean)  -0.3
+  visa|anomalydino|gain:1.5|ref            delta -0.00 FAR   9.4 (pred   8.8) recall  81.8 dAUROC -2.14 dRecall(R0,clean)  -6.6
+  visa|anomalydino|blur:2|ref              delta +0.05 FAR   9.4 (pred   9.9) recall  88.0 dAUROC +0.26 dRecall(R0,clean)  -0.5
+  visa|anomalydino|none|clean              delta +0.04 FAR  10.7 (pred   9.9) recall  88.4 dAUROC +0.00 dRecall(R0,clean)  +0.0
+  ksdd2|gate|gain:0.6|test                 delta +0.54 FAR  17.0 (pred  18.0) recall  86.7 dAUROC -0.32 dRecall(R0,clean)  +1.3
+  ksdd2|gate|gain:0.8|test                 delta +0.05 FAR  10.4 (pred  10.0) recall  84.5 dAUROC -0.00 dRecall(R0,clean)  -0.9
+  ksdd2|gate|gain:1.25|test                delta +0.27 FAR  13.5 (pred  14.0) recall  87.6 dAUROC +0.18 dRecall(R0,clean)  +2.2
+  ksdd2|gate|gain:1.5|test                 delta +0.74 FAR  22.1 (pred  22.0) recall  90.2 dAUROC +0.20 dRecall(R0,clean)  +4.7
+  ksdd2|gate|gamma:0.7|test                delta +0.43 FAR  14.7 (pred  16.7) recall  88.4 dAUROC -0.18 dRecall(R0,clean)  +2.9
+  ksdd2|gate|gamma:1.4|test                delta +0.58 FAR  19.4 (pred  18.7) recall  88.2 dAUROC -0.67 dRecall(R0,clean)  +2.7
+  ksdd2|gate|blur:1|test                   delta +2.28 FAR  58.1 (pred  66.0) recall  94.2 dAUROC -2.50 dRecall(R0,clean)  +8.7
+  ksdd2|gate|blur:2|test                   delta +5.44 FAR  97.8 (pred 100.0) recall 100.0 dAUROC -4.63 dRecall(R0,clean) +14.5
+  ksdd2|gate|noise:5|test                  delta +0.23 FAR  11.1 (pred  12.7) recall  86.4 dAUROC +0.02 dRecall(R0,clean)  +0.9
+  ksdd2|gate|gain:0.6|ref                  delta -0.04 FAR  10.4 (pred   8.4) recall  89.5 dAUROC +0.15 dRecall(R0,clean)  +4.0
+  ksdd2|gate|gain:1.5|ref                  delta +0.00 FAR   8.4 (pred   8.8) recall  86.2 dAUROC +0.35 dRecall(R0,clean)  +0.7
+  ksdd2|gate|blur:2|ref                    delta +0.07 FAR   9.4 (pred  11.2) recall  83.6 dAUROC -1.32 dRecall(R0,clean)  -1.8
+  ksdd2|gate|none|clean                    delta +0.03 FAR  10.5 (pred  10.0) recall  85.5 dAUROC +0.00 dRecall(R0,clean)  +0.0
+  ksdd2|dinov3_hr|gain:0.6|test            delta -0.06 FAR   5.8 (pred   8.0) recall  83.3 dAUROC +0.29 dRecall(R0,clean)  -1.6
+  ksdd2|dinov3_hr|gain:0.8|test            delta -0.05 FAR   5.9 (pred   8.0) recall  84.4 dAUROC +0.01 dRecall(R0,clean)  -0.5
+  ksdd2|dinov3_hr|gain:1.25|test           delta +0.12 FAR   6.7 (pred  10.8) recall  85.5 dAUROC -0.02 dRecall(R0,clean)  +0.5
+  ksdd2|dinov3_hr|gain:1.5|test            delta +0.25 FAR   7.4 (pred  11.6) recall  85.8 dAUROC -0.01 dRecall(R0,clean)  +0.9
+  ksdd2|dinov3_hr|gamma:0.7|test           delta +0.41 FAR   9.0 (pred  12.4) recall  86.4 dAUROC -1.05 dRecall(R0,clean)  +1.5
+  ksdd2|dinov3_hr|gamma:1.4|test           delta +0.12 FAR   7.2 (pred  10.8) recall  83.3 dAUROC +0.18 dRecall(R0,clean)  -1.6
+  ksdd2|dinov3_hr|blur:1|test              delta +2.06 FAR  47.0 (pred  50.8) recall  94.0 dAUROC -1.55 dRecall(R0,clean)  +9.1
+  ksdd2|dinov3_hr|blur:2|test              delta +3.52 FAR  90.2 (pred  93.2) recall  98.4 dAUROC -1.88 dRecall(R0,clean) +13.5
+  ksdd2|dinov3_hr|noise:5|test             delta +0.48 FAR   9.3 (pred  14.0) recall  87.5 dAUROC +1.02 dRecall(R0,clean)  +2.5
+  ksdd2|dinov3_hr|gain:0.6|ref             delta -0.03 FAR   7.2 (pred   8.4) recall  85.1 dAUROC +0.67 dRecall(R0,clean)  +0.2
+  ksdd2|dinov3_hr|gain:1.5|ref             delta +0.03 FAR   7.4 (pred   9.6) recall  85.1 dAUROC -0.19 dRecall(R0,clean)  +0.2
+  ksdd2|dinov3_hr|blur:2|ref               delta -0.01 FAR   9.4 (pred   8.8) recall  87.8 dAUROC +1.41 dRecall(R0,clean)  +2.9
+  ksdd2|dinov3_hr|none|clean               delta +0.02 FAR   6.3 (pred   9.2) recall  84.9 dAUROC +0.00 dRecall(R0,clean)  +0.0
+  ksdd2|anomalydino|gain:0.6|test          delta -0.08 FAR   8.2 (pred   8.0) recall  86.7 dAUROC -0.16 dRecall(R0,clean)  -0.7
+  ksdd2|anomalydino|gain:0.8|test          delta -0.13 FAR   8.2 (pred   7.2) recall  87.5 dAUROC +0.13 dRecall(R0,clean)  -0.0
+  ksdd2|anomalydino|gain:1.25|test         delta -0.07 FAR   9.2 (pred   8.0) recall  87.5 dAUROC -0.24 dRecall(R0,clean)  +0.0
+  ksdd2|anomalydino|gain:1.5|test          delta +0.03 FAR  10.2 (pred  10.0) recall  88.0 dAUROC -0.63 dRecall(R0,clean)  +0.5
+  ksdd2|anomalydino|gamma:0.7|test         delta +0.10 FAR  11.3 (pred  11.6) recall  87.6 dAUROC -0.62 dRecall(R0,clean)  +0.2
+  ksdd2|anomalydino|gamma:1.4|test         delta -0.10 FAR   7.7 (pred   7.6) recall  87.3 dAUROC +0.09 dRecall(R0,clean)  -0.2
+  ksdd2|anomalydino|blur:1|test            delta +0.10 FAR   9.0 (pred  11.2) recall  90.4 dAUROC +0.45 dRecall(R0,clean)  +2.9
+  ksdd2|anomalydino|blur:2|test            delta +2.36 FAR  82.3 (pred  84.0) recall  97.6 dAUROC -3.84 dRecall(R0,clean) +10.2
+  ksdd2|anomalydino|noise:5|test           delta +0.15 FAR  10.1 (pred  11.6) recall  88.2 dAUROC -0.81 dRecall(R0,clean)  +0.7
+  ksdd2|anomalydino|gain:0.6|ref           delta -0.07 FAR   7.6 (pred   7.6) recall  86.7 dAUROC +0.16 dRecall(R0,clean)  -0.7
+  ksdd2|anomalydino|gain:1.5|ref           delta -0.16 FAR   8.5 (pred   7.2) recall  86.9 dAUROC -0.74 dRecall(R0,clean)  -0.5
+  ksdd2|anomalydino|blur:2|ref             delta +0.04 FAR   9.4 (pred   9.6) recall  87.1 dAUROC +0.04 dRecall(R0,clean)  -0.4
+  ksdd2|anomalydino|none|clean             delta -0.14 FAR   8.2 (pred   6.8) recall  87.5 dAUROC +0.00 dRecall(R0,clean)  +0.0
+  mvtec|gate|gain:0.6|test                 delta +0.87 FAR  29.7 (pred  29.0) recall  95.7 dAUROC -0.93 dRecall(R0,clean)  +1.8
+  mvtec|gate|gain:0.8|test                 delta +0.40 FAR  19.0 (pred  18.8) recall  93.8 dAUROC -0.31 dRecall(R0,clean)  -0.0
+  mvtec|gate|gain:1.25|test                delta +0.53 FAR  19.4 (pred  20.7) recall  94.8 dAUROC +0.00 dRecall(R0,clean)  +1.0
+  mvtec|gate|gain:1.5|test                 delta +2.03 FAR  41.7 (pred  45.6) recall  98.0 dAUROC -2.17 dRecall(R0,clean)  +4.1
+  mvtec|gate|gamma:0.7|test                delta +0.55 FAR  20.6 (pred  21.9) recall  93.7 dAUROC -0.17 dRecall(R0,clean)  -0.1
+  mvtec|gate|gamma:1.4|test                delta +0.54 FAR  20.7 (pred  19.5) recall  96.1 dAUROC -0.19 dRecall(R0,clean)  +2.2
+  mvtec|gate|blur:1|test                   delta +0.14 FAR  11.9 (pred  11.9) recall  93.6 dAUROC -0.06 dRecall(R0,clean)  -0.2
+  mvtec|gate|blur:2|test                   delta +0.79 FAR  24.8 (pred  25.7) recall  96.6 dAUROC -0.66 dRecall(R0,clean)  +2.7
+  mvtec|gate|noise:5|test                  delta +0.51 FAR  20.6 (pred  20.6) recall  95.3 dAUROC -0.27 dRecall(R0,clean)  +1.5
+  mvtec|gate|none|clean                    delta +0.19 FAR  13.0 (pred  12.5) recall  93.9 dAUROC +0.00 dRecall(R0,clean)  +0.0
+  mvtec|dinov3_hr|gain:0.6|test            delta +0.20 FAR  13.9 (pred  12.5) recall  94.0 dAUROC -0.02 dRecall(R0,clean)  +0.2
+  mvtec|dinov3_hr|gain:0.8|test            delta +0.18 FAR  13.7 (pred  12.3) recall  93.8 dAUROC -0.08 dRecall(R0,clean)  -0.0
+  mvtec|dinov3_hr|gain:1.25|test           delta +0.26 FAR  15.2 (pred  14.3) recall  94.2 dAUROC +0.03 dRecall(R0,clean)  +0.4
+  mvtec|dinov3_hr|gain:1.5|test            delta +0.52 FAR  19.3 (pred  20.6) recall  95.7 dAUROC -0.34 dRecall(R0,clean)  +1.9
+  mvtec|dinov3_hr|gamma:0.7|test           delta +0.23 FAR  13.7 (pred  13.1) recall  93.9 dAUROC -0.11 dRecall(R0,clean)  +0.1
+  mvtec|dinov3_hr|gamma:1.4|test           delta +0.29 FAR  14.4 (pred  14.9) recall  94.4 dAUROC -0.04 dRecall(R0,clean)  +0.5
+  mvtec|dinov3_hr|blur:1|test              delta +0.21 FAR  14.1 (pred  12.9) recall  93.7 dAUROC -0.09 dRecall(R0,clean)  -0.1
+  mvtec|dinov3_hr|blur:2|test              delta +0.33 FAR  16.8 (pred  15.6) recall  93.7 dAUROC -0.25 dRecall(R0,clean)  -0.2
+  mvtec|dinov3_hr|noise:5|test             delta +0.29 FAR  14.7 (pred  14.5) recall  94.0 dAUROC -0.09 dRecall(R0,clean)  +0.1
+  mvtec|dinov3_hr|none|clean               delta +0.18 FAR  13.4 (pred  12.3) recall  93.9 dAUROC +0.00 dRecall(R0,clean)  +0.0
+  mvtec|anomalydino|gain:0.6|test          delta +0.39 FAR  16.4 (pred  18.3) recall  97.2 dAUROC +0.02 dRecall(R0,clean)  -0.2
+  mvtec|anomalydino|gain:0.8|test          delta +0.34 FAR  15.4 (pred  16.6) recall  97.5 dAUROC +0.03 dRecall(R0,clean)  +0.1
+  mvtec|anomalydino|gain:1.25|test         delta +0.39 FAR  15.8 (pred  18.0) recall  97.5 dAUROC +0.07 dRecall(R0,clean)  +0.1
+  mvtec|anomalydino|gain:1.5|test          delta +0.90 FAR  28.4 (pred  32.6) recall  98.6 dAUROC -0.22 dRecall(R0,clean)  +1.2
+  mvtec|anomalydino|gamma:0.7|test         delta +0.40 FAR  15.9 (pred  17.4) recall  97.4 dAUROC -0.01 dRecall(R0,clean)  +0.0
+  mvtec|anomalydino|gamma:1.4|test         delta +0.42 FAR  16.1 (pred  18.8) recall  97.4 dAUROC +0.03 dRecall(R0,clean)  +0.0
+  mvtec|anomalydino|blur:1|test            delta +0.34 FAR  16.5 (pred  17.2) recall  97.4 dAUROC +0.01 dRecall(R0,clean)  +0.1
+  mvtec|anomalydino|blur:2|test            delta +0.57 FAR  19.8 (pred  22.6) recall  97.5 dAUROC -0.09 dRecall(R0,clean)  +0.1
+  mvtec|anomalydino|noise:5|test           delta +3.92 FAR  28.1 (pred  30.0) recall  97.4 dAUROC -5.42 dRecall(R0,clean)  -0.0
+  mvtec|anomalydino|none|clean             delta +0.33 FAR  14.3 (pred  16.5) recall  97.4 dAUROC +0.00 dRecall(R0,clean)  +0.0
+== g2 done in 210 s
+PAC rank for N=50 (a=0.10, d=0.05): 49
+visa|clean|gate|M10                          R0: 9.4/ 6.9 R1: 9.2/ 6.9 R2: 9.4/ 6.0 S: 9.1/ 5.9 PAC: 3.5/ 7.5 WCP: 8.7/ 6.3  WCP-S +0.39 [-0.11,+0.88]
+visa|clean|gate|M20                          R0: 9.4/ 7.1 R1: 9.2/ 6.7 R2: 9.3/ 5.8 S: 9.1/ 5.8 PAC: 3.5/ 7.5 WCP: 8.3/ 6.0  WCP-S +0.24 [-0.07,+0.55]
+   ACI visa/gate: streams 140 FAR 9.8 (R0 11.7) RMSE 4.6 (R0 7.7) recall 62.1
+mvtec|clean|gate|M10                         R0:12.9/12.8 R1:11.6/11.3 R2:11.7/10.8 S:11.3/10.5 PAC: 5.8/ 9.4 WCP:10.3/10.2  WCP-S -0.29 [-0.94,+0.51]
+mvtec|clean|gate|M20                         R0:11.7/13.2 R1:10.9/11.1 R2:10.6/10.2 S:11.0/10.4 PAC: 5.0/10.2 WCP: 9.6/10.2  WCP-S -0.17 [-0.83,+0.63]
+ksdd2|clean|gate|M10                         R0:10.6/ 6.3 R1:10.2/ 6.8 R2:10.1/ 5.6 S:10.0/ 5.7 PAC: 3.0/ 7.2 WCP: 9.3/ 6.9  WCP-S +1.20 [+0.47,+2.04]
+ksdd2|clean|gate|M20                         R0:10.6/ 6.3 R1:10.1/ 6.4 R2:10.3/ 5.2 S:10.2/ 5.1 PAC: 3.0/ 7.2 WCP: 8.7/ 5.9  WCP-S +0.77 [+0.10,+1.39]
+   ACI ksdd2/gate: streams 20 FAR 9.4 (R0 10.6) RMSE 1.3 (R0 6.3) recall 87.3
+
+PRIMARY: {"n_combinations": 6, "pct_WCP_better": 0.0, "pct_S_better": 33.33333333333333, "verdict": "comparable"}
+  [redirect] -> /tmp/dj/scripts/experiments/gate_dj_stage34/w4__w4_baselines.json
+saved /tmp/dj/scripts/experiments/w4/w4_baselines.json
+== w4 done in 9 s
+/tmp/dj/scripts/analyze_w11_contamination.py:70: RuntimeWarning: Mean of empty slice
+  return {p: {r: tuple(np.nanmean(np.array(v), axis=0)) if v else None for r, v in d.items()} for p, d in acc.items()}
+visa|gate|M10                R1  pi*= 5%  pi=1%:F-0.1/R-0.2 pi=2%:F-0.2/R-0.3 pi=5%:F-0.5/R-0.9 pi=10%:F-1.0/R-1.8
+visa|gate|M10                R2  pi*= 5%  pi=1%:F-0.1/R-0.2 pi=2%:F-0.3/R-0.5 pi=5%:F-0.7/R-1.3 pi=10%:F-1.3/R-2.6
+visa|gate|M10                R3  pi*= 0%  pi=1%:F-0.5/R-2.3 pi=2%:F-1.0/R-4.7 pi=5%:F-2.3/R-11.1 pi=10%:F-4.2/R-20.2
+visa|gate|M10                S   pi*= 5%  pi=1%:F-0.1/R-0.3 pi=2%:F-0.3/R-0.5 pi=5%:F-0.7/R-1.4 pi=10%:F-1.4/R-2.8  alarmS@10%=5.1%
+visa|gate|M20                R1  pi*= 5%  pi=1%:F-0.1/R-0.2 pi=2%:F-0.2/R-0.3 pi=5%:F-0.5/R-0.9 pi=10%:F-1.1/R-1.9
+visa|gate|M20                R2  pi*= 2%  pi=1%:F-0.2/R-0.4 pi=2%:F-0.5/R-0.8 pi=5%:F-1.1/R-2.0 pi=10%:F-2.2/R-4.5
+visa|gate|M20                R3  pi*= 1%  pi=1%:F-0.6/R-1.4 pi=2%:F-1.1/R-2.9 pi=5%:F-2.7/R-8.7 pi=10%:F-4.7/R-18.2
+visa|gate|M20                S   pi*= 2%  pi=1%:F-0.2/R-0.4 pi=2%:F-0.5/R-0.8 pi=5%:F-1.1/R-2.1 pi=10%:F-2.1/R-4.4  alarmS@10%=3.8%
+mvtec|gate|M10               R1  pi*=10%  pi=1%:F-0.1/R-0.1 pi=2%:F-0.2/R-0.2 pi=5%:F-0.7/R-0.4 pi=10%:F-1.3/R-1.0
+mvtec|gate|M10               R2  pi*= 5%  pi=1%:F-0.2/R-0.2 pi=2%:F-0.4/R-0.3 pi=5%:F-1.1/R-0.8 pi=10%:F-2.2/R-1.8
+mvtec|gate|M10               R3  pi*= 0%  pi=1%:F-0.8/R-4.2 pi=2%:F-1.5/R-7.9 pi=5%:F-3.4/R-18.4 pi=10%:F-5.6/R-32.4
+mvtec|gate|M10               S   pi*= 5%  pi=1%:F-0.2/R-0.2 pi=2%:F-0.4/R-0.3 pi=5%:F-1.1/R-0.9 pi=10%:F-2.1/R-1.8  alarmS@10%=12.0%
+mvtec|gate|M20               R1  pi*=10%  pi=1%:F-0.1/R-0.1 pi=2%:F-0.2/R-0.2 pi=5%:F-0.6/R-0.5 pi=10%:F-1.2/R-1.1
+mvtec|gate|M20               R2  pi*= 2%  pi=1%:F-0.4/R-0.3 pi=2%:F-0.8/R-0.7 pi=5%:F-2.0/R-1.8 pi=10%:F-3.9/R-4.1
+mvtec|gate|M20               R3  pi*= 1%  pi=1%:F-0.8/R-1.1 pi=2%:F-1.5/R-2.9 pi=5%:F-3.8/R-10.7 pi=10%:F-6.3/R-25.0
+mvtec|gate|M20               S   pi*= 2%  pi=1%:F-0.4/R-0.3 pi=2%:F-0.6/R-0.6 pi=5%:F-1.5/R-1.7 pi=10%:F-2.7/R-3.5  alarmS@10%=8.3%
+ksdd2|gate|M10               R1  pi*=10%  pi=1%:F-0.1/R-0.1 pi=2%:F-0.2/R-0.2 pi=5%:F-0.5/R-0.6 pi=10%:F-1.1/R-1.2
+ksdd2|gate|M10               R2  pi*= 5%  pi=1%:F-0.1/R-0.2 pi=2%:F-0.3/R-0.5 pi=5%:F-1.0/R-1.3 pi=10%:F-2.0/R-3.1
+ksdd2|gate|M10               R3  pi*= 0%  pi=1%:F-0.8/R-3.1 pi=2%:F-1.4/R-6.3 pi=5%:F-3.3/R-16.2 pi=10%:F-5.4/R-27.8
+ksdd2|gate|M10               S   pi*= 5%  pi=1%:F-0.1/R-0.2 pi=2%:F-0.3/R-0.4 pi=5%:F-0.9/R-1.2 pi=10%:F-1.9/R-2.8  alarmS@10%=4.2%
+ksdd2|gate|M20               R1  pi*=10%  pi=1%:F-0.1/R-0.1 pi=2%:F-0.2/R-0.2 pi=5%:F-0.4/R-0.5 pi=10%:F-0.9/R-1.0
+ksdd2|gate|M20               R2  pi*= 2%  pi=1%:F-0.3/R-0.4 pi=2%:F-0.5/R-0.7 pi=5%:F-1.5/R-2.3 pi=10%:F-3.4/R-5.6
+ksdd2|gate|M20               R3  pi*= 0%  pi=1%:F-0.7/R-1.6 pi=2%:F-1.3/R-3.0 pi=5%:F-3.5/R-9.8 pi=10%:F-6.4/R-23.0
+ksdd2|gate|M20               S   pi*= 2%  pi=1%:F-0.3/R-0.4 pi=2%:F-0.5/R-0.7 pi=5%:F-1.3/R-1.9 pi=10%:F-2.8/R-4.2  alarmS@10%=1.5%
+  [redirect] -> /tmp/dj/scripts/experiments/gate_dj_stage34/w11__w11_contamination.json
+-> /tmp/dj/scripts/experiments/w11_contamination/w11_contamination.json
+== w11 done in 19 s
+visa|gate|M10            R1  k=1:F-1.0/R-1.7(loss>5:13%) k=2:F-2.2/R-3.9(loss>5:30%) k=3:F-3.4/R-6.9(loss>5:49%)
+visa|gate|M10            R2  k=1:F-1.4/R-2.5(loss>5:21%) k=2:F-2.8/R-5.5(loss>5:42%) k=3:F-4.1/R-9.1(loss>5:61%)
+visa|gate|M10            R3  k=1:F-5.5/R-24.4(loss>5:61%) k=2:F-6.9/R-36.7(loss>5:78%) k=3:F-7.4/R-43.5(loss>5:84%)
+visa|gate|M10            S   k=1:F-1.6/R-2.8(loss>5:23%) k=2:F-2.9/R-6.1(loss>5:44%) k=3:F-4.2/R-9.9(loss>5:63%)
+visa|gate|M20            R1  k=1:F-0.6/R-0.8*(loss>5:4%) k=2:F-1.1/R-1.8(loss>5:11%) k=3:F-1.7/R-2.9(loss>5:21%)
+visa|gate|M20            R2  k=1:F-1.2/R-1.8(loss>5:15%) k=2:F-2.3/R-4.1(loss>5:34%) k=3:F-3.4/R-6.7(loss>5:52%)
+visa|gate|M20            R3  k=1:F-3.1/R-6.4(loss>5:40%) k=2:F-5.7/R-19.3(loss>5:68%) k=3:F-7.0/R-29.0(loss>5:81%)
+visa|gate|M20            S   k=1:F-1.1/R-1.9(loss>5:16%) k=2:F-2.2/R-4.1(loss>5:34%) k=3:F-3.2/R-6.5(loss>5:50%)
+mvtec|gate|M10           R1  k=1:F-1.4/R-1.0*(loss>5:6%) k=2:F-2.9/R-2.2(loss>5:15%) k=3:F-4.8/R-3.9(loss>5:27%)
+mvtec|gate|M10           R2  k=1:F-2.3/R-1.5(loss>5:10%) k=2:F-4.7/R-3.2(loss>5:22%) k=3:F-7.1/R-5.4(loss>5:34%)
+mvtec|gate|M10           R3  k=1:F-8.2/R-43.0(loss>5:86%) k=2:F-8.7/R-58.8(loss>5:95%) k=3:F-8.9/R-66.8(loss>5:98%)
+mvtec|gate|M10           S   k=1:F-2.2/R-1.5(loss>5:11%) k=2:F-4.2/R-3.4(loss>5:23%) k=3:F-6.0/R-5.6(loss>5:35%)
+mvtec|gate|M20           R1  k=1:F-0.5/R-0.5*(loss>5:2%) k=2:F-1.0/R-1.0*(loss>5:5%) k=3:F-1.7/R-1.8(loss>5:11%)
+mvtec|gate|M20           R2  k=1:F-1.9/R-1.7(loss>5:11%) k=2:F-3.7/R-3.4(loss>5:23%) k=3:F-5.6/R-5.6(loss>5:37%)
+mvtec|gate|M20           R3  k=1:F-4.1/R-3.9(loss>5:23%) k=2:F-8.0/R-28.9(loss>5:84%) k=3:F-8.7/R-43.2(loss>5:94%)
+mvtec|gate|M20           S   k=1:F-1.5/R-1.6(loss>5:11%) k=2:F-2.8/R-3.3(loss>5:23%) k=3:F-3.8/R-5.3(loss>5:35%)
+ksdd2|gate|M10           R1  k=1:F-1.0/R-0.9*(loss>5:4%) k=2:F-2.0/R-2.2(loss>5:14%) k=3:F-3.5/R-4.6(loss>5:38%)
+ksdd2|gate|M10           R2  k=1:F-1.9/R-2.9(loss>5:24%) k=2:F-4.0/R-6.2(loss>5:49%) k=3:F-6.0/R-10.6(loss>5:79%)
+ksdd2|gate|M10           R3  k=1:F-7.8/R-34.9(loss>5:78%) k=2:F-9.1/R-50.0(loss>5:94%) k=3:F-9.3/R-57.6(loss>5:99%)
+ksdd2|gate|M10           S   k=1:F-1.9/R-2.9(loss>5:26%) k=2:F-3.7/R-5.9(loss>5:48%) k=3:F-5.3/R-9.1(loss>5:75%)
+ksdd2|gate|M20           R1  k=1:F-0.5/R-0.4*(loss>5:0%) k=2:F-0.9/R-0.9*(loss>5:1%) k=3:F-1.4/R-1.4*(loss>5:5%)
+ksdd2|gate|M20           R2  k=1:F-1.6/R-2.0(loss>5:13%) k=2:F-3.2/R-4.8(loss>5:37%) k=3:F-4.8/R-7.8(loss>5:63%)
+ksdd2|gate|M20           R3  k=1:F-3.9/R-6.6(loss>5:47%) k=2:F-7.3/R-24.2(loss>5:80%) k=3:F-8.9/R-37.2(loss>5:93%)
+ksdd2|gate|M20           S   k=1:F-1.5/R-1.9(loss>5:12%) k=2:F-2.9/R-4.3(loss>5:34%) k=3:F-4.1/R-6.7(loss>5:56%)
+  [redirect] -> /tmp/dj/scripts/experiments/gate_dj_stage34/k__k_contamination.json
+-> /tmp/dj/scripts/experiments/w11_contamination/k_contamination.json
+== k done in 16 s
+[primary] visa      nominal ARL0 5000 | median ARL0 D0 10907444 D1 56221855 D2 15528 | <half nominal: D0 9% D2 1%
+[primary] ksdd2     nominal ARL0 5000 | median ARL0 D0 27572269 D1 154534190 D2 16479 | <half nominal: D0 3% D2 1%
+[primary] mvtec     nominal ARL0 5000 | median ARL0 D0 6461304 D1 31873943 D2 14376 | <half nominal: D0 25% D2 1%
+[primary] mvtec_ad2 nominal ARL0 5000 | median ARL0 D0 452342 D1 1766427 D2 14361 | <half nominal: D0 16% D2 1%
+[W100] visa      nominal ARL0 10000 | median ARL0 D0 2576461542 D1 208996197494 D2 25735 | <half nominal: D0 9% D2 4%
+[W100] ksdd2     nominal ARL0 10000 | median ARL0 D0 13002132859 D1 1390836977519 D2 25007 | <half nominal: D0 3% D2 4%
+[W100] mvtec     nominal ARL0 10000 | median ARL0 D0 1090040909 D1 77446776127 D2 25125 | <half nominal: D0 24% D2 4%
+[W100] mvtec_ad2 nominal ARL0 10000 | median ARL0 D0 14621242 D1 512789512 D2 23601 | <half nominal: D0 13% D2 4%
+[pi2] visa      nominal ARL0 5000 | median ARL0 D0 7635209 D1 36590825 D2 14205 | <half nominal: D0 9% D2 1%
+[pi2] ksdd2     nominal ARL0 5000 | median ARL0 D0 13783182 D1 69709478 D2 13745 | <half nominal: D0 2% D2 1%
+[pi2] mvtec     nominal ARL0 5000 | median ARL0 D0 2956288 D1 13106712 D2 12715 | <half nominal: D0 24% D2 1%
+[pi2] mvtec_ad2 nominal ARL0 5000 | median ARL0 D0 1402098 D1 5837992 D2 13037 | <half nominal: D0 12% D2 1%
+[n1_200] visa      nominal ARL0 5000 | median ARL0 D0 10907444 D1 56221855 D2 22842 | <half nominal: D0 9% D2 4%
+[n1_200] ksdd2     nominal ARL0 5000 | median ARL0 D0 27572269 D1 154534190 D2 25906 | <half nominal: D0 3% D2 4%
+[n1_200] mvtec     nominal ARL0 5000 | median ARL0 D0 6461304 D1 31873943 D2 21326 | <half nominal: D0 25% D2 4%
+[n1_200] mvtec_ad2 nominal ARL0 5000 | median ARL0 D0 452342 D1 1766427 D2 21169 | <half nominal: D0 16% D2 4%
+
+CRITERIA: {
+ "C1_D2_median_ARL0_ge_0.8_nominal": {
+  "visa": true,
+  "ksdd2": true,
+  "mvtec": true,
+  "mvtec_ad2": true
+ },
+ "C1_pass": true,
+ "C2_n_groups": 36,
+ "C2_pct_D2_le_D0": 100.0,
+ "C2_pass": true,
+ "C3_n_groups": 3,
+ "C3_pct_detect": 33.33333333333333,
+ "C3_pass": "descriptive (fewer than 5 groups)",
+ "C3_groups": [
+  "mvtec_ad2|dinov3_hr|overexposed (-3.4 pp, P10=0.37)",
+  "mvtec_ad2|dinov3_hr|underexposed (-3.2 pp, P10=0.39)",
+  "mvtec_ad2|dinov3_hr|shift_4 (-14.2 pp, P10=0.75)"
+ ]
+}
+  [redirect] -> /tmp/dj/scripts/experiments/gate_dj_stage34/w8__w8_monitoring.json
+saved /tmp/dj/scripts/experiments/w8/w8_monitoring.json
+== w8 done in 244 s
+{
+ "design": "PIPELINE_SPEC 6m",
+ "target_far": 9.67741935483871,
+ "n_cal": 30,
+ "steps": "g2,w4,w11,k,w8",
+ "patched_files": 7420,
+ "ref_files_untouched": 585,
+ "missing_disjoint": 0
+}

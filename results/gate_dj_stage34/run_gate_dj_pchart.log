@@ -1,0 +1,102 @@
+[LOO] visa   pooled short%: D0=16.7 D1=11.4 D_plug= 3.4 D_3sig= 7.8 D2= 1.1 | gate: D0=13.8 D1=10.0 D_plug= 3.3 D_3sig= 7.9 D2= 1.1
+[LOO] ksdd2  pooled short%: D0=11.7 D1= 6.7 D_plug= 3.2 D_3sig= 8.5 D2= 1.1 | gate: D0=20.0 D1=15.0 D_plug= 3.2 D_3sig= 7.2 D2= 1.1
+[LOO] mvtec  pooled short%: D0=30.8 D1=28.9 D_plug= 3.4 D_3sig= 7.2 D2= 1.2 | gate: D0=28.3 D1=26.7 D_plug= 3.6 D_3sig= 7.6 D2= 1.3
+[DJ] visa   pooled short%: D0=15.3 D1=10.4 D_plug= 3.4 D_3sig= 8.0 D2= 1.1 | gate: D0= 9.6 D1= 7.1 D_plug= 3.4 D_3sig= 8.4 D2= 1.0
+[DJ] ksdd2  pooled short%: D0= 6.7 D1= 3.3 D_plug= 3.2 D_3sig= 8.8 D2= 1.1 | gate: D0= 5.0 D1= 5.0 D_plug= 3.2 D_3sig= 8.3 D2= 1.1
+[DJ] mvtec  pooled short%: D0=30.7 D1=28.3 D_plug= 3.4 D_3sig= 7.0 D2= 1.2 | gate: D0=28.0 D1=25.0 D_plug= 3.5 D_3sig= 7.0 D2= 1.3
+saved /tmp/dj/scripts/experiments/gate_dj_stage34/pchart_6n.json
+
+== dmax = 1.0 (PRIMARY)
+{
+ "S1_pct_cells_rmse_le_R0": 97.72727272727273,
+ "S1_pass": true,
+ "S2_mean_recall_cost": {
+  "ksdd2/gate": 0.015340909090909655,
+  "ksdd2/anomalydino": 0.46534090909090975,
+  "ksdd2/dinov3_hr": 0.44829545454545405,
+  "visa/gate": -0.35015624999999995,
+  "visa/anomalydino": -0.39583333333333326,
+  "visa/dinov3_hr": -0.6313541666666668,
+  "mvtec/gate": 1.3482243562488634,
+  "mvtec/anomalydino": 0.027990237105609682,
+  "mvtec/dinov3_hr": -0.08478289716825574,
+  "mvtec_ad2_val/anomalydino": -0.518154761904762,
+  "mvtec_ad2_val/dinov3_hr": -0.6953124999999993
+ },
+ "S2_pass": true,
+ "S3_noshift_alarm_pct": 2.337127976190476,
+ "S3_strongshift_alarm_pct_M4": {
+  "anomalydino/shift:shift_1": 60.3125,
+  "anomalydino/shift:shift_2": 81.5,
+  "anomalydino/shift:shift_3": 93.0625,
+  "dinov3_hr/shift:shift_1": 40.3125,
+  "dinov3_hr/shift:shift_2": 55.3125,
+  "dinov3_hr/shift:shift_3": 57.75
+ },
+ "S3_pass": false
+}
+
+== dmax = 0.5 (secondary)
+{
+ "S1_pct_cells_rmse_le_R0": 97.72727272727273,
+ "S1_pass": true,
+ "S2_mean_recall_cost": {
+  "ksdd2/gate": 0.015340909090909655,
+  "ksdd2/anomalydino": 0.46534090909090975,
+  "ksdd2/dinov3_hr": 0.44829545454545405,
+  "visa/gate": -0.35015624999999995,
+  "visa/anomalydino": -0.39583333333333326,
+  "visa/dinov3_hr": -0.6313541666666668,
+  "mvtec/gate": 1.3482243562488634,
+  "mvtec/anomalydino": 0.027990237105609682,
+  "mvtec/dinov3_hr": -0.08478289716825574,
+  "mvtec_ad2_val/anomalydino": -0.518154761904762,
+  "mvtec_ad2_val/dinov3_hr": -0.6953124999999993
+ },
+ "S2_pass": true,
+ "S3_noshift_alarm_pct": 5.985349025974026,
+ "S3_strongshift_alarm_pct_M4": {
+  "anomalydino/shift:shift_1": 64.375,
+  "anomalydino/shift:shift_2": 92.1875,
+  "anomalydino/shift:shift_3": 96.125,
+  "dinov3_hr/shift:shift_1": 48.8125,
+  "dinov3_hr/shift:shift_2": 56.9375,
+  "dinov3_hr/shift:shift_3": 61.68749999999999
+ },
+ "S3_pass": false
+}
+
+== dmax = 1.5 (secondary)
+{
+ "S1_pct_cells_rmse_le_R0": 97.72727272727273,
+ "S1_pass": true,
+ "S2_mean_recall_cost": {
+  "ksdd2/gate": 0.015340909090909655,
+  "ksdd2/anomalydino": 0.46534090909090975,
+  "ksdd2/dinov3_hr": 0.44829545454545405,
+  "visa/gate": -0.35015624999999995,
+  "visa/anomalydino": -0.39583333333333326,
+  "visa/dinov3_hr": -0.6313541666666668,
+  "mvtec/gate": 1.3482243562488634,
+  "mvtec/anomalydino": 0.027990237105609682,
+  "mvtec/dinov3_hr": -0.08478289716825574,
+  "mvtec_ad2_val/anomalydino": -0.518154761904762,
+  "mvtec_ad2_val/dinov3_hr": -0.6953124999999993
+ },
+ "S2_pass": true,
+ "S3_noshift_alarm_pct": 0.9005208333333333,
+ "S3_strongshift_alarm_pct_M4": {
+  "anomalydino/shift:shift_1": 53.31249999999999,
+  "anomalydino/shift:shift_2": 70.4375,
+  "anomalydino/shift:shift_3": 88.8125,
+  "dinov3_hr/shift:shift_1": 29.125,
+  "dinov3_hr/shift:shift_2": 51.6875,
+  "dinov3_hr/shift:shift_3": 52.625
+ },
+ "S3_pass": false
+}
+  [redirect] -> /tmp/dj/scripts/experiments/gate_dj_stage34/w3__e24_selection_rule_w3.json
+saved experiments/transfer_bias_e24/e24_selection_rule_w3.json
+[W3 dmax=1.0] combined: {"S1_pct_cells_rmse_le_R0": 95.83333333333334, "S1_pass": true, "S2_mean_recall_cost": {"ksdd2/gate": 0.015340909090909655, "ksdd2/anomalydino": 0.46534090909090975, "ksdd2/dinov3_hr": 0.44829545454545405, "visa/gate": -0.35015624999999995, "visa/anomalydino": -0.39583333333333326, "visa/dinov3_hr": -0.6313541666666668, "mvtec/gate": 1.3482243562488634, "mvtec/anomalydino": 0.027990237105609682, "mvtec/dinov3_hr": -0.08478289716825574, "mvtec_ad2_val/gate": -0.8468005952380951, "mvtec_ad2_val/anomalydino": -0.518154761904762, "mvtec_ad2_val/dinov3_hr": -0.6953124999999993}, "S2_pass": true, "S3_noshift_alarm_pct": 2.221515376984127, "S3_strongshift_alarm_pct_M4": {"gate/shift:shift_1": 40.0625, "gate/shift:shift_2": 47.125, "gate/shift:shift_3": 54.5625, "anomalydino/shift:shift_1": 60.3125, "anomalydino/shift:shift_2": 81.5, "anomalydino/shift:shift_3": 93.0625, "dinov3_hr/shift:shift_1": 40.3125, "dinov3_hr/shift:shift_2": 55.3125, "dinov3_hr/shift:shift_3": 57.75}, "S3_pass": false}
+[W3 dmax=0.5] combined: {"S1_pct_cells_rmse_le_R0": 95.83333333333334, "S1_pass": true, "S2_mean_recall_cost": {"ksdd2/gate": 0.015340909090909655, "ksdd2/anomalydino": 0.46534090909090975, "ksdd2/dinov3_hr": 0.44829545454545405, "visa/gate": -0.35015624999999995, "visa/anomalydino": -0.39583333333333326, "visa/dinov3_hr": -0.6313541666666668, "mvtec/gate": 1.3482243562488634, "mvtec/anomalydino": 0.027990237105609682, "mvtec/dinov3_hr": -0.08478289716825574, "mvtec_ad2_val/gate": -0.8468005952380951, "mvtec_ad2_val/anomalydino": -0.518154761904762, "mvtec_ad2_val/dinov3_hr": -0.6953124999999993}, "S2_pass": true, "S3_noshift_alarm_pct": 5.825576636904761, "S3_strongshift_alarm_pct_M4": {"gate/shift:shift_1": 54.37499999999999, "gate/shift:shift_2": 56.25, "gate/shift:shift_3": 68.625, "anomalydino/shift:shift_1": 64.375, "anomalydino/shift:shift_2": 92.1875, "anomalydino/shift:shift_3": 96.125, "dinov3_hr/shift:shift_1": 48.8125, "dinov3_hr/shift:shift_2": 56.9375, "dinov3_hr/shift:shift_3": 61.68749999999999}, "S3_pass": false}
+[W3 dmax=1.5] combined: {"S1_pct_cells_rmse_le_R0": 95.83333333333334, "S1_pass": true, "S2_mean_recall_cost": {"ksdd2/gate": 0.015340909090909655, "ksdd2/anomalydino": 0.46534090909090975, "ksdd2/dinov3_hr": 0.44829545454545405, "visa/gate": -0.35015624999999995, "visa/anomalydino": -0.39583333333333326, "visa/dinov3_hr": -0.6313541666666668, "mvtec/gate": 1.3482243562488634, "mvtec/anomalydino": 0.027990237105609682, "mvtec/dinov3_hr": -0.08478289716825574, "mvtec_ad2_val/gate": -0.8468005952380951, "mvtec_ad2_val/anomalydino": -0.518154761904762, "mvtec_ad2_val/dinov3_hr": -0.6953124999999993}, "S2_pass": true, "S3_noshift_alarm_pct": 0.8541232638888889, "S3_strongshift_alarm_pct_M4": {"gate/shift:shift_1": 26.625, "gate/shift:shift_2": 34.625, "gate/shift:shift_3": 37.4375, "anomalydino/shift:shift_1": 53.31249999999999, "anomalydino/shift:shift_2": 70.4375, "anomalydino/shift:shift_3": 88.8125, "dinov3_hr/shift:shift_1": 29.125, "dinov3_hr/shift:shift_2": 51.6875, "dinov3_hr/shift:shift_3": 52.625}, "S3_pass": false}
