@@ -69,9 +69,9 @@ def make_fig1():
 
     stages = [
         (0.05, "#E8F1F8", C_BLUE, "Stage 1: Lab Calibration\n& Predictive Uncertainty",
-         "• N = 50 normal images\n• Conformal $\\hat{\\tau} = S_{(r)}$\n• Beta(5,46): [3.3, 19.2]%\n• JCGM 106 guard band"),
+         "• N = 50 normal images\n• Conformal $\\hat{\\tau} = S_{(r)}$\n• Beta(5,46): [3.3, 19.2]%\n• Tolerance-bound rank"),
         (2.90, "#E8F6F1", C_GREEN, "Stage 2: Field Transfer\n& Conformity Verification",
-         "• $M_{\\mathrm{ver}}$ field normals\n• Beta-Binom. consistency\n• Score shift η vs. FAR\n• Recall: verification-only"),
+         "• $M_{\\mathrm{ver}}$ field normals\n• Accept if $K \\leq K_A$\n• Score shift η vs. FAR\n• Recall: verification-only"),
         (5.75, "#FDF1E6", C_ORANGE, "Stage 3: Few-Shot Field\nRecalibration & Limits",
          "• R1–R3, Φ ($M_{\\mathrm{rec}}$ = 4–20)\n• Unlabeled: π* ≤ 5%\n• Strong shift: recall ceiling\n• Optical limit: clip / blur"),
         (8.60, "#F6ECF3", C_PURPLE, "Stage 4: Post-Verification\nAlarm-Rate Monitoring",

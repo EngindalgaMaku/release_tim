@@ -232,7 +232,7 @@ Contamination Tolerance & Largest $\pi^*$ with $|\Delta\overline{\mathrm{FAR}}| 
 Synthetic Perturbations & Shape adequacy $\ge 75\%$, strong-shift loss $\ge 75\%$, re-ref recovery $\ge 75\%$ & Adequacy pass (98.1\%); loss pass (87.5\%); re-ref fails (66.7\%, recall) \\
 Phase I/II Monitoring & $\mathrm{ANOS}_0 \ge 4{,}000$, faster than $\mathrm{D}_0 \ge 75\%$, detect drops & First 2 pass (92.7\%); drop detection fails (1/5, $W=50$ discreteness) \\
 \midrule
-Post-hoc / Exploratory & Added during revision (not pre-registered) & MVTec shuffle (S1c), oracle \& clipped WCP (S2c), matched-FAR regular-vs-shift control (S2d, registered as 6j before running), fixed-$k$ contamination (S3c, registered as 6k before running), Phase~I $p$-charts \& $\alpha=0.01$ (S4c) \\
+Post-hoc / Exploratory & Added during revision (not pre-registered) & MVTec shuffle (S1c), oracle \& clipped WCP (S2c), matched-FAR regular-vs-shift control (S2d, registered as 6j before running), fixed-$k$ contamination (S3c, registered as 6k before running), station acceptance rule (S1d--S1e, registered as 6l before running), Phase~I $p$-charts \& $\alpha=0.01$ (S4c) \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -337,6 +337,57 @@ Dataset (Stage 4) & $\mathrm{D}_0$ (Lab) & $\mathrm{D}_1$ (Lab 2-s) & Phase I $3
 \end{tabular}
 \\[2pt]
 {\footnotesize Stage 4 rows are the post-hoc identical-draw run; in the pre-registered run (W8), the $\mathrm{D}_2$ share is 1.1/1.2/1.2/1.3\% (VisA/KSDD2/MVTec AD/MVTec AD 2). KSDD2 $\alpha=0.01$ splits are resampled from the 894 clean test normals, i.e., calibration and evaluation are exchangeable by construction (non-independent across draws; per-split FAR SE $\approx \pm 0.33$~pp). Beta-Binomial predictions use the evaluation size $894-N$.}
+\end{center}
+""")
+
+    # ------------------------------------------------------------------ S1d (Acceptance rule, PIPELINE_SPEC 6l)
+    acc_path = os.path.join(EXP, "w5", "acceptance_rule.json")
+    if os.path.exists(acc_path):
+        acc = json.load(open(acc_path))
+        L.append(r"""\subsection*{Table S1d: Station Acceptance Rule $K \le K_A$ (Registered as PIPELINE\_SPEC 6l; $L = 15\%$, $\delta_A = 0.05$, $q = 0.90$)}
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrrrc@{}}
+\toprule
+$N_{\mathrm{cal}}$ & $M_{\mathrm{ver}}$ & $K_A$ & $A_L$ (\%) & $w$ (pp) & $P(\mathrm{accept})$ (\%) & $R_C$ (\%) & $R_P$ (\%) & Posterior 95\% at $K = 0.1M$ (\%) \\
+\midrule""")
+        prevN = None
+        for r_ in acc["part_a"]:
+            if prevN is not None and r_["N_cal"] != prevN:
+                L.append(r"\midrule")
+            prevN = r_["N_cal"]
+            pi_ = r_["posterior95_at_10pct_K"]
+            L.append("%d & %d & %d & %.1f & %.1f & %.1f & %.2f & %.2f & [%.1f, %.1f] \\\\" % (
+                r_["N_cal"], r_["M"], r_["K_A"], 100 * r_["A_L"], r_["guard_band_pp"], 100 * r_["P_accept"],
+                100 * r_["R_C_global"], 100 * r_["R_P_global"], pi_[0], pi_[1]))
+        L.append(r"""\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize $K_A$ is the largest alarm count with specific risk $P(Y > L \mid K) \le \delta_A$ under the posterior $\mathrm{Beta}(a + K,\, b + M - K)$; acceptance limit $A_L = K_A / M$; guard band $w = L - A_L$. $R_C$ and $R_P$ are the global consumer's and producer's risks of JCGM 106 under the Beta-Binomial predictive distribution of $K$. Analytical values agree with a $2 \times 10^6$-sample Monte Carlo check.}
+\end{center}
+
+\subsection*{Table S1e: Observed vs.\ Predicted Station Acceptance on Real Setups (Test Normals as Verification Parts)}
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Dataset & Detector & Units & Cells & Observed (\%) & Predicted (\%) & Diff. [95\% CI] (pp) & Median post.\ width (pp) \\
+\midrule""")
+        dsn = {"visa": "VisA", "ksdd2": "KSDD2", "mvtec": "MVTec AD"}
+        dtn = {"gate_dj": "Hybrid Gate (disj.)", "dinov3_hr": "DINOv3-HR", "anomalydino": "AnomalyDINO", "padim": "PaDiM", "patchcore": "PatchCore"}
+        prev = None
+        for key, v in acc["part_b"].items():
+            ds, dt = key.split("|")
+            if prev is not None and ds != prev:
+                L.append(r"\midrule")
+            prev = ds
+            L.append("%s & %s & %d & %d & %.1f & %.1f & %+.1f [%+.1f, %+.1f] & %.1f \\\\" % (
+                dsn.get(ds, ds), dtn.get(dt, dt), v["n_units"], v["n_cells"], v["accept_obs_pct"], v["accept_pred_pct"],
+                v["diff_pp"], v["diff_ci_pp"][0], v["diff_ci_pp"][1], v["median_post95_width_pp"]))
+        L.append(r"""\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize Each cell is a calibration--test split; $K$ is the alarm count on its $M$ test normals at the $\mathrm{R}_0$ conformal threshold, and the station is accepted if $K \le K_A(M)$. Observed and predicted (Beta-Binomial) acceptance are averaged within units (categories; splits for KSDD2) and then across units; CIs are cluster-bootstrap over units. Pre-stated expectation (6l): observed $\approx$ predicted on VisA and KSDD2, lower on MVTec AD.}
 \end{center}
 """)
 

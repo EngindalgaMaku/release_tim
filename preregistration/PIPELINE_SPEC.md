@@ -267,6 +267,13 @@ Ek olarak: koşullu ARL0'ı nominalin yarısının altında kalan kurulum payı 
 **Çıktılar:** (a) ortalama ΔFAR(k), ΔRecall(k) (k = 0'a göre, bölme içinde eşli); hücre → birim (kategori; KSDD2'de seed) → birimler ortalaması; %95 GA birim-kümeli bootstrap (2000). Betimsel tolerans (W11 ile aynı marj): ΔFAR GA'sı [−2, +2] pp içinde ve ΔRecall GA alt sınırı ≥ −2 pp ise "k tolere ediliyor". (b) Kurulum düzeyinde risk: eşli k = 0'a göre recall kaybı > 5 pp olan kurulumların payı; FAR > %15 olan kurulumların payı (k'de ve k = 0'da).
 **Geçti/kaldı ölçütü yok.** Sonuç ne çıkarsa çıksın raporlanır; makalede kirlenme iddiası bu tablolara göre "M_rec saha örneğinde k kusurlu öğe" diliyle yeniden yazılır.
 
+## 6l. İstasyon kabul kuralı (JCGM 106 tarzı) — ÖN KAYIT 2 Aralık 2026; `scripts/run_acceptance_rule.py --part B` bu commit'ten sonra ilk kez çalıştırılır
+**Neden:** Makaledeki guard band yalnızca bir analoji. Doğrulama ölçümüne (K alarm / M doğrulanmış normal) gerçek bir kabul sınırı ve risk hesabı eklenir.
+**Model:** Ölçülen büyüklük Y = istasyon FAR'ı. Ön bilgi (exchangeable durumda) Y ~ Beta(a, b), (a, b) = (N + 1 − r, r), q = 0.90. Doğrulama: K | Y ~ Binom(M, Y). Posterior: Beta(a + K, b + M − K); istasyona özgü %95 aralık buradan. Spesifikasyon Y ≤ L = %15. Özgül tüketici riski R*(K) = P(Y > L | K). Kural: K ≤ K_A ise kabul; K_A = R*(K) ≤ δ = %5 olan en büyük K; kabul sınırı A_L = K_A / M, guard band w = L − A_L. Global riskler (JCGM 106 Bölüm 9): R_C = Σ_{K≤K_A} BB(K) R*(K), R_P = Σ_{K>K_A} BB(K)(1 − R*(K)).
+**Kısım A (analitik, veri yok; commit'ten önce çalıştırıldı ve Monte Carlo ile doğrulandı):** N ∈ {30, 50, 100}, M ∈ {30, 50, 100, 150, 200, 400} için K_A, A_L, w, P(kabul), R_C, R_P.
+**Kısım B (veri; bu commit'ten sonra):** Tablo III kurulumları (R0 eşiği; VisA, KSDD2, MVTec AD; Hybrid Gate disjoint, DINOv3-HR, AnomalyDINO, PaDiM, PatchCore). Her hücrede K = test normallerindeki alarm, M = test normali sayısı, (a, b) hücrenin kalibrasyon boyutundan. Gözlenen kabul oranı ile tahmin edilen oran (hücre ortalaması P_BB(K ≤ K_A)) karşılaştırılır; fark için %95 GA kategori-kümeli bootstrap (KSDD2: seed), 2000 tekrar. Ayrıca posterior %95 aralığının medyan genişliği.
+**Önceden yazılan beklenti ve yorum (geçti/kaldı yok):** Exchangeable veri setlerinde (VisA, KSDD2) gözlenen ≈ tahmin; transfer bias olan MVTec AD'de gözlenen < tahmin (kural sapmayı reddetme olarak yakalar). Sonuç hangi yönde çıkarsa çıksın raporlanır.
+
 ## 7. Maliyet modeli 🔶
 E[t(x)] = t_read + t_gate + f(π)·t_stage2, f(π) = π·recall + (1 − π)·FAR.
 - Bileşen süreleri ölçülür ✅; benchmark akışında duvar saati ile toplanabilirlik ±%1–3 ✅.
@@ -312,3 +319,4 @@ E[t(x)] = t_read + t_gate + f(π)·t_stage2, f(π) = π·recall + (1 − π)·FA
 - **G3 öz-kontrol, ikinci tur (30 Kasım 09:33):** PatchCore PASS (görüntü başına 1024 yama, coreset oranı 0.100). PaDiM: ortalama farkı 1.7e-6, ters kovaryans göreli farkı 1.00e-3, görüntü skoru 8.647208 (anomalib) vs 8.647322 (bizim; göreli fark 1.3e-5). Ters kovaryans eşiği (1e-3) sınırda aşıldı: anomalib kovaryansı float32, biz float64 hesaplıyoruz. Eşik 1e-2'ye çekildi; belirleyici ölçüt skorların özdeşliği (≤ 1e-3 göreli), o değişmedi. Hiçbir G3 skoru üretilmeden yapıldı.
 - **v1.8 / B1 (6j) post-hoc kontrol ön kaydı (2 Aralık 2026):** eşleşmiş %10 FAR recall, normal ışık vs kayma, aynı hücrelerde; script commit'ten sonra çalıştırılır.
 - **v1.9 / 6k (2 Aralık 2026):** sabit k kusurlu öğe ile kirlenme (W11 takibi, hakem M5); script commit'ten sonra çalıştırılır.
+- **v2.0 / 6l (2 Aralık 2026):** istasyon kabul kuralı ve global/özgül riskler; Kısım B commit'ten sonra çalıştırılır.

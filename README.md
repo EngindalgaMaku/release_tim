@@ -22,6 +22,7 @@ MVTec AD, VisA (official 1-class split), KolektorSDD2 and MVTec AD 2 are downloa
 | Controlled perturbations / re-referencing | `analyze_g2.py`, `audit_m2_g2.py` |
 | MVTec AD 2 oracle recall and score-space WCP diagnostics (post-hoc, Table S2c) | `run_extra_experiments.py` |
 | Matched-FAR regular-vs-shift control (post-hoc, registered as 6j, Table S2d) | `run_b1_matched_far_control.py` |
+| Station acceptance rule (post-hoc, registered as 6l, Tables II, S1d, S1e) | `run_acceptance_rule.py` |
 | Monitoring | `analyze_w8_monitoring.py`, `run_extra_experiments.py` |
 | Figures / supplement tables | `make_tim_figures.py`, `make_supplement.py` |
 

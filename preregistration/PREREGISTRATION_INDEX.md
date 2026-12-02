@@ -16,6 +16,7 @@ Analysis plans and pass/fail criteria were written in `PIPELINE_SPEC.md` (in Tur
 | [`59e9a13`](https://github.com/EngindalgaMaku/clip-dinov3-cascade-anomaly-detection/commit/59e9a13294f5f5850786addd1bf035c8e66a3f8f) | 2026-11-30 17:19 | W8: monitoring, ARL0/ARL1, two-sided limits, Phase I/II (Jeffreys prior) |  |
 | [`0d111db`](https://github.com/EngindalgaMaku/clip-dinov3-cascade-anomaly-detection/commit/0d111dbee37f695c8f3d28787c4a1e6549512772) | 2026-12-02 09:46 | 6j (post-hoc, descriptive): recall at matched 10% FAR, regular vs. shifted lighting in the same MVTec AD 2 cells | Registered after the related oracle results had been seen, but before this control was run; reported as post-hoc (Table S2d). |
 | [`c4fc24a`](https://github.com/EngindalgaMaku/clip-dinov3-cascade-anomaly-detection/commit/c4fc24ac662b2dadd2194d02a10738e81b1ceb72) | 2026-12-02 10:28 | 6k (post-hoc follow-up of W11): exactly k = 1, 2, 3 defective items in the field sample | Prompted by an independent review; registered before the first run; reported as post-hoc (Table S3c). |
+| [`06d0c1f`](https://github.com/EngindalgaMaku/clip-dinov3-cascade-anomaly-detection/commit/06d0c1f519dd9ea21f025ac8cbbc50ff24343b20) | 2026-12-02 16:25 | 6l: station acceptance rule $K \le K_A$ (JCGM 106 guard band on the verification count); part A analytical, part B applied to VisA, KSDD2, MVTec AD setups | Prompted by an independent review; part B registered with its expected outcome before the first run (Tables S1d, S1e). |
 
 ## Analyses added after pre-registration (exploratory)
 
