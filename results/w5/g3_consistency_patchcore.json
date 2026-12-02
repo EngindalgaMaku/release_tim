@@ -1,0 +1,24 @@
+{
+ "visa": {
+  "dataset": "visa",
+  "n_cells": 240,
+  "D_pp": -2.9161519175047177,
+  "ci95": [
+   -10.303365566439279,
+   5.377414336120329
+  ],
+  "primary_abs_D_le_5pp": true,
+  "secondary_ci_contains_0": true
+ },
+ "ksdd2": {
+  "dataset": "ksdd2",
+  "n_cells": 20,
+  "D_pp": 3.4323319318229792,
+  "ci95": [
+   -11.56766806817702,
+   23.43233193182298
+  ],
+  "primary_abs_D_le_5pp": true,
+  "secondary_ci_contains_0": true
+ }
+}

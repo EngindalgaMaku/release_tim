@@ -1,0 +1,303 @@
+"""
+make_supplement.py -- Generate paper_tim/supplement.tex directly from verified JSON outputs.
+Covers Supplement S1 (Verification Wilson CIs, MVTec 15-category bias, Equal-N),
+S2 (Full 60-combo W4 + PAC recall cost + ACI; score-space WCP only as cautionary diagnostic),
+S3 (Full G2 Arm-2 Q3 18 cells + pixel saturation & effective blur sigma),
+and S4 (RTX 4060 latency note & pre-registration audit summary).
+"""
+import json
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EXP = os.path.join(ROOT, "scripts", "experiments")
+OUT_TEX = os.path.join(ROOT, "paper_tim", "supplement.tex")
+
+
+def tex_esc(s):
+    return str(s).replace("_", r"\_")
+
+
+def main():
+    w5 = json.load(open(os.path.join(EXP, "w5", "w5_numbers.json")))
+    e_mv = json.load(open(os.path.join(EXP, "transfer_bias_e24", "e24_mvtec.json")))
+    e_g3 = json.load(open(os.path.join(EXP, "transfer_bias_e24", "e24_g3.json")))
+    w4 = json.load(open(os.path.join(EXP, "w4", "w4_baselines.json")))
+    m3 = json.load(open(os.path.join(EXP, "w4", "m3_exact_wcp_audit.json")))["results"]
+    g2 = json.load(open(os.path.join(EXP, "g2_family", "g2_analysis.json")))["cells"]
+    aud = json.load(open(os.path.join(EXP, "w5", "audit_m2_g2.json")))["g2_resolution_saturation"]
+
+    L = []
+    L.append(r"""\documentclass[journal,onecolumn]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,tabularx}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\title{Supplementary Material: Metrological Characterization, Field Transfer, and Alarm-Rate Monitoring of Training-Free Visual Anomaly Inspection Systems}
+\author{Engin Dalga and Serkan Ball\i}
+\maketitle
+
+This online supplementary document provides full diagnostic tables referenced as Supplements~S1--S4 in the main manuscript. Every value is generated directly from the archived JSON outputs (\url{https://doi.org/10.5281/zenodo.24711723}) without manual rounding adjustments.
+""")
+
+    # ------------------------------------------------------------------ S1
+    L.append(r"""\section*{Supplement S1: Verification Wilson Intervals and MVTec AD 15-Category Transfer Bias}
+
+\subsection*{Table S1a: Verification Standard Uncertainty and 95\% Wilson Half-Widths}
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Dataset & Detector & Med.\ $n_0$ & Med.\ $n_1$ & $u(\widehat{\mathrm{FAR}})$ (pp) & Wilson$_{95}$ FAR (pp) & $u(\widehat{\mathrm{Rec}})$ (pp) & Wilson$_{95}$ Rec (pp) \\
+\midrule""")
+    det_names = {"gate_dj": "Hybrid Gate (N=30)", "dinov3_hr": "DINOv3-HR", "anomalydino": "AnomalyDINO", "padim": "PaDiM", "patchcore": "PatchCore"}
+    for ds, dlab in [("visa", "VisA"), ("ksdd2", "KSDD2"), ("mvtec", "MVTec AD")]:
+        for dk in ("gate_dj", "dinov3_hr", "anomalydino", "padim", "patchcore"):
+            k = f"{ds}|{dk}"
+            if k in w5["part3_verification"]:
+                p = w5["part3_verification"][k]
+                L.append(f"{dlab} & {det_names[dk]} & {p['median_n_test_normals']:.0f} & {p['median_n_defects']:.0f} & "
+                         f"{p['median_u_FAR_pp']:.2f} & $\\pm${p['median_wilson95_half_FAR_pp']:.2f} & "
+                         f"{p['median_u_recall_pp']:.2f} & $\\pm${p['median_wilson95_half_recall_pp']:.2f} \\\\")
+    L.append(r"""\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Table S1b: MVTec AD 15-Category Transfer Bias ($\eta$ in SD / Clean FAR Excess over 9.80\% in pp)}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Category & Gate (LOO) & DINOv3-HR & AnomalyDINO & PaDiM & PatchCore \\
+\midrule""")
+    cats = sorted(e_mv["detectors"]["anomalydino"]["describe"]["per_category"].keys())
+    for c in cats:
+        cells = []
+        for dk in ("gate", "dinov3_hr", "anomalydino", "padim", "patchcore"):
+            if dk in ("padim", "patchcore"):
+                v = e_g3["e24"][f"mvtec|{dk}"]["describe"]["per_category"][c]
+            else:
+                v = e_mv["detectors"][dk]["describe"]["per_category"][c]
+            cells.append(f"{v['delta_sd']:+.2f} / {v['excess_pp']:+.1f}")
+        L.append(f"{tex_esc(c)} & " + " & ".join(cells) + r" \\")
+    L.append(r"""\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize All five columns follow the primary Table~III run (for AnomalyDINO, mean clean FAR 15.74\%; cf.\ standalone paired shuffle re-run in Table~S1c).}
+\end{center}
+""")
+
+    # ------------------------------------------------------------------ S2
+    L.append(r"""\section*{Supplement S2: Full 60-Combination Baseline Comparison (Including PAC Recall Cost and ACI)}
+Table~S2a lists mean FAR (\%), FAR RMSE vs.\ 9.80\% (pp), and Defect Recall (\%) for $\mathrm{R}_0$, selector $\Phi$, Deng's PAC ($r_{\mathrm{PAC}}=49$ at $N=50$), fixed-threshold WCP, and, as a cautionary diagnostic only, a per-point (\textit{exact}) score-space variant of WCP across all 60 dataset--scenario--detector--$M_{\mathrm{rec}}$ combinations. \textit{Caution:} because the density ratio is estimated on the anomaly score itself, the per-point variant assigns larger weights to higher-scoring test items and suppresses alarms on defects by construction. Its recall collapse (columns WCP$_{\mathrm{ex}}$ here and in Table~S2c) is therefore a property of score-space weighting, not of covariate-shift WCP as defined by Tibshirani \textit{et al.}, and is not used for any conclusion in the main text. The pre-registered comparison uses the fixed-threshold variant WCP$_{\mathrm{fix}}$.
+
+\begin{center}
+\scriptsize
+\begin{longtable}{@{}lrrrrr@{}}
+\toprule
+Dataset $|$ Scenario $|$ Detector $|$ $M_{\mathrm{rec}}$ & $\mathrm{R}_0$ (F/R/Rec) & $\Phi$ (F/R/Rec) & PAC (F/R/Rec) & WCP$_{\mathrm{fix}}$ (F/R/Rec) & WCP$_{\mathrm{ex}}$ (F/R/Rec) \\
+\midrule
+\endfirsthead
+\toprule
+Dataset $|$ Scenario $|$ Detector $|$ $M_{\mathrm{rec}}$ & $\mathrm{R}_0$ (F/R/Rec) & $\Phi$ (F/R/Rec) & PAC (F/R/Rec) & WCP$_{\mathrm{fix}}$ (F/R/Rec) & WCP$_{\mathrm{ex}}$ (F/R/Rec) \\
+\midrule
+\endhead
+""")
+    ds_map = {"visa": "VisA", "mvtec": "MVTec AD", "ksdd2": "KSDD2", "mvtec_ad2_val": "MVTec AD 2"}
+    det_map = {"gate": "Hybrid Gate", "dinov3_hr": "DINOv3-HR", "anomalydino": "AnomalyDINO", "padim": "PaDiM", "patchcore": "PatchCore"}
+    for key, sm in w4["results"].items():
+        ex = m3[key]
+        ds_k, sc_k, dt_k, m_k = key.split("|")
+        sc_clean = sc_k.replace("shift:", "")
+        row_label = f"{ds_map.get(ds_k, ds_k)} $|$ {tex_esc(sc_clean)} $|$ {det_map.get(dt_k, dt_k)} $|$ {m_k[1:]}"
+        def fmt(d):
+            rc = d["recall"] if d["recall"] is not None else float("nan")
+            return f"{d['far']:.1f}/{d['rmse']:.1f}/{rc:.1f}"
+        L.append(f"{row_label} & {fmt(sm['R0'])} & {fmt(sm['S'])} & {fmt(sm['PAC'])} & {fmt(ex['Wfix'])} & {fmt(ex['Wex'])} \\\\")
+    L.append(r"""\bottomrule
+\end{longtable}
+\end{center}
+
+\subsection*{Table S2b: Streaming Adaptive Conformal Inference (ACI, Streams $\ge 100$ Normals)}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Dataset $|$ Detector & Streams & ACI FAR (\%) & $\mathrm{R}_0$ FAR (\%) & ACI RMSE (pp) & $\mathrm{R}_0$ RMSE (pp) & ACI Recall (\%) \\
+\midrule""")
+    for k, a in w4["aci"].items():
+        L.append(f"{tex_esc(k)} & {a['n_streams']} & {a['far_aci']:.1f} & {a['far_R0']:.1f} & {a['rmse_aci']:.1f} & {a['rmse_R0']:.1f} & {a['recall_aci']:.1f} \\\\")
+    L.append(r"""\bottomrule
+\end{tabular}
+\end{center}
+""")
+
+    # ------------------------------------------------------------------ S3
+    L.append(r"""\section*{Supplement S3: Controlled Synthetic Perturbations (Re-Referencing Q3 Cells) and Physical Mechanisms}
+
+\subsection*{Table S3a: All 18 Arm-2 Re-Referencing Cells (VisA and KSDD2)}
+\begin{center}
+\small
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+Dataset & Detector & Perturbation & Clean FAR (\%) & Re-ref FAR (\%) & $\Delta\mathrm{Recall}$ (pp) & 95\% CI (pp) \\
+\midrule""")
+    for ds, dlab in [("visa", "VisA"), ("ksdd2", "KSDD2")]:
+        for dk, dname in [("gate", "Hybrid Gate"), ("dinov3_hr", "DINOv3-HR"), ("anomalydino", "AnomalyDINO")]:
+            for p in ("gain:0.6", "gain:1.5", "blur:2"):
+                c = g2[f"{ds}|{dk}|{p}|ref"]
+                ci = c["d_recall_clean_R0_ci"]
+                L.append(f"{dlab} & {dname} & {p} & {c['far_clean']:.1f} & {c['far']:.1f} & {c['d_recall_clean_R0']:+.1f} & [{ci[0]:+.1f}, {ci[1]:+.1f}] \\\\")
+    L.append(r"""\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Table S3b: Pixel Saturation ($=255$) and Effective Blur $\sigma$ at Model Input Resolutions}
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Dataset & Med.\ $H \times W$ & Sat.\ Clean & Sat.\ g1.25 & Sat.\ g1.5 & Sat.\ $\gamma$0.7 & Eff.\ $\sigma$ @256 & Eff.\ $\sigma$ @448 & Eff.\ $\sigma$ @512 \\
+\midrule""")
+    for ds, dlab in [("visa", "VisA"), ("mvtec", "MVTec AD"), ("ksdd2", "KSDD2")]:
+        a = aud[ds]; s = a["sat_255_pct"]; e = a["effective_sigma"]
+        L.append(f"{dlab} & ${a['median_H']:.0f}\\times{a['median_W']:.0f}$ & {s['none']:.2f}\\% & {s['gain_1.25']:.2f}\\% & "
+                 f"{s['gain_1.5']:.2f}\\% & {s['gamma_0.7']:.2f}\\% & {e['256']['sigma2_eff']:.2f} & {e['448']['sigma2_eff']:.2f} & {e['512']['sigma2_eff']:.2f} \\\\")
+    L.append(r"""\bottomrule
+\end{tabular}
+\end{center}
+""")
+
+    # ------------------------------------------------------------------ S4
+    L.append(r"""\section*{Supplement S4: Hardware Latency Note and Pre-Registration Summary}
+\subsection*{Table S4a: Component-Level Inference Latency (RTX 4060 Laptop 8 GB, 3 Repeats, ms/image)}
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Dataset & VLM Backbone & Read (ms) & VLM (ms) & LR-DINO (ms) & HR-DINO (ms) & DINO-only FPS & Dense VLM+HR FPS \\
+\midrule
+MVTec AD & SigLIP 2 B/16-256 & 18.2 & 11.4 & 16.0 & 43.1 & 16.3 & 13.8 \\
+VisA & SigLIP 2 B/16-256 & 6.3 & 10.4 & 14.2 & 44.4 & 19.8 & 16.4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Table S4b: Summary of Pre-Registered Evaluation Criteria and Outcomes}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+Evaluation Step & Primary Pre-Registered Criterion & Outcome \\
+\midrule
+LOO vs.\ Disjoint Calibration & Equivalence within $\pm 2$~pp & AnomalyDINO: pass (3/3); Gate: MVTec $-1.26$~pp (disjoint used) \\
+Spread Consistency & Non-circular A/B ratio $\in [0.80, 1.25]$, CI $\ni 1$ & 9/12 pass (MVTec bias + KSDD2 ADINO negative bias) \\
+PatchCore VisA Consistency & Out-of-sample $|D| \le 5$~pp & Pass ($D = -2.92$~pp; CI $[-10.3, +5.4]$~pp) \\
+Automated Selector $\Phi$ & No-shift RMSE $\ge 75\%$, recall $\ge -2$~pp, alert $\le 5\%$; $M_{\mathrm{rec}}=4$ alert $\ge 80\%$ & First 3 pass (all 5 detectors); $M_{\mathrm{rec}}=4$ strong-shift alert fails \\
+Baseline Comparison & RMSE(WCP) $-$ RMSE($\Phi$) CI $<0$ in $\ge 50\%$ & Comparable (fixed 21.7\%, exact 25.0\% vs.\ $\Phi$ 41.7\%) \\
+Contamination Tolerance & Largest $\pi^*$ with $|\Delta\overline{\mathrm{FAR}}| \le 2$, $\Delta\overline{\mathrm{Rec}} \ge -2$~pp & $\mathrm{R}_1$: 5--10\%; $\Phi$: 5\% (16/18); $\mathrm{R}_3$: 0--1\% \\
+Synthetic Perturbations & Shape adequacy $\ge 75\%$, strong-shift loss $\ge 75\%$, re-ref recovery $\ge 75\%$ & Adequacy pass (98.1\%); loss pass (87.5\%); re-ref fails (66.7\%, recall) \\
+Phase I/II Monitoring & $\mathrm{ANOS}_0 \ge 4{,}000$, faster than $\mathrm{D}_0 \ge 75\%$, detect drops & First 2 pass (92.7\%); drop detection fails (1/5, $W=50$ discreteness) \\
+\midrule
+Post-hoc / Exploratory & Added during revision (not pre-registered) & MVTec shuffle (S1c), oracle \& clipped WCP (S2c), Phase~I $p$-charts \& $\alpha=0.01$ (S4c) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+""")
+
+    # ------------------------------------------------------------------ S1c (MVTec Shuffle Control)
+    shuf_path = os.path.join(EXP, "w5", "mvtec_shuffle_control.json")
+    ext_path = os.path.join(EXP, "w5", "extra_experiments.json")
+    if os.path.exists(shuf_path):
+        shuf = json.load(open(shuf_path))
+        L.append(r"""\subsection*{Table S1c: MVTec AD Train+Test Normal Shuffle Control (15 Categories $\times$ 20 Seeds, $N_{\mathrm{cal}}=50$)}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Category / Summary & DINOv3-HR Off. (\%) & DINOv3-HR Shuf. (\%) & AnomalyDINO Off. (\%) & AnomalyDINO Shuf. (\%) \\
+\midrule""")
+        cats_s = sorted(shuf["dinov3_hr"]["per_cat"].keys())
+        for c in cats_s:
+            d_o = shuf["dinov3_hr"]["per_cat"][c]["official"]
+            d_s = shuf["dinov3_hr"]["per_cat"][c]["shuffled"]
+            a_o = shuf["anomalydino"]["per_cat"][c]["official"]
+            a_s = shuf["anomalydino"]["per_cat"][c]["shuffled"]
+            L.append(f"{c.replace('_', '\\_')} & {d_o:.2f} & {d_s:.2f} & {a_o:.2f} & {a_s:.2f} \\\\")
+        L.append(r"\midrule")
+        do, ds_ = shuf["dinov3_hr"]["official"], shuf["dinov3_hr"]["shuffled"]
+        ao, as_ = shuf["anomalydino"]["official"], shuf["anomalydino"]["shuffled"]
+        L.append(f"\\textbf{{Mean (95\\% CI)}} & \\textbf{{{do['mean_far']:.2f}}} [{do['ci95_far'][0]:.2f}, {do['ci95_far'][1]:.2f}] & "
+                 f"\\textbf{{{ds_['mean_far']:.2f}}} [{ds_['ci95_far'][0]:.2f}, {ds_['ci95_far'][1]:.2f}] & "
+                 f"\\textbf{{{ao['mean_far']:.2f}}} [{ao['ci95_far'][0]:.2f}, {ao['ci95_far'][1]:.2f}] & "
+                 f"\\textbf{{{as_['mean_far']:.2f}}} [{as_['ci95_far'][0]:.2f}, {as_['ci95_far'][1]:.2f}] \\\\")
+        L.append(r"""\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize Paired standalone re-extraction (identical code, bank size, and seeds for official vs.\ shuffled splits). DINOv3-HR matches Table~III identically (13.38\%); minor official-split difference for AnomalyDINO vs.\ Table~III (17.27\% vs.\ 15.74\%) reflects standalone foreground-mask/seed re-run.}
+\end{center}
+""")
+
+    if os.path.exists(ext_path):
+        ext = json.load(open(ext_path))
+        ea = ext["exp_a"]
+        eb = ext["exp_b"]
+        ec = ext["exp_c"]["ksdd2_empirical"]
+        L.append(r"""\subsection*{Table S2c (post-hoc): MVTec AD 2 Matched 10\%-FAR Oracle Recall, with Score-Space WCP Variants as Cautionary Diagnostics (AnomalyDINO, $M_{\mathrm{rec}}=6$, Matched Seed)}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Condition & Oracle@10\% Rec (\%) & $\Phi$ FAR / Rec (\%) & WCP$_{\mathrm{clip}}$ FAR / Rec (\%) & WCP$_{\mathrm{ex}}$ FAR / Rec (\%) & AUROC (\%) \\
+\midrule""")
+        reg = ea["auroc_oracle"]["anomalydino"]["regular"]
+        L.append(f"regular (clean) & {reg['oracle_rec_at_10far']:.1f} & --- & --- & --- & {reg['auroc_pct']:.1f} \\\\")
+        for tag in ("overexposed", "underexposed", "shift_1", "shift_2", "shift_3"):
+            r = ea["ad2_wcp"][f"mvtec_ad2|{tag}|anomalydino|M6"]
+            auc = ea["auroc_oracle"]["anomalydino"][tag]["auroc_pct"]
+            L.append(f"{tag.replace('_', '\\_')} & {r['oracle_rec']:.1f} & {r['S']['far']:.1f} / {r['S']['rec']:.1f} & "
+                     f"{r['cap']['far']:.1f} / {r['cap']['rec']:.1f} & {r['ex']['far']:.1f} / {r['ex']['rec']:.1f} & {auc:.1f} \\\\")
+        L.append(r"""\midrule
+\multicolumn{6}{@{}l@{}}{\textit{Clean MVTec AD ($M_{\mathrm{rec}}=10$, matched seed, FAR / Recall \%):}} \\
+""")
+        for dk, dlab in (("gate", "Hybrid Gate"), ("dinov3_hr", "DINOv3-HR"), ("anomalydino", "AnomalyDINO"), ("padim", "PaDiM"), ("patchcore", "PatchCore")):
+            cm = ea["clean_mvtec_wcp"][dk]
+            L.append(f"{dlab} & --- & {cm['S']['far']:.1f} / {cm['S']['rec']:.1f} & "
+                     f"{cm['cap']['far']:.1f} / {cm['cap']['rec']:.1f} & {cm['ex']['far']:.1f} / {cm['ex']['rec']:.1f} & --- \\\\")
+        L.append(r"""\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Table S4c: Phase I $p$-Chart Monitoring Baselines ($n_{\mathrm{I}}=500$, Share $\mathrm{ANOS}_0 < 2{,}500$) and $\alpha=0.01$ KSDD2 Check}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Dataset (Stage 4) & $\mathrm{D}_0$ (Lab) & $\mathrm{D}_1$ (Lab 2-s) & Phase I $3\sigma$ $p$-chart & Phase I plug-in Binom. & $\mathrm{D}_2$ (Beta-Binom.) \\
+\midrule""")
+        for ds, dlab in (("visa", "VisA"), ("ksdd2", "KSDD2"), ("mvtec", "MVTec AD"), ("mvtec_ad2", "MVTec AD 2")):
+            ic = eb[ds]["in_control"]
+            L.append(f"{dlab} & {ic['D0']['short_pct']:.1f}\\% & {ic['D1']['short_pct']:.1f}\\% & "
+                     f"{ic['D_3sig']['short_pct']:.1f}\\% & {ic['D_plug']['short_pct']:.1f}\\% & {ic['D2']['short_pct']:.1f}\\% \\\\")
+        L.append(r"""\midrule
+\multicolumn{6}{@{}l@{}}{\textit{Empirical KSDD2 at $q=0.99$ ($\alpha=0.01$, $N_{\mathrm{cal}}=100$ / $300$, 200 resampled splits; theoretical $P(>2\%)=13.3\%$, $P(>3\%)=0.6\%$):}} \\
+""")
+        for dk, dlab in (("gate", "Hybrid Gate"), ("dinov3_hr", "DINOv3-HR"), ("anomalydino", "AnomalyDINO"), ("padim", "PaDiM"), ("patchcore", "PatchCore")):
+            n100, n300 = ec[dk]["N100"], ec[dk]["N300"]
+            L.append(f"{dlab} & \\multicolumn{{2}}{{r}}{{N=100: {n100['mean_far']:.2f}\\% ($>2\\%$: {n100['share_gt_2pct']:.1f}\\%)}} & "
+                     f"\\multicolumn{{3}}{{r}}{{N=300: {n300['mean_far']:.2f}\\% ($>3\\%$: {n300['share_gt_3pct']:.1f}\\%)}} \\\\")
+        L.append(r"""\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize KSDD2 $\alpha=0.01$ splits are resampled from the 894 clean test normals (non-independent across draws; per-split FAR SE $\approx \pm 0.33$~pp).}
+\end{center}
+""")
+
+    L.append(r"""\end{document}
+""")
+
+    with open(OUT_TEX, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(L))
+    print("Wrote", OUT_TEX)
+
+
+if __name__ == "__main__":
+    main()

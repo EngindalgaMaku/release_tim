@@ -1,0 +1,29 @@
+# Measurement framework for training-free visual anomaly inspection
+
+Code and aggregated results for the manuscript *Metrological Characterization, Field Transfer, and Alarm-Rate Monitoring of Training-Free Visual Anomaly Inspection Systems* (E. Dalga, S. Ballı; submitted to IEEE Transactions on Instrumentation and Measurement).
+
+## Contents
+- `scripts/` - score extraction (GPU) and all analyses (CPU). Detector scoring: `run_cascade_final.py` (hybrid gate, DINOv3-HR), `run_cascade_ad_stage2.py` (AnomalyDINO, official code required), `run_g3_detectors.py` (PaDiM, PatchCore via anomalib 2.7.1), `run_g1_gate_disjoint.py`, `run_g2_family.py` + `perturb.py` (controlled perturbations), `run_mvtec_shuffle_control.py`.
+- `results/` - aggregated JSON outputs behind every table and figure.
+- `preregistration/` - the analysis plan with pass/fail criteria (`PIPELINE_SPEC.md`) and an index of the commits that registered each analysis before it was run (`PREREGISTRATION_INDEX.md`).
+- Per-image score files (`*.npz`, about 40 MB) are archived on Zenodo (see the DOI in the paper); unzip them into `scripts/experiments/` to rerun every analysis without a GPU.
+
+## Data
+MVTec AD, VisA (official 1-class split), KolektorSDD2 and MVTec AD 2 are downloaded from their official sources. Set `AD_DATA_ROOT` to the folder that contains them (layout in `scripts/ad_datasets.py`). AnomalyDINO: set `ANOMALYDINO_DIR` to a clone of the official repository.
+
+## Reproducing the paper (CPU only, from the archived scores)
+| Paper element | Script |
+|---|---|
+| Table I (Beta prediction), Sec. V-A consistency | `w5_numbers.py`, `w6_w5_intervals.py`, `analyze_g3_consistency.py` |
+| LOO vs disjoint audit | `analyze_g1.py` |
+| Transfer bias, recalibration, selector | `analyze_transfer_bias_e24.py`, `analyze_e24_controls.py`, `analyze_e24_intervals.py`, `analyze_e24_selection_rule.py`, `analyze_e24_g3.py` |
+| Baseline comparison (PAC, WCP, ACI) | `analyze_w4_baselines.py`; diagnostic: `verify_m3_exact_wcp.py` |
+| Contamination | `analyze_w11_contamination.py` |
+| Controlled perturbations / re-referencing | `analyze_g2.py`, `audit_m2_g2.py` |
+| Monitoring | `analyze_w8_monitoring.py`, `run_extra_experiments.py` |
+| Figures / supplement tables | `make_tim_figures.py`, `make_supplement.py` |
+
+Seeds: 20 per category (0-19); the permutation for each category and seed is defined in the scoring scripts (`seed_perm`).
+
+## License
+MIT (code). Datasets keep their own licenses.

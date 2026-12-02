@@ -1,0 +1,11 @@
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+opencv-python>=4.8
+pillow>=10.0
+torch>=2.1
+torchvision>=0.16
+open_clip_torch
+timm
+threadpoolctl
+anomalib==2.7.1   # only for PaDiM / PatchCore (run_g3_detectors.py)

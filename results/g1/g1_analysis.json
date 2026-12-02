@@ -1,0 +1,90 @@
+{
+ "G1a_anomalydino": [
+  {
+   "dataset": "mvtec",
+   "n_categories": 15,
+   "n_seeds": 20,
+   "bootstrap_unit": "category",
+   "mean_e_LOO_pp": 5.934320769925889,
+   "mean_e_disjoint_pp": 5.422878925661816,
+   "delta_e_pp": 0.5114418442640725,
+   "ci95": [
+    -0.3204191625863071,
+    1.5184944938099882
+   ],
+   "equivalent_within_2pp": true
+  },
+  {
+   "dataset": "visa",
+   "n_categories": 12,
+   "n_seeds": 20,
+   "bootstrap_unit": "category",
+   "mean_e_LOO_pp": 0.5861911926486776,
+   "mean_e_disjoint_pp": 0.6868237559050034,
+   "delta_e_pp": -0.10063256325632561,
+   "ci95": [
+    -0.6425464108910891,
+    0.5224216171617151
+   ],
+   "equivalent_within_2pp": true
+  },
+  {
+   "dataset": "ksdd2",
+   "n_categories": 1,
+   "n_seeds": 20,
+   "bootstrap_unit": "seed",
+   "mean_e_LOO_pp": -2.203250427687853,
+   "mean_e_disjoint_pp": -1.7278589288064208,
+   "delta_e_pp": -0.47539149888143173,
+   "ci95": [
+    -1.0907438478747207,
+    0.26300335570469713
+   ],
+   "equivalent_within_2pp": true
+  }
+ ],
+ "G1b_gate": [
+  {
+   "dataset": "mvtec",
+   "n_categories": 15,
+   "n_seeds": 20,
+   "bootstrap_unit": "category",
+   "mean_e_LOO_pp": 2.68880997651288,
+   "mean_e_disjoint_pp": 3.949244971037226,
+   "delta_e_pp": -1.2604349945243467,
+   "ci95": [
+    -2.455928518064896,
+    -0.14124077996459963
+   ],
+   "equivalent_within_2pp": false
+  },
+  {
+   "dataset": "visa",
+   "n_categories": 12,
+   "n_seeds": 20,
+   "bootstrap_unit": "category",
+   "mean_e_LOO_pp": 0.15016258978839142,
+   "mean_e_disjoint_pp": -0.24876148905213308,
+   "delta_e_pp": 0.3989240788405245,
+   "ci95": [
+    -0.3629220432716868,
+    1.0458258940220422
+   ],
+   "equivalent_within_2pp": true
+  },
+  {
+   "dataset": "ksdd2",
+   "n_categories": 1,
+   "n_seeds": 20,
+   "bootstrap_unit": "seed",
+   "mean_e_LOO_pp": 1.5831030398736685,
+   "mean_e_disjoint_pp": 0.898643284982317,
+   "delta_e_pp": 0.6844597548913516,
+   "ci95": [
+    -2.727173354728335,
+    4.0569429763678615
+   ],
+   "equivalent_within_2pp": false
+  }
+ ]
+}

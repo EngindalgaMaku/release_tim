@@ -1,0 +1,162 @@
+{
+  "dinov3_hr": {
+    "official": {
+      "mean_far": 13.375587394121913,
+      "ci95_far": [
+        9.2278109080569,
+        18.256648222066197
+      ],
+      "share_gt15": 33.333333333333336
+    },
+    "shuffled": {
+      "mean_far": 10.413063416232795,
+      "ci95_far": [
+        9.61984934119882,
+        11.172772945173982
+      ],
+      "share_gt15": 24.0
+    },
+    "per_cat": {
+      "bottle": {
+        "official": 5.75,
+        "shuffled": 8.0
+      },
+      "cable": {
+        "official": 6.206896551724137,
+        "shuffled": 11.293103448275861
+      },
+      "capsule": {
+        "official": 11.521739130434781,
+        "shuffled": 10.652173913043477
+      },
+      "carpet": {
+        "official": 17.678571428571423,
+        "shuffled": 13.035714285714283
+      },
+      "grid": {
+        "official": 25.71428571428571,
+        "shuffled": 8.333333333333332
+      },
+      "hazelnut": {
+        "official": 3.75,
+        "shuffled": 9.875
+      },
+      "leather": {
+        "official": 8.59375,
+        "shuffled": 12.03125
+      },
+      "metal_nut": {
+        "official": 14.318181818181818,
+        "shuffled": 11.363636363636363
+      },
+      "pill": {
+        "official": 9.615384615384615,
+        "shuffled": 7.692307692307692
+      },
+      "screw": {
+        "official": 12.804878048780486,
+        "shuffled": 10.365853658536583
+      },
+      "tile": {
+        "official": 6.0606060606060606,
+        "shuffled": 11.96969696969697
+      },
+      "toothbrush": {
+        "official": 13.333333333333332,
+        "shuffled": 11.666666666666664
+      },
+      "transistor": {
+        "official": 6.750000000000002,
+        "shuffled": 9.333333333333332
+      },
+      "wood": {
+        "official": 39.473684210526315,
+        "shuffled": 11.052631578947366
+      },
+      "zipper": {
+        "official": 19.0625,
+        "shuffled": 9.53125
+      }
+    }
+  },
+  "anomalydino": {
+    "official": {
+      "mean_far": 17.273398228894802,
+      "ci95_far": [
+        10.275341924595853,
+        25.458366363764316
+      ],
+      "share_gt15": 37.666666666666664
+    },
+    "shuffled": {
+      "mean_far": 9.724798401314082,
+      "ci95_far": [
+        9.04968114951079,
+        10.467355354330588
+      ],
+      "share_gt15": 19.333333333333332
+    },
+    "per_cat": {
+      "bottle": {
+        "official": 17.25,
+        "shuffled": 8.0
+      },
+      "cable": {
+        "official": 5.603448275862069,
+        "shuffled": 8.275862068965518
+      },
+      "capsule": {
+        "official": 14.782608695652172,
+        "shuffled": 11.086956521739127
+      },
+      "carpet": {
+        "official": 19.82142857142857,
+        "shuffled": 11.964285714285714
+      },
+      "grid": {
+        "official": 44.28571428571429,
+        "shuffled": 10.238095238095237
+      },
+      "hazelnut": {
+        "official": 7.0,
+        "shuffled": 10.75
+      },
+      "leather": {
+        "official": 49.21875,
+        "shuffled": 7.96875
+      },
+      "metal_nut": {
+        "official": 10.90909090909091,
+        "shuffled": 12.045454545454543
+      },
+      "pill": {
+        "official": 7.115384615384615,
+        "shuffled": 8.26923076923077
+      },
+      "screw": {
+        "official": 11.21951219512195,
+        "shuffled": 10.48780487804878
+      },
+      "tile": {
+        "official": 6.0606060606060606,
+        "shuffled": 10.757575757575758
+      },
+      "toothbrush": {
+        "official": 0.0,
+        "shuffled": 10.416666666666664
+      },
+      "transistor": {
+        "official": 8.416666666666666,
+        "shuffled": 8.333333333333334
+      },
+      "wood": {
+        "official": 42.105263157894726,
+        "shuffled": 8.684210526315788
+      },
+      "zipper": {
+        "official": 15.3125,
+        "shuffled": 8.59375
+      }
+    }
+  }
+}
