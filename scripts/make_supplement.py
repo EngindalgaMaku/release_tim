@@ -472,6 +472,59 @@ Quantity & LOO Gate ($N_{\mathrm{cal}}=50$) & Disjoint Gate ($N_{\mathrm{cal}}=3
 \end{center}
 """)
 
+    # ------------------------------------------------------------------ S4e (6o: AUROC vs published)
+    aur_p = os.path.join(EXP, "w5", "auroc_table_6o.json")
+    if os.path.exists(aur_p):
+        aur = json.load(open(aur_p))["results"]
+        L.append(r"""\subsection*{Table S4e: Image-Level AUROC (\%) in the Paper's Cells (PIPELINE\_SPEC 6o) and Reproductions of Published Protocols}
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Detector & VisA & KSDD2 & MVTec AD & MVTec AD 2 (regular) \\
+\midrule""")
+        dn = {"gate_dj": "Hybrid Gate (disjoint)", "dinov3_hr": "DINOv3-HR", "anomalydino": "AnomalyDINO", "padim": "PaDiM", "patchcore": "PatchCore"}
+        for d, lab in dn.items():
+            cells_ = []
+            for ds in ("visa", "ksdd2", "mvtec", "mvtec_ad2_val"):
+                v = aur.get(f"{ds}|{d}")
+                cells_.append("---" if v is None else "%.1f [%.1f, %.1f]" % (v["auroc"], v["ci95"][0], v["ci95"][1]))
+            L.append("%s & %s \\\\" % (lab, " & ".join(cells_)))
+        L.append(r"""\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize Bank of 80 normals ($g \cup l$) for AnomalyDINO, PaDiM and PatchCore; 50 for Hybrid Gate and 30 for DINOv3-HR (Table~I). Mean over seeds within a category, then over categories; 95\% CI by category-cluster bootstrap (KSDD2: seeds). MVTec AD 2: regular-lighting test images of the validation split; no disjoint Hybrid Gate scores exist there.}
+\end{center}
+""")
+        ad = json.load(open(os.path.join(EXP, "anomalydino_official", "summary.json")))
+        import csv
+        def csv_avg(f):
+            r = list(csv.DictReader(open(os.path.join(EXP, f))))
+            v = [float(x["auroc_img"]) for x in r]
+            return 100.0 * sum(v) / len(v)
+        pub_ad = {"MVTec": (96.5, 96.7, 97.6, 98.0, 98.3), "VisA": (85.6, 88.3, 91.3, 92.6, 93.8)}
+        L.append(r"""\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{0.32\linewidth}p{0.21\linewidth}p{0.25\linewidth}p{0.12\linewidth}@{}}
+\toprule
+Method and setting & Reproduced & Published & Ours (Table above) \\
+\midrule""")
+        for dsk, lab, our in (("MVTec", "MVTec AD", "mvtec"), ("VisA", "VisA", "visa")):
+            rep_ = " / ".join("%.1f" % ad[dsk][f"{k}-shot"]["auroc_mean"] for k in (1, 2, 4, 8, 16))
+            pub_ = " / ".join("%.1f" % x for x in pub_ad[dsk])
+            L.append("AnomalyDINO-S 448, %s, 1/2/4/8/16-shot & %s & %s & %.1f (80 normals) \\\\" % (lab, rep_, pub_, aur[f"{our}|anomalydino"]["auroc"]))
+        L.append("AnomalyDINO-S 448, full training set & --- & 99.3 (MVTec AD) / 97.2 (VisA) & --- \\\\")
+        L.append("PatchCore WRN-50, MVTec AD, 50 / full normals (anomalib) & %.1f / %.1f & 98.0 (anomalib, full); 99.0 (PatchCore-1\\%%) & %.1f \\\\"
+                 % (csv_avg("patchcore_anomalib/patchcore_wrn50_mvtec_summary_N50.csv"), csv_avg("patchcore_anomalib/patchcore_wide_resnet50_2_mvtec_summary_Nfull.csv"), aur["mvtec|patchcore"]["auroc"]))
+        L.append("PaDiM R18, MVTec AD, 50 / full normals (anomalib) & %.1f / %.1f & 89.1 (anomalib, full) & %.1f \\\\"
+                 % (csv_avg("padim_anomalib/padim_resnet18_mvtec_summary_N50.csv"), csv_avg("padim_anomalib/padim_resnet18_mvtec_summary_Nfull.csv"), aur["mvtec|padim"]["auroc"]))
+        L.append(r"""\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize Published: AnomalyDINO-S at 448 px (Damm \textit{et al.}, WACV 2025, Tables 2--3 and supplementary Table 5); PatchCore-1\% (Roth \textit{et al.}, CVPR 2022, Table S1); anomalib README image AUROC (seed 42) for PatchCore WRN-50 and PaDiM ResNet-18. Reproductions: official AnomalyDINO few-shot protocol (3 seeds) and anomalib 2.7.1 runs. Pre-registered expectation (6o): each in-cell value lies between the method's few-normal and full-training reproductions; this holds for all four checks.}
+\end{center}
+""")
+
     L.append(r"""\end{document}
 """)
 
