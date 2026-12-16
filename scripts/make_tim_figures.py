@@ -394,7 +394,7 @@ def make_fig6():
     w = 0.20
 
     pc = dj_json("pchart_6n.json")             # 6n: VisA/KSDD2/MVTec AD with disjoint Gate; MVTec AD 2 from exp_b
-    mt = dj_json("matched_anos0_6p.json")      # 6p: all charts at matched median ANOS0 (preferred when present)
+    mt = dj_json("matched_anos0_6p_sorted.json")      # 6p: all charts at matched median ANOS0 (preferred when present)
     aq = dj_json("accepted_monitoring_6q.json")   # 6q: accepted stations, charts retuned (analysis A); required
     if aq is None:
         raise FileNotFoundError("gate_dj_stage34/accepted_monitoring_6q.json (6q) is required for Fig. 6a")

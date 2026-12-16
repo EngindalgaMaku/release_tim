@@ -549,7 +549,7 @@ Method and setting & Reproduced & Published & Ours (Table above) \\
 """)
 
     # ------------------------------------------------------------------ S4f (6p: matched median ANOS0)
-    mt = dj("matched_anos0_6p.json")
+    mt = dj("matched_anos0_6p_sorted.json")
     if mt:
         L.append(r"""\subsection*{Table S4f: Stage 4 Charts at a Common Minimum Median In-Control ANOS$_0$, All Baseline Cells (PIPELINE\_SPEC 6p)}
 \begin{center}
@@ -569,7 +569,7 @@ Dataset & $\mathrm{D}_0$ (lab) & Phase I $k\sigma$ & Phase I plug-in Binom. & $\
         L.append(r"""\bottomrule
 \end{tabular}
 \\[2pt]
-{\footnotesize Entries: share of stations with $\mathrm{ANOS}_0 < 2{,}500$ images (achieved median $\mathrm{ANOS}_0$ in parentheses). Each chart's single parameter ($\delta$ or the multiplier $k$) is tuned per dataset to the smallest median $\mathrm{ANOS}_0 \ge 5{,}000$ images on a fixed grid; achieved medians differ because the window count is discrete. Stations: W8 cells $\times$ 200 Phase~I draws ($n_{\mathrm{I}} = 500$), shared by all Phase~I charts. Hybrid Gate: disjoint calibration on VisA, KSDD2 and MVTec AD ($\mathrm{D}_0$ with $N = 30$), LOO on MVTec AD 2. Shift groups: $|\text{mean }\Delta f| \ge 5$~pp. All baseline cells, without the Stage~2 acceptance rule (accepted stations: Table~S4g). Phase~I draws were assigned in unsorted file order; re-running in sorted order changes the short-run shares by at most 0.35~pp.}
+{\footnotesize Entries: share of stations with $\mathrm{ANOS}_0 < 2{,}500$ images (achieved median $\mathrm{ANOS}_0$ in parentheses). Each chart's single parameter ($\delta$ or the multiplier $k$) is tuned per dataset to the smallest median $\mathrm{ANOS}_0 \ge 5{,}000$ images on a fixed grid; achieved medians differ because the window count is discrete. Stations: W8 cells $\times$ 200 Phase~I draws ($n_{\mathrm{I}} = 500$), shared by all Phase~I charts. Hybrid Gate: disjoint calibration on VisA, KSDD2 and MVTec AD ($\mathrm{D}_0$ with $N = 30$), LOO on MVTec AD 2. Shift groups: $|\text{mean }\Delta f| \ge 5$~pp. All baseline cells, without the Stage~2 acceptance rule (accepted stations: Table~S4g). Cells in sorted order (amendment 6p-d1); the original run, which assigned Phase~I draws in unsorted file order, differs by at most 0.35~pp in the short-run shares.}
 \end{center}
 """)
 
