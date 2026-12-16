@@ -24,8 +24,11 @@ Each station x Phase I draw carries weight w_i / 200. Weighted median = smallest
                  median over cells, with the (A) parameters; share of groups where D2 is at least as fast.
 Decision rule (fixed before running): K1 if, in (A), D0 short share - D2 short share >= 5 pp in every dataset, else K2.
   (C) supports (A) iff it gives the same K1/K2 classification.
-Self-check (before any new output): unweighted 6p reproduction with run_matched_anos0.tune must match
-  matched_anos0_6p.json (parameters and medians); the run aborts otherwise.
+Amendment 6q-d1 (16 Dec 2026, before the second run): cells are processed in sorted key order (category, seed,
+  detector), because 6p assigned Phase I draws in unsorted directory order, which cannot be recovered. Self-check:
+  D0 (order-independent) must reproduce 6p exactly (parameter, median, short share); for the Phase I charts the tuned
+  parameter must equal 6p, and median and short share are reported next to 6p without a pass/fail tolerance.
+  The run aborts if the self-check fails.
 Output: experiments/gate_dj_stage34/accepted_monitoring_6q.json
   python scripts/run_accepted_monitoring.py            # data run (only after the 6q commit)
   python scripts/run_accepted_monitoring.py --selftest # synthetic data only, no experiment files touched
@@ -119,17 +122,25 @@ def evaluate(C, ncal, x, w, fixed=None):
 
 # ------------------------------------------------------------------ per dataset
 def run_ds(name, cells, gate_n, nnorm, p6):
+    cells = dict(sorted(cells.items()))                     # 6q-d1: fixed cell order
     keys, f0, ncal, xs = P.stations(cells, gate_n, np.random.default_rng(42))
     C0 = np.stack([P.cdf_table(f) for f in f0])
     res = {"n_cells": len(keys)}
 
-    # self-check: unweighted 6p reproduction with 6p's own tuning
+    # self-check (6q-d1): unweighted 6p reproduction with 6p's own tuning
+    sc = {}
     for m in METHODS:
         par, med = P.tune(m, C0, ncal, xs)
+        sh = float((P.anos(m, par, C0, ncal, xs) < SHORT).mean() * 100)
         ref = p6["charts"][m]
-        if not (abs(par - ref["param"]) < 1e-9 and abs(med - ref["median_ANOS0"]) < 1e-6):
-            sys.exit(f"SELF-CHECK FAILED {name} {m}: {par} {med} vs 6p {ref['param']} {ref['median_ANOS0']}")
-    res["selfcheck_6p"] = "pass"
+        sc[m] = {"param": par, "median_ANOS0": med, "short_pct": sh,
+                 "6p_param": ref["param"], "6p_median_ANOS0": ref["median_ANOS0"], "6p_short_pct": ref["short_pct"]}
+        ok = abs(par - ref["param"]) < 1e-9
+        if m == "D0":
+            ok = ok and abs(med - ref["median_ANOS0"]) < 1e-6 and abs(sh - ref["short_pct"]) < 1e-9
+        if not ok:
+            sys.exit(f"SELF-CHECK FAILED {name} {m}: {sc[m]}")
+    res["selfcheck_6p"] = sc
 
     ka = np.array([k_accept(int(n)) for n in ncal])
     wc = p_accept(f0, ka)                                    # acceptance probability per cell
