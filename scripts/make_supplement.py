@@ -278,12 +278,12 @@ LOO vs.\ Disjoint Calibration & Equivalence within $\pm 2$~pp & AnomalyDINO: pas
 Spread Consistency & Non-circular A/B ratio $\in [0.80, 1.25]$, CI $\ni 1$ & 9/12 pass (MVTec bias + KSDD2 ADINO negative bias) \\
 PatchCore VisA Consistency & Out-of-sample $|D| \le 5$~pp & Pass ($D = -2.92$~pp; CI $[-10.3, +5.4]$~pp) \\
 Automated Selector $\Phi$ & No-shift RMSE $\ge 75\%$, recall $\ge -2$~pp, alert $\le 5\%$; $M_{\mathrm{rec}}=4$ alert $\ge 80\%$ & First 3 pass (all 5 detectors); $M_{\mathrm{rec}}=4$ strong-shift alert fails \\
-Baseline Comparison & RMSE(WCP) $-$ RMSE($\Phi$) CI $<0$ in $\ge 50\%$ & Comparable (fixed 21.7\%, exact 25.0\% vs.\ $\Phi$ 40.0\%; disjoint Gate) \\
-Contamination Tolerance & Largest $\pi^*$ with $|\Delta\overline{\mathrm{FAR}}| \le 2$, $\Delta\overline{\mathrm{Rec}} \ge -2$~pp & $\mathrm{R}_1$: 5--10\%; $\Phi$: 5\% (14/18); $\mathrm{R}_3$: 0--1\% \\
+Baseline Comparison & RMSE(WCP) $-$ RMSE($\Phi$) CI $<0$ in $\ge 50\%$ & Comparable under the three-way rule (neither in $\ge 50\%$; not an equivalence test): fixed WCP better in 21.7\% vs.\ $\Phi$ 40.0\%, disjoint Gate; exact WCP 25.0\% vs.\ $\Phi$ 41.7\%, LOO Gate \\
+Contamination Tolerance & Largest $\pi^*$ such that for every grid $\pi' \le \pi^*$ the 95\% CI of $\Delta\overline{\mathrm{FAR}}$ lies within $\pm 2$~pp and the lower 95\% bound of $\Delta\overline{\mathrm{Rec}}$ is $\ge -2$~pp & $\mathrm{R}_1$: 5--10\%; $\Phi$: 5\% (14/18); $\mathrm{R}_3$: 0--1\% \\
 Synthetic Perturbations & Shape adequacy $\ge 75\%$, strong-shift loss $\ge 75\%$, re-ref recovery $\ge 75\%$ & Adequacy pass (98.1\%); loss pass (75.0\%); re-ref fails (66.7\%, recall) \\
 Phase I/II Monitoring & $\mathrm{ANOS}_0 \ge 4{,}000$, faster than $\mathrm{D}_0 \ge 75\%$, detect drops & First 2 pass (100\% at nominal settings, not $\mathrm{ANOS}_0$-matched; see S4f); drop detection fails (1/5, $W=50$ discreteness) \\
 \midrule
-Post-hoc / Exploratory & Added during revision (not pre-registered) & MVTec shuffle (S1c), oracle \& clipped WCP (S2c), matched-FAR regular-vs-shift control (S2d, registered as 6j before running), fixed-$k$ contamination (S3c, registered as 6k before running), station acceptance rule (S1d--S1e, 6l), Phase~I $p$-charts \& $\alpha=0.01$ (S4c), disjoint-Gate re-runs of Stages 3--4 (S4d, 6m/6n), detector AUROC (S4e, 6o), charts at a common minimum $\mathrm{ANOS}_0$ (S4f, 6p), accepted-station monitoring (S4g, 6q; amended as 6q-d1 before the complete run); 6j--6q were registered before running \\
+Post-hoc / Exploratory & Added during revision; 6j--6q registered before running, the rest exploratory & MVTec shuffle (S1c), oracle \& clipped WCP (S2c), matched-FAR regular-vs-shift control (S2d, registered as 6j before running), fixed-$k$ contamination (S3c, registered as 6k before running), station acceptance rule (S1d--S1e, 6l), Phase~I $p$-charts \& $\alpha=0.01$ (S4c), disjoint-Gate re-runs of Stages 3--4 (S4d, 6m/6n), detector AUROC (S4e, 6o), charts at a common minimum $\mathrm{ANOS}_0$ (S4f, 6p), accepted-station monitoring (S4g, 6q; amended as 6q-d1 before the complete run); 6j--6q were registered before running \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -328,12 +328,12 @@ Category / Summary & DINOv3-HR Off. (\%) & DINOv3-HR Shuf. (\%) & AnomalyDINO Of
         eb = ext["exp_b"]
         pc6n = dj("pchart_6n.json")
         ec = ext["exp_c"]["ksdd2_empirical"]
-        L.append(r"""\subsection*{Table S2c (post-hoc): MVTec AD 2 Matched 10\%-FAR Oracle Recall, with Score-Space WCP Variants as Cautionary Diagnostics (AnomalyDINO, $M_{\mathrm{rec}}=6$, Matched Seed)}
+        L.append(r"""\subsection*{Table S2c (post-hoc): MVTec AD 2 Oracle Recall at the Empirical P90 Normal-Score Threshold, with Score-Space WCP Variants as Cautionary Diagnostics (AnomalyDINO, $M_{\mathrm{rec}}=6$, Matched Seed)}
 \begin{center}
 \small
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Condition & Oracle@10\% Rec (\%) & $\Phi$ FAR / Rec (\%) & WCP$_{\mathrm{clip}}$ FAR / Rec (\%) & WCP$_{\mathrm{ex}}$ FAR / Rec (\%) & AUROC (\%) \\
+Condition & Oracle@P90 Rec (\%) & $\Phi$ FAR / Rec (\%) & WCP$_{\mathrm{clip}}$ FAR / Rec (\%) & WCP$_{\mathrm{ex}}$ FAR / Rec (\%) & AUROC (\%) \\
 \midrule""")
         b1 = json.load(open(os.path.join(EXP, "w5", "b1_matched_far_control.json")))["results"]
         reg = b1["anomalydino|shift_1|M6"]
@@ -352,10 +352,12 @@ Condition & Oracle@10\% Rec (\%) & $\Phi$ FAR / Rec (\%) & WCP$_{\mathrm{clip}}$
                      f"{cm['cap']['far']:.1f} / {cm['cap']['rec']:.1f} & {cm['ex']['far']:.1f} / {cm['ex']['rec']:.1f} & --- \\\\")
         L.append(r"""\bottomrule
 \end{tabular}
+\\[2pt]
+{\footnotesize The oracle threshold is the empirical 90th percentile of the shifted normals of each cell (11 and 12 normals in the two $M_{\mathrm{rec}}=6$ categories), so its realized FAR is 9.1\% and 16.7\% rather than 10\%. The clean Hybrid Gate row uses LOO calibration.}
 \end{center}
 
-\subsection*{Table S2d (post-hoc, registered before first run as PIPELINE\_SPEC 6j): Recall at Matched 10\% FAR, Regular vs.\ Shifted Lighting in the Same MVTec AD 2 Cells}
-Oracle threshold = 90th percentile of the condition's normal scores in each cell; difference = shifted $-$ regular, paired within cell; 95\% CI by category-cluster bootstrap (2,000 resamples). Subsets $M_{\mathrm{rec}}=4/6$ are the cells used in the recalibration analyses (4 and 2 categories, so CIs are approximate); ``all'' uses every cell with both conditions. Descriptive only.
+\subsection*{Table S2d (post-hoc, registered before first run as PIPELINE\_SPEC 6j): Paired Recall at Condition-Specific Empirical P90 Thresholds, Regular vs.\ Shifted Lighting in the Same MVTec AD 2 Cells}
+Oracle threshold = 90th percentile of the condition's normal scores in each cell; difference = shifted $-$ regular, paired within cell; 95\% CI by category-cluster bootstrap (2,000 resamples). Subsets $M_{\mathrm{rec}}=4/6$ are the cells used in the recalibration analyses (4 and 2 categories, so CIs are approximate); ``all'' uses every cell with both conditions. Realized FAR at these thresholds is 10.3--13.0\% under regular lighting and 9.1--25.0\% under shifted lighting, so the comparison is not at equal FAR. Descriptive only.
 \begin{center}
 \small
 \begin{tabular}{@{}llrrrrr@{}}
@@ -576,7 +578,7 @@ Dataset & $\mathrm{D}_0$ (lab) & Phase I $k\sigma$ & Phase I plug-in Binom. & $\
         L.append(r"""\bottomrule
 \end{tabular}
 \\[2pt]
-{\footnotesize Entries: share of stations with $\mathrm{ANOS}_0 < 2{,}500$ images (achieved median $\mathrm{ANOS}_0$ in parentheses). Each chart's single parameter ($\delta$ or the multiplier $k$) is tuned per dataset to the smallest median $\mathrm{ANOS}_0 \ge 5{,}000$ images on a fixed grid; achieved medians differ because the window count is discrete. Stations: W8 cells $\times$ 200 Phase~I draws ($n_{\mathrm{I}} = 500$), shared by all Phase~I charts. Hybrid Gate: disjoint calibration on VisA, KSDD2 and MVTec AD ($\mathrm{D}_0$ with $N = 30$), LOO on MVTec AD 2. Shift groups: $|\text{mean }\Delta f| \ge 5$~pp. All baseline cells, without the Stage~2 acceptance rule (accepted stations: Table~S4g). Cells in sorted order (amendment 6p-d1); the original run, which assigned Phase~I draws in unsorted file order, differs by at most 0.35~pp in the short-run shares.}
+{\footnotesize Entries: share of stations with $\mathrm{ANOS}_0 < 2{,}500$ images (achieved median $\mathrm{ANOS}_0$ in parentheses). Each chart's single parameter ($\delta$ or the multiplier $k$) is tuned per dataset to the grid value with the lowest median $\mathrm{ANOS}_0$ at or above $5{,}000$ images (ties: first value in grid order); achieved medians differ because the window count is discrete. Stations: W8 cells $\times$ 200 Phase~I draws ($n_{\mathrm{I}} = 500$), shared by all Phase~I charts. Hybrid Gate: disjoint calibration on VisA, KSDD2 and MVTec AD ($\mathrm{D}_0$ with $N = 30$), LOO on MVTec AD 2. Shift groups: $|\text{mean }\Delta f| \ge 5$~pp. All baseline cells, without the Stage~2 acceptance rule (accepted stations: Table~S4g). Cells in sorted order (amendment 6p-d1); the original run, which assigned Phase~I draws in unsorted file order, differs by at most 0.35~pp in the short-run shares. The 20 MVTec AD toothbrush Hybrid Gate cells ($N_{\mathrm{cal}} = 10$) were evaluated with $N = 30$ limits; re-running them with $N = 10$ leaves every reported value unchanged.}
 \end{center}
 """)
 
@@ -605,7 +607,7 @@ Dataset & Analysis & $\mathrm{D}_0$ (lab) & Phase I $k\sigma$ & Phase I plug-in 
     L.append(r"""\bottomrule
 \end{tabular}
 \\[2pt]
-{\footnotesize Entries: acceptance-weighted share of stations with $\mathrm{ANOS}_0 < 2{,}500$ images (weighted median $\mathrm{ANOS}_0$ in parentheses). Each station is weighted by its probability of passing the Stage~2 rule of Table~II ($M_{\mathrm{ver}} = 150$, $L = 15\%$, $\delta_A = 0.05$) given its clean FAR; ``acc.'' is the expected acceptance rate. (A) charts retuned on the accepted population (smallest grid value with weighted median $\mathrm{ANOS}_0 \ge 5{,}000$; on MVTec AD and MVTec AD 2 the loosest $\mathrm{D}_0$ value stays near $15{,}000$); (B) parameters of Table~S4f unchanged (medians not matched; computed in the internal review, not pre-registered); (C) as (A) with each station's FAR drawn from its Jeffreys posterior. Pre-registered decision (D0 minus D2 share $\ge 5$~pp in every dataset under (A)): """ + aq["decision_A"] + r"""; (C) gives """ + aq["decision_C"] + r""". Cells in sorted order (amendment 6q-d1); the self-check reproduced $\mathrm{D}_0$ of Table~S4f exactly and all tuned parameters. Shift groups as in Table~S4f, medians over cells weighted by acceptance.}
+{\footnotesize Entries: acceptance-weighted share of stations with $\mathrm{ANOS}_0 < 2{,}500$ images (weighted median $\mathrm{ANOS}_0$ in parentheses). Each station is weighted by its probability of passing the Stage~2 rule of Table~II ($M_{\mathrm{ver}} = 150$, $L = 15\%$, $\delta_A = 0.05$) given its clean FAR; ``acc.'' is the expected acceptance rate. (A) charts retuned on the accepted population (grid value with the lowest weighted median $\mathrm{ANOS}_0$ at or above $5{,}000$; on MVTec AD and MVTec AD 2 no $\mathrm{D}_0$ grid value gives a median between $5{,}000$ and about $15{,}000$ because its limit is an integer count); (B) parameters of Table~S4f unchanged (medians not matched; computed in the internal review, not pre-registered); (C) as (A) with each station's FAR drawn from its Jeffreys posterior. Pre-registered decision (D0 minus D2 share $\ge 5$~pp in every dataset under (A)): """ + aq["decision_A"] + r"""; (C) gives """ + aq["decision_C"] + r""". Cells in sorted order (amendment 6q-d1); the self-check reproduced $\mathrm{D}_0$ of Table~S4f exactly and all tuned parameters. Shift groups as in Table~S4f, medians over cells weighted by acceptance. The 20 MVTec AD toothbrush Hybrid Gate cells ($N_{\mathrm{cal}} = 10$) were evaluated with $N = 30$ limits and acceptance limit; re-running them with $N = 10$ leaves every reported value unchanged.}
 \end{center}
 """)
 

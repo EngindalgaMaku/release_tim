@@ -20,7 +20,7 @@ Python 3.12 or newer is required (`make_supplement.py` uses f-string syntax intr
 4. Run `python scripts/make_supplement.py` (writes `paper_tim/supplement.tex`) and `python scripts/make_tim_figures.py` (writes `figures/tim/`). Both stop with an error if a required result file is missing.
 5. To recompute a result, run its script from the table below; it overwrites the matching file in `scripts/experiments/`.
 
-Checked on 16 Dec 2026 in a clean Linux directory (Python 3.13, numpy 2.5, scipy 1.18, matplotlib 3.11) by following these steps: `supplement.tex` was byte-identical to the submitted one, and Figs. 1, 3, 4 and 6 were pixel-identical (Figs. 2 and 5 differ only in margins). Re-running 6p, 6q and the acceptance rule reproduced every tuned parameter, decision and group count. Short-run shares differed by at most 0.01 pp and medians by at most 1 image from the published Windows run, which changes the last printed digit in seven cells of Tables S4f and S4g.
+Checked on 16 Dec 2026 in a clean Linux directory (Python 3.13, numpy 2.5, scipy 1.18, matplotlib 3.11) by following these steps: `supplement.tex` was byte-identical to the submitted one, and Figs. 1, 3, 4 and 6 were pixel-identical (Figs. 2 and 5 differ only in margins). Re-running 6p, 6q and the acceptance rule reproduced every tuned parameter, decision and group count. Short-run shares differed by at most 0.01 pp and medians by at most 1 image from the published Windows run, which changes the last printed digit in seven cells of Tables S4f and S4g. An independent re-run with numpy 2.3.5 reproduced 6q and 6l to within 3e-14, so these differences come from the numpy version.
 
 | Paper element | Script |
 |---|---|
@@ -32,7 +32,7 @@ Checked on 16 Dec 2026 in a clean Linux directory (Python 3.13, numpy 2.5, scipy
 | Controlled perturbations / re-referencing | `analyze_g2.py`, `audit_m2_g2.py` |
 | MVTec AD 2 oracle recall and score-space WCP diagnostics (post-hoc, Table S2c) | `run_extra_experiments.py` |
 | Matched-FAR regular-vs-shift control (post-hoc, registered as 6j, Table S2d) | `run_b1_matched_far_control.py` |
-| Station acceptance rule (post-hoc, registered as 6l, Tables II, S1d, S1e) | `run_acceptance_rule.py` |
+| Station acceptance rule (post-hoc, registered as 6l, Tables II, S1d, S1e) | `run_acceptance_rule.py --part AB` (the default `--part A` recomputes only part A and keeps a stored part B) |
 | Stage 3-4 with disjoint Hybrid Gate (6m, 6n; Table S4d) | `run_gate_dj_stage34.py`, `run_gate_dj_w8_split.py`, `run_gate_dj_pchart.py` |
 | Detector AUROC vs published (6o, Table S4e) | `run_auroc_table.py`; published-protocol reproductions: AnomalyDINO with the authors' code (github.com/dammsi/AnomalyDINO; `run_anomalydino.py --shots 1 2 4 8 16 --num_seeds 3 --preprocess agnostic --faiss_on_cpu`, DINOv2 ViT-S/14 at 448 px; VisA official 1cls split via `prepare_visa_1cls.py`), PaDiM and PatchCore with `run_padim_anomalib.py`, `run_patchcore_anomalib.py` (anomalib 2.7.1) |
 | Monitoring | `analyze_w8_monitoring.py`, `run_extra_experiments.py` |

@@ -107,7 +107,7 @@ def make_fig1():
     fb_tip = FancyArrowPatch((1.41, 0.42), (1.41, 0.82),
                              arrowstyle="-|>,head_length=4.5,head_width=3.2", color=C_GRAY, lw=1.1, ls="--")
     ax.add_patch(fb_tip)
-    ax.text(5.70, 0.16, "Strong shift (|η| ≥ 1 SD) or Phase II alarm → Re-reference bank / inspect optics & lighting",
+    ax.text(5.70, 0.16, "Φ alarm (upward η̂ ≥ 1) or Phase II alarm → Re-reference bank / inspect optics; re-verify after threshold change",
             ha="center", va="center", fontsize=7.0, style="italic", color=C_DARK)
 
     save(fig, "fig1_lifecycle")
@@ -452,7 +452,7 @@ def make_fig6():
     ax2.set_yticklabels(["$10^2$", "$10^3$", "$10^4$", "$\\geq 10^5$"])
     ax2.set_xlabel("Lab-only D0 median $\\mathrm{ANOS}_1$ (images)")
     ax2.set_ylabel("Phase I/II D2\nmedian $\\mathrm{ANOS}_1$")
-    ax2.set_title(f"(b) Detection Speed ({n_tot} groups, {100 * n_fast / n_tot:.0f}% D2 $\\leq$ D0)")
+    ax2.set_title(f"(b) Detection Speed, All Cells ({100 * n_fast / n_tot:.0f}% D2 $\\leq$ D0)")
     ax2.legend(loc="upper left", frameon=True, framealpha=0.92, fontsize=6.2)
 
     fig.tight_layout()
