@@ -83,7 +83,7 @@ def make_fig1():
         (5.75, "#FDF1E6", C_ORANGE, "Stage 3: Few-Shot Field\nRecalibration & Limits",
          "• R1–R3, Φ ($M_{\\mathrm{rec}}$ = 4–20)\n• Unlabeled, 1 defect:\n   R1 16/18, Φ 6/18\n• Strong shift: recall ceiling\n• Optical limit: clip / blur"),
         (8.60, "#F6ECF3", C_PURPLE, "Stage 4: Post-Verification\nAlarm-Rate Monitoring",
-         "• Verified Phase I baseline\n• $n_{\\mathrm{I}} = 500$, $W = 50$\n• Phase I limits (D2)\n• Short-run share: 8–11%"),
+         "• Verified Phase I baseline\n• $n_{\\mathrm{I}} = 500$, $W = 50$\n• Phase I limits (D2)\n• Short-run share: 13–19%"),
     ]
 
     bw = 2.72
@@ -395,7 +395,12 @@ def make_fig6():
 
     pc = dj_json("pchart_6n.json")             # 6n: VisA/KSDD2/MVTec AD with disjoint Gate; MVTec AD 2 from exp_b
     mt = dj_json("matched_anos0_6p.json")      # 6p: all charts at matched median ANOS0 (preferred when present)
+    aq = dj_json("accepted_monitoring_6q.json")   # 6q: accepted stations, charts retuned (analysis A); required
+    if aq is None:
+        raise FileNotFoundError("gate_dj_stage34/accepted_monitoring_6q.json (6q) is required for Fig. 6a")
     def ic(d, m):
+        if aq:
+            return aq["datasets"][d]["A"][m]["short_pct"]
         if mt:
             return mt["datasets"][d]["charts"][m]["short_pct"]
         if pc and d in pc["DJ"]:
@@ -419,7 +424,7 @@ def make_fig6():
     ax1.set_ylabel("Stations with\n$\\mathrm{ANOS}_0 < 2500$ (%)")
     ax1.set_ylim(0, 80 if mt else 48)
     ax1.set_yticks([0, 20, 40, 60] if mt else [0, 10, 20, 30, 40])
-    ax1.set_title("(a) Short Runs (median ANOS$_0$ ≥ 5,000)" if mt else "(a) In-Control False-Alarm Tail Collapse")
+    ax1.set_title("(a) Accepted Stations: Short Runs")
     ax1.legend(loc="upper center", ncol=2, frameon=True, framealpha=0.92, fontsize=6.2, columnspacing=0.8)
 
     # Panel (b): ANOS1 comparison D0 vs D2 across all 41 shift groups (|df| >= 5 pp), capped at 1e5 for display

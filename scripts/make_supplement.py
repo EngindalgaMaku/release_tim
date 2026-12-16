@@ -276,7 +276,7 @@ Contamination Tolerance & Largest $\pi^*$ with $|\Delta\overline{\mathrm{FAR}}| 
 Synthetic Perturbations & Shape adequacy $\ge 75\%$, strong-shift loss $\ge 75\%$, re-ref recovery $\ge 75\%$ & Adequacy pass (98.1\%); loss pass (75.0\%); re-ref fails (66.7\%, recall) \\
 Phase I/II Monitoring & $\mathrm{ANOS}_0 \ge 4{,}000$, faster than $\mathrm{D}_0 \ge 75\%$, detect drops & First 2 pass (100\% at nominal settings, not $\mathrm{ANOS}_0$-matched; see S4f); drop detection fails (1/5, $W=50$ discreteness) \\
 \midrule
-Post-hoc / Exploratory & Added during revision (not pre-registered) & MVTec shuffle (S1c), oracle \& clipped WCP (S2c), matched-FAR regular-vs-shift control (S2d, registered as 6j before running), fixed-$k$ contamination (S3c, registered as 6k before running), station acceptance rule (S1d--S1e, 6l), Phase~I $p$-charts \& $\alpha=0.01$ (S4c), disjoint-Gate re-runs of Stages 3--4 (S4d, 6m/6n), detector AUROC (S4e, 6o), charts at matched $\mathrm{ANOS}_0$ (S4f, 6p); 6j--6p were registered before running \\
+Post-hoc / Exploratory & Added during revision (not pre-registered) & MVTec shuffle (S1c), oracle \& clipped WCP (S2c), matched-FAR regular-vs-shift control (S2d, registered as 6j before running), fixed-$k$ contamination (S3c, registered as 6k before running), station acceptance rule (S1d--S1e, 6l), Phase~I $p$-charts \& $\alpha=0.01$ (S4c), disjoint-Gate re-runs of Stages 3--4 (S4d, 6m/6n), detector AUROC (S4e, 6o), charts at a common minimum $\mathrm{ANOS}_0$ (S4f, 6p), accepted-station monitoring (S4g, 6q; amended as 6q-d1 before the complete run); 6j--6q were registered before running \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -551,12 +551,12 @@ Method and setting & Reproduced & Published & Ours (Table above) \\
     # ------------------------------------------------------------------ S4f (6p: matched median ANOS0)
     mt = dj("matched_anos0_6p.json")
     if mt:
-        L.append(r"""\subsection*{Table S4f: Stage 4 Charts at Matched Median In-Control ANOS$_0$ (PIPELINE\_SPEC 6p)}
+        L.append(r"""\subsection*{Table S4f: Stage 4 Charts at a Common Minimum Median In-Control ANOS$_0$, All Baseline Cells (PIPELINE\_SPEC 6p)}
 \begin{center}
 \small
 \begin{tabular}{@{}lllll@{}}
 \toprule
-Dataset & $\mathrm{D}_0$ (lab) & Phase I $3\sigma$ & Phase I plug-in Binom. & $\mathrm{D}_2$ (Beta-Binom.) \\
+Dataset & $\mathrm{D}_0$ (lab) & Phase I $k\sigma$ & Phase I plug-in Binom. & $\mathrm{D}_2$ (Beta-Binom.) \\
 \midrule""")
         for ds, lab in (("visa", "VisA"), ("ksdd2", "KSDD2"), ("mvtec", "MVTec AD"), ("mvtec_ad2", "MVTec AD 2")):
             c = mt["datasets"][ds]["charts"]
@@ -569,7 +569,36 @@ Dataset & $\mathrm{D}_0$ (lab) & Phase I $3\sigma$ & Phase I plug-in Binom. & $\
         L.append(r"""\bottomrule
 \end{tabular}
 \\[2pt]
-{\footnotesize Entries: share of stations with $\mathrm{ANOS}_0 < 2{,}500$ images (achieved median $\mathrm{ANOS}_0$ in parentheses). Each chart's single parameter ($\delta$ or the $3\sigma$ multiplier $k$) is tuned per dataset to the smallest median $\mathrm{ANOS}_0 \ge 5{,}000$ images on a fixed grid; achieved medians differ because the window count is discrete. Stations: W8 cells $\times$ 200 Phase~I draws ($n_{\mathrm{I}} = 500$), shared by all Phase~I charts. Hybrid Gate: disjoint calibration on VisA, KSDD2 and MVTec AD ($\mathrm{D}_0$ with $N = 30$), LOO on MVTec AD 2. Shift groups: $|\text{mean }\Delta f| \ge 5$~pp.}
+{\footnotesize Entries: share of stations with $\mathrm{ANOS}_0 < 2{,}500$ images (achieved median $\mathrm{ANOS}_0$ in parentheses). Each chart's single parameter ($\delta$ or the multiplier $k$) is tuned per dataset to the smallest median $\mathrm{ANOS}_0 \ge 5{,}000$ images on a fixed grid; achieved medians differ because the window count is discrete. Stations: W8 cells $\times$ 200 Phase~I draws ($n_{\mathrm{I}} = 500$), shared by all Phase~I charts. Hybrid Gate: disjoint calibration on VisA, KSDD2 and MVTec AD ($\mathrm{D}_0$ with $N = 30$), LOO on MVTec AD 2. Shift groups: $|\text{mean }\Delta f| \ge 5$~pp. All baseline cells, without the Stage~2 acceptance rule (accepted stations: Table~S4g). Phase~I draws were assigned in unsorted file order; re-running in sorted order changes the short-run shares by at most 0.35~pp.}
+\end{center}
+""")
+
+    # ------------------------------------------------------------------ S4g (6q: accepted stations)
+    aq = dj("accepted_monitoring_6q.json")
+    if aq is None:
+        raise FileNotFoundError("gate_dj_stage34/accepted_monitoring_6q.json (6q) is required for Table S4g")
+    L.append(r"""\subsection*{Table S4g: Stage 4 Charts on Stations Accepted at Stage 2 (PIPELINE\_SPEC 6q, amendment 6q-d1)}
+\begin{center}
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Dataset & Analysis & $\mathrm{D}_0$ (lab) & Phase I $k\sigma$ & Phase I plug-in Binom. & $\mathrm{D}_2$ (Beta-Binom.) \\
+\midrule""")
+    fm = lambda v: "{:,.0f}".format(v).replace(",", "{,}")
+    for ds, lab in (("visa", "VisA"), ("ksdd2", "KSDD2"), ("mvtec", "MVTec AD"), ("mvtec_ad2", "MVTec AD 2")):
+        r = aq["datasets"][ds]
+        L.append("%s (acc.\\ %.0f\\%%) & (A) & %s \\\\" % (lab, r["expected_accept_pct"], " & ".join(
+            "%.1f\\%% (%s)" % (r["A"][m]["short_pct"], fm(r["A"][m]["wmedian_ANOS0"])) for m in ("D0", "D_3sig", "D_plug", "D2"))))
+        L.append(" & (B) & %s \\\\" % " & ".join("%.1f\\%% (%s)" % (r["B"][m]["short_pct"], fm(r["B"][m]["wmedian_ANOS0"])) for m in ("D0", "D_3sig", "D_plug", "D2")))
+        L.append(" & (C) & %s \\\\" % " & ".join("%.1f\\%% (%s)" % (r["C"][m]["short_pct"], fm(r["C"][m]["wmedian_ANOS0"])) for m in ("D0", "D_3sig", "D_plug", "D2")))
+    gs = aq["groups_summary"]
+    L.append(r"\midrule")
+    L.append("Median $\\mathrm{ANOS}_1$, %d groups & (A) & %s \\\\" % (gs["n_groups"], " & ".join("%.0f" % gs["median_ANOS1"][m] for m in ("D0", "D_3sig", "D_plug", "D2"))))
+    L.append("Groups with $\\mathrm{D}_2$ at least as fast & (A) & %s & --- \\\\" % " & ".join("%.0f\\%%" % gs["pct_D2_le"][m] for m in ("D0", "D_3sig", "D_plug")))
+    L.append(r"""\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize Entries: acceptance-weighted share of stations with $\mathrm{ANOS}_0 < 2{,}500$ images (weighted median $\mathrm{ANOS}_0$ in parentheses). Each station is weighted by its probability of passing the Stage~2 rule of Table~II ($M_{\mathrm{ver}} = 150$, $L = 15\%$, $\delta_A = 0.05$) given its clean FAR; ``acc.'' is the expected acceptance rate. (A) charts retuned on the accepted population (smallest grid value with weighted median $\mathrm{ANOS}_0 \ge 5{,}000$; on MVTec AD and MVTec AD 2 the loosest $\mathrm{D}_0$ value stays near $15{,}000$); (B) parameters of Table~S4f unchanged (medians not matched; computed in the internal review, not pre-registered); (C) as (A) with each station's FAR drawn from its Jeffreys posterior. Pre-registered decision (D0 minus D2 share $\ge 5$~pp in every dataset under (A)): """ + aq["decision_A"] + r"""; (C) gives """ + aq["decision_C"] + r""". Cells in sorted order (amendment 6q-d1); the self-check reproduced $\mathrm{D}_0$ of Table~S4f exactly and all tuned parameters. Shift groups as in Table~S4f, medians over cells weighted by acceptance.}
 \end{center}
 """)
 
