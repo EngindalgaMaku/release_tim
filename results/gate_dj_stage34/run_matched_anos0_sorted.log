@@ -1,0 +1,18 @@
+visa       D0: par 0.07502 med 5345 short 44.0% | D_3sig: par 2.625 med 5331 short 20.8% | D_plug: par 0.0172 med 5331 short 10.7% | D2: par 0.02231 med 5891 short 8.6% | groups 8
+ksdd2      D0: par 0.09728 med 6303 short 38.3% | D_3sig: par 2.653 med 5132 short 21.2% | D_plug: par 0.0172 med 5284 short 10.2% | D2: par 0.02231 med 5769 short 8.1% | groups 8
+mvtec      D0: par 0.06879 med 8583 short 46.6% | D_3sig: par 2.597 med 5026 short 20.9% | D_plug: par 0.0172 med 5018 short 11.1% | D2: par 0.02231 med 5223 short 9.2% | groups 12
+mvtec_ad2  D0: par 0.01577 med 12812 short 30.4% | D_3sig: par 2.625 med 5319 short 20.4% | D_plug: par 0.01577 med 5319 short 10.3% | D2: par 0.02231 med 5263 short 10.2% | groups 12
+{
+ "n_groups": 40,
+ "median_ANOS1": {
+  "D0": 102.13336346697055,
+  "D_3sig": 141.42876091644334,
+  "D_plug": 124.57131583333484,
+  "D2": 151.37184651710135
+ },
+ "pct_D2_le": {
+  "D0": 50.0,
+  "D_3sig": 40.0,
+  "D_plug": 55.00000000000001
+ }
+}
