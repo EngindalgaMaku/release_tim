@@ -15,7 +15,7 @@ Data: VisA, KSDD2, MVTec AD with the disjoint Hybrid Gate (6m loader); MVTec AD 
 before the 6m loader is installed.
 Outcomes per dataset: tuned parameter, achieved median ANOS0, share of stations with ANOS0 < 2,500. Across shift groups
 with |mean Delta f| >= 5 pp (as W8): median ANOS1 per chart and share of groups where D2 signals at least as fast.
-Output: experiments/gate_dj_stage34/matched_anos0_6p.json
+Output: experiments/gate_dj_stage34/matched_anos0_6p_sorted.json (6p-d1; the original unsorted run is matched_anos0_6p.json)
   python scripts/run_matched_anos0.py
 """
 import json
@@ -108,6 +108,7 @@ def tune(method, C0, ncal, xs):
 
 
 def run_ds(name, cells, gate_n, rng):
+    cells = dict(sorted(cells.items()))      # 6p-d1: fixed cell order (Phase I draws were assigned in file order)
     keys, f0, ncal, xs = stations(cells, gate_n, rng)
     C0 = np.stack([cdf_table(f) for f in f0])
     res = {"n_cells": len(keys), "charts": {}}
@@ -140,7 +141,7 @@ def run_ds(name, cells, gate_n, rng):
 
 
 def main():
-    out = {"design": "PIPELINE_SPEC 6p", "nominal_median_ANOS0": NOM, "datasets": {}}
+    out = {"design": "PIPELINE_SPEC 6p, reproduction amendment 6p-d1 (sorted cell order)", "nominal_median_ANOS0": NOM, "datasets": {}}
     ad2 = w8.load_ad2()                                   # before the 6m loader: Gate LOO on MVTec AD 2, as in the paper
     R.install()
     for ds in ("visa", "ksdd2", "mvtec"):
@@ -152,7 +153,7 @@ def main():
                              "pct_D2_le": {m: float(np.mean([g["D2"] <= g[m] for g in G]) * 100) for m in METHODS if m != "D2"}}
     print(json.dumps(out["groups_summary"], indent=1))
     os.makedirs(R.OUTDIR, exist_ok=True)
-    with R._open(os.path.join(R.OUTDIR, "matched_anos0_6p.json"), "w", encoding="utf-8") as fh:
+    with R._open(os.path.join(R.OUTDIR, "matched_anos0_6p_sorted.json"), "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1, default=float)
 
 
