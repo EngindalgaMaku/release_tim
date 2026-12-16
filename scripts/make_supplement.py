@@ -42,6 +42,13 @@ def reorder(tex):
     return out + "\\end{document}" + tail
 
 
+def req(path):
+    """Every result file behind a supplement table is required: stop with an error instead of silently skipping the table."""
+    if not os.path.exists(path):
+        raise FileNotFoundError(f"required result file missing: {path}")
+    return True
+
+
 def main():
     w5 = json.load(open(os.path.join(EXP, "w5", "w5_numbers.json")))
     e_mv = json.load(open(os.path.join(EXP, "transfer_bias_e24", "e24_mvtec.json")))
@@ -51,7 +58,7 @@ def main():
     g2 = json.load(open(os.path.join(EXP, "g2_family", "g2_analysis.json")))["cells"]
     aud = json.load(open(os.path.join(EXP, "w5", "audit_m2_g2.json")))["g2_resolution_saturation"]
     DJ = os.path.join(EXP, "gate_dj_stage34")
-    dj = lambda n: json.load(open(os.path.join(DJ, n))) if os.path.exists(os.path.join(DJ, n)) else None
+    dj = lambda n: json.load(open(os.path.join(DJ, n))) if req(os.path.join(DJ, n)) else None
     w4_loo = json.loads(json.dumps(w4))
     w4dj = dj("w4__w4_baselines.json")
     dj_keys = set()
@@ -208,7 +215,7 @@ Dataset & Med.\ $H \times W$ & Sat.\ Clean & Sat.\ g1.25 & Sat.\ g1.5 & Sat.\ $\
 
     # ------------------------------------------------------------------ S3c (post-hoc, 6k)
     kp = os.path.join(EXP, "w11_contamination", "k_contamination.json")
-    if os.path.exists(kp):
+    if req(kp):
         kc = json.load(open(kp))["results"]
         kc_loo = json.loads(json.dumps(kc))
         kdj = dj("k__k_contamination.json")
@@ -285,7 +292,7 @@ Post-hoc / Exploratory & Added during revision (not pre-registered) & MVTec shuf
     # ------------------------------------------------------------------ S1c (MVTec Shuffle Control)
     shuf_path = os.path.join(EXP, "w5", "mvtec_shuffle_control.json")
     ext_path = os.path.join(EXP, "w5", "extra_experiments.json")
-    if os.path.exists(shuf_path):
+    if req(shuf_path):
         shuf = json.load(open(shuf_path))
         L.append(r"""\subsection*{Table S1c: MVTec AD Train+Test Normal Shuffle Control (15 Categories $\times$ 20 Seeds, $N_{\mathrm{cal}}=50$)}
 \begin{center}
@@ -315,7 +322,7 @@ Category / Summary & DINOv3-HR Off. (\%) & DINOv3-HR Shuf. (\%) & AnomalyDINO Of
 \end{center}
 """)
 
-    if os.path.exists(ext_path):
+    if req(ext_path):
         ext = json.load(open(ext_path))
         ea = ext["exp_a"]
         eb = ext["exp_b"]
@@ -389,7 +396,7 @@ Dataset (Stage 4) & $\mathrm{D}_0$ (Lab) & $\mathrm{D}_1$ (Lab 2-s) & Phase I $3
 
     # ------------------------------------------------------------------ S1d (Acceptance rule, PIPELINE_SPEC 6l)
     acc_path = os.path.join(EXP, "w5", "acceptance_rule.json")
-    if os.path.exists(acc_path):
+    if req(acc_path):
         acc = json.load(open(acc_path))
         L.append(r"""\subsection*{Table S1d: Station Acceptance Rule $K \le K_A$ (Registered as PIPELINE\_SPEC 6l; $L = 15\%$, $\delta_A = 0.05$, $q = 0.90$)}
 \begin{center}
@@ -497,7 +504,7 @@ Quantity & LOO Gate ($N_{\mathrm{cal}}=50$) & Disjoint Gate ($N_{\mathrm{cal}}=3
 
     # ------------------------------------------------------------------ S4e (6o: AUROC vs published)
     aur_p = os.path.join(EXP, "w5", "auroc_table_6o.json")
-    if os.path.exists(aur_p):
+    if req(aur_p):
         aur = json.load(open(aur_p))["results"]
         L.append(r"""\subsection*{Table S4e: Image-Level AUROC (\%) in the Paper's Cells (PIPELINE\_SPEC 6o) and Reproductions of Published Protocols}
 \begin{center}
@@ -607,7 +614,7 @@ Dataset & Analysis & $\mathrm{D}_0$ (lab) & Phase I $k\sigma$ & Phase I plug-in 
 
     b1p = os.path.join(EXP, "w5", "b1_matched_far_control.json")
     rows = []
-    if os.path.exists(b1p):
+    if req(b1p):
         b1r = json.load(open(b1p))["results"]
         names = {"gate": "Hybrid Gate", "dinov3_hr": "DINOv3-HR", "anomalydino": "AnomalyDINO"}
         for dk in ("gate", "dinov3_hr", "anomalydino"):
@@ -621,6 +628,7 @@ Dataset & Analysis & $\mathrm{D}_0$ (lab) & Phase I $k\sigma$ & Phase I plug-in 
                     rows.append("%s & %s & %d & %.1f & %.1f & %+.1f [%+.1f, %+.1f] & %.1f / %.1f \\\\" % (
                         names[dk], cond, v["n_cells"], v["rec_reg"], v["rec_shift"], v["d_rec"],
                         v["d_rec_ci"][0], v["d_rec_ci"][1], v["auc_reg"], v["auc_shift"]))
+    os.makedirs(os.path.dirname(OUT_TEX), exist_ok=True)
     with open(OUT_TEX, "w", encoding="utf-8") as fh:
         fh.write(reorder("\n".join(L).replace("%%S2D_ROWS%%", "\n".join(rows))))
     print("Wrote", OUT_TEX)

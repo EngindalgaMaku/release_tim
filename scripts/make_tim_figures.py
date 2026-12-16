@@ -65,8 +65,11 @@ DJ = os.path.join(EXP, "gate_dj_stage34")   # 6m/6n: Hybrid Gate with disjoint c
 
 
 def dj_json(name):
+    """Required result file under gate_dj_stage34/; stops with an error if it is missing (no silent fallback)."""
     p = os.path.join(DJ, name)
-    return json.load(open(p)) if os.path.exists(p) else None
+    if not os.path.exists(p):
+        raise FileNotFoundError(f"required result file missing: {p}")
+    return json.load(open(p))
 
 
 def make_fig1():
@@ -194,8 +197,7 @@ def make_fig2():
 def make_fig3():
     w4r = json.load(open(os.path.join(EXP, "w4", "w4_baselines.json")))["results"]
     w4dj = dj_json("w4__w4_baselines.json")
-    if w4dj:
-        w4r.update(w4dj["results"])            # Gate clean cells: disjoint calibration (6m)
+    w4r.update(w4dj["results"])                # Gate clean cells: disjoint calibration (6m)
     ext_a = json.load(open(os.path.join(EXP, "w5", "extra_experiments.json")))["exp_a"]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 2.02))
@@ -250,8 +252,7 @@ def make_fig3():
 def make_fig4():
     w11 = json.load(open(os.path.join(EXP, "w11_contamination", "w11_contamination.json")))
     w11dj = dj_json("w11__w11_contamination.json")
-    if w11dj:
-        w11["results"].update(w11dj["results"])  # Gate cells: disjoint calibration (6m)
+    w11["results"].update(w11dj["results"])    # Gate cells: disjoint calibration (6m)
     pis = [float(p) for p in w11["pis"]]
     pi_pct = [100 * p for p in pis]
     rules = ["R1", "S", "R2", "R3"]
@@ -381,9 +382,6 @@ def make_fig5():
 # FIG 6: Post-Verification Phase I/II Stability Monitoring (W8)
 # ============================================================================
 def make_fig6():
-    w8 = json.load(open(os.path.join(EXP, "w8", "w8_monitoring.json")))
-    ext_b = json.load(open(os.path.join(EXP, "w5", "extra_experiments.json")))["exp_b"]
-    prim = w8["settings"]["primary"]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 1.98))
 
@@ -393,19 +391,10 @@ def make_fig6():
     x = np.arange(len(dss))
     w = 0.20
 
-    pc = dj_json("pchart_6n.json")             # 6n: VisA/KSDD2/MVTec AD with disjoint Gate; MVTec AD 2 from exp_b
-    mt = dj_json("matched_anos0_6p_sorted.json")      # 6p: all charts at matched median ANOS0 (preferred when present)
-    aq = dj_json("accepted_monitoring_6q.json")   # 6q: accepted stations, charts retuned (analysis A); required
-    if aq is None:
-        raise FileNotFoundError("gate_dj_stage34/accepted_monitoring_6q.json (6q) is required for Fig. 6a")
+    mt = dj_json("matched_anos0_6p_sorted.json")  # 6p-d1: all baseline cells, common minimum median ANOS0 (panel b)
+    aq = dj_json("accepted_monitoring_6q.json")   # 6q: accepted stations, charts retuned (analysis A) (panel a)
     def ic(d, m):
-        if aq:
-            return aq["datasets"][d]["A"][m]["short_pct"]
-        if mt:
-            return mt["datasets"][d]["charts"][m]["short_pct"]
-        if pc and d in pc["DJ"]:
-            return pc["DJ"][d]["pooled"][m]["short_pct"]
-        return ext_b[d]["in_control"][m]["short_pct"]
+        return aq["datasets"][d]["A"][m]["short_pct"]
     s_d0 = [ic(d, "D0") for d in dss]
     s_3s = [ic(d, "D_3sig") for d in dss]
     s_pl = [ic(d, "D_plug") for d in dss]
@@ -422,8 +411,8 @@ def make_fig6():
     ax1.set_xticks(x)
     ax1.set_xticklabels(dlabs, fontsize=7.6)
     ax1.set_ylabel("Stations with\n$\\mathrm{ANOS}_0 < 2500$ (%)")
-    ax1.set_ylim(0, 80 if mt else 48)
-    ax1.set_yticks([0, 20, 40, 60] if mt else [0, 10, 20, 30, 40])
+    ax1.set_ylim(0, 80)
+    ax1.set_yticks([0, 20, 40, 60])
     ax1.set_title("(a) Accepted Stations: Short Runs")
     ax1.legend(loc="upper center", ncol=2, frameon=True, framealpha=0.92, fontsize=6.2, columnspacing=0.8)
 
@@ -431,15 +420,9 @@ def make_fig6():
     CAP = 1e5
     ds_col = {"visa": C_BLUE, "ksdd2": C_GREEN, "mvtec": C_ORANGE, "mvtec_ad2": C_PURPLE}
     n_tot, n_cap = 0, 0
-    sp = dj_json("w8_split.json")             # 6m: per-detector W8 with disjoint Gate (VisA, KSDD2, MVTec AD)
     def groups(d):
-        if mt:
-            return [{"mean_df_pp": g["mean_df_pp"], "median_ARL1_D0": g["D0"], "median_ARL1_D2": g["D2"]}
-                    for g in mt["datasets"][d]["groups"]]
-        if sp and d in sp["DJ"]:
-            p = sp["DJ"][d]["primary"]
-            return list(p["gate"]["groups"].values()) + list(p["others"]["groups"].values())
-        return list(prim[d].get("groups", {}).values())
+        return [{"mean_df_pp": g["mean_df_pp"], "median_ARL1_D0": g["D0"], "median_ARL1_D2": g["D2"]}
+                for g in mt["datasets"][d]["groups"]]
     n_fast = 0
     for d, dlab in zip(dss, dlabs):
         xs_d, ys_d = [], []

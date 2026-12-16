@@ -12,6 +12,16 @@ Code and aggregated results for the manuscript *Metrological Characterization, F
 MVTec AD, VisA (official 1-class split), KolektorSDD2 and MVTec AD 2 are downloaded from their official sources. Set `AD_DATA_ROOT` to the folder that contains them (layout in `scripts/ad_datasets.py`). AnomalyDINO: set `ANOMALYDINO_DIR` to a clone of the official repository.
 
 ## Reproducing the paper (CPU only, from the archived scores)
+Python 3.12 or newer is required (`make_supplement.py` uses f-string syntax introduced in 3.12). From the folder that contains `scripts/`, `results/` and this README:
+
+1. `pip install numpy scipy matplotlib`. These three are enough for the analyses that start from the archived scores and for the supplement and figures; `audit_m2_g2.py` also needs `opencv-python` and the datasets, and the scoring scripts need the full `requirements.txt` and a GPU.
+2. Unzip `release_tim_scores.zip` here; it creates `experiments/`. Move it to `scripts/experiments/`.
+3. Copy the contents of `results/` into `scripts/experiments/`, keeping the subfolders (for example `results/w5/` becomes `scripts/experiments/w5/`). All scripts read from and write to `scripts/experiments/`.
+4. Run `python scripts/make_supplement.py` (writes `paper_tim/supplement.tex`) and `python scripts/make_tim_figures.py` (writes `figures/tim/`). Both stop with an error if a required result file is missing.
+5. To recompute a result, run its script from the table below; it overwrites the matching file in `scripts/experiments/`.
+
+Checked on 16 Dec 2026 in a clean Linux directory (Python 3.13, numpy 2.5, scipy 1.18, matplotlib 3.11) by following these steps: `supplement.tex` was byte-identical to the submitted one, and Figs. 1, 3, 4 and 6 were pixel-identical (Figs. 2 and 5 differ only in margins). Re-running 6p, 6q and the acceptance rule reproduced every tuned parameter, decision and group count. Short-run shares differed by at most 0.01 pp and medians by at most 1 image from the published Windows run, which changes the last printed digit in seven cells of Tables S4f and S4g.
+
 | Paper element | Script |
 |---|---|
 | Table I (Beta prediction), Sec. V-A consistency | `w5_numbers.py`, `w6_w5_intervals.py`, `analyze_g3_consistency.py` |
@@ -26,6 +36,8 @@ MVTec AD, VisA (official 1-class split), KolektorSDD2 and MVTec AD 2 are downloa
 | Stage 3-4 with disjoint Hybrid Gate (6m, 6n; Table S4d) | `run_gate_dj_stage34.py`, `run_gate_dj_w8_split.py`, `run_gate_dj_pchart.py` |
 | Detector AUROC vs published (6o, Table S4e) | `run_auroc_table.py`; published-protocol reproductions: AnomalyDINO with the authors' code (github.com/dammsi/AnomalyDINO; `run_anomalydino.py --shots 1 2 4 8 16 --num_seeds 3 --preprocess agnostic --faiss_on_cpu`, DINOv2 ViT-S/14 at 448 px; VisA official 1cls split via `prepare_visa_1cls.py`), PaDiM and PatchCore with `run_padim_anomalib.py`, `run_patchcore_anomalib.py` (anomalib 2.7.1) |
 | Monitoring | `analyze_w8_monitoring.py`, `run_extra_experiments.py` |
+| Stage 4 charts at a common minimum median ANOS0, all baseline cells (6p, re-run in sorted cell order as 6p-d1; Table S4f, Fig. 6b) | `run_matched_anos0.py` (writes `matched_anos0_6p_sorted.json`; the original 6p output `matched_anos0_6p.json` is kept for reference) |
+| Stage 4 charts for accepted stations only (6q, amendment 6q-d1; Table S4g, Fig. 6a) | `run_accepted_monitoring.py` (`--selftest` checks the acceptance weights without data) |
 | Figures / supplement tables | `make_tim_figures.py`, `make_supplement.py` |
 
 Seeds: 20 per category (0-19); the permutation for each category and seed is defined in the scoring scripts (`seed_perm`).
