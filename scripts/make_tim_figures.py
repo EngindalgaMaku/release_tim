@@ -81,7 +81,7 @@ def make_fig1():
         (2.90, "#E8F6F1", C_GREEN, "Stage 2: Field Transfer\n& Conformity Verification",
          "• $M_{\\mathrm{ver}}$ field normals\n• Accept if $K \\leq K_A$\n• Score shift η vs. FAR\n• Recall: verification-only"),
         (5.75, "#FDF1E6", C_ORANGE, "Stage 3: Few-Shot Field\nRecalibration & Limits",
-         "• R1–R3, Φ ($M_{\\mathrm{rec}}$ = 4–20)\n• Unlabeled: π* ≤ 5%\n• Strong shift: recall ceiling\n• Optical limit: clip / blur"),
+         "• R1–R3, Φ ($M_{\\mathrm{rec}}$ = 4–20)\n• Unlabeled, 1 defect:\n   R1 16/18, Φ 6/18\n• Strong shift: recall ceiling\n• Optical limit: clip / blur"),
         (8.60, "#F6ECF3", C_PURPLE, "Stage 4: Post-Verification\nAlarm-Rate Monitoring",
          "• Verified Phase I baseline\n• $n_{\\mathrm{I}} = 500$, $W = 50$\n• Phase I limits (D2)\n• Short-run share: 8–11%"),
     ]
@@ -229,7 +229,7 @@ def make_fig3():
     ad_Or = [ext_a["ad2_wcp"][f"mvtec_ad2|{s}|anomalydino|M6"]["oracle_rec"] for s in shifts]
     ax2.bar(xs - w2 / 2, ad_S, width=w2, color=C_GREEN, label="Selector $\\Phi$ (ours)")
     ax2.bar(xs + w2 / 2, ad_W, width=w2, color=C_SKY, label="WCP (fixed thr.)")
-    ax2.scatter(xs, ad_Or, color=C_DARK, marker="D", s=34, zorder=5, label="Oracle @ 10% FAR (post-hoc)")
+    ax2.scatter(xs, ad_Or, color=C_DARK, marker="D", s=34, zorder=5, label="Oracle @ empirical P90 (post-hoc)")
     for i, ov in enumerate(ad_Or):
         ax2.plot([xs[i] - 0.38, xs[i] + 0.38], [ov, ov], color=C_DARK, lw=1.1, ls="--", zorder=4)
     ax2.set_xticks(xs)
@@ -407,7 +407,7 @@ def make_fig6():
     s_d2 = [ic(d, "D2") for d in dss]
 
     ax1.bar(x - 1.5 * w, s_d0, width=w, color=C_ORANGE, label="D0 (Lab-only)")
-    ax1.bar(x - 0.5 * w, s_3s, width=w, color=C_AMBER, label="Phase I $3\\sigma$ $p$-chart")
+    ax1.bar(x - 0.5 * w, s_3s, width=w, color=C_AMBER, label="Phase I $k\\sigma$ $p$-chart")
     ax1.bar(x + 0.5 * w, s_pl, width=w, color=C_SKY, label="Phase I plug-in Binom.")
     ax1.bar(x + 1.5 * w, s_d2, width=w, color=C_GREEN, label="D2 (Phase I/II Beta-Binom.)")
     for i, val in enumerate(s_d2):
@@ -419,7 +419,7 @@ def make_fig6():
     ax1.set_ylabel("Stations with\n$\\mathrm{ANOS}_0 < 2500$ (%)")
     ax1.set_ylim(0, 80 if mt else 48)
     ax1.set_yticks([0, 20, 40, 60] if mt else [0, 10, 20, 30, 40])
-    ax1.set_title("(a) Short In-Control Runs at Matched ANOS$_0$" if mt else "(a) In-Control False-Alarm Tail Collapse")
+    ax1.set_title("(a) Short Runs (median ANOS$_0$ ≥ 5,000)" if mt else "(a) In-Control False-Alarm Tail Collapse")
     ax1.legend(loc="upper center", ncol=2, frameon=True, framealpha=0.92, fontsize=6.2, columnspacing=0.8)
 
     # Panel (b): ANOS1 comparison D0 vs D2 across all 41 shift groups (|df| >= 5 pp), capped at 1e5 for display

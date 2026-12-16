@@ -113,7 +113,7 @@ Category & Gate (LOO) & DINOv3-HR & AnomalyDINO & PaDiM & PatchCore \\
     L.append(r"""\bottomrule
 \end{tabular}
 \\[2pt]
-{\footnotesize The DINOv3-HR, AnomalyDINO, PaDiM and PatchCore columns follow the primary Table~III run (for AnomalyDINO, mean clean FAR 15.74\%; cf.\ standalone paired shuffle re-run in Table~S1c). The Hybrid Gate column is the LOO variant ($N_{\mathrm{cal}}=50$, nominal 9.80\%), not the disjoint variant of Table~III.}
+{\footnotesize The DINOv3-HR, AnomalyDINO, PaDiM and PatchCore columns follow the primary Table~IV run (for AnomalyDINO, mean clean FAR 15.74\%; cf.\ standalone paired shuffle re-run in Table~S1c). The Hybrid Gate column is the LOO variant ($N_{\mathrm{cal}}=50$, nominal 9.80\%), not the disjoint variant of Table~IV.}
 \end{center}
 """)
 
@@ -173,7 +173,7 @@ Dataset $|$ Detector & Streams & ACI FAR (\%) & $\mathrm{R}_0$ FAR (\%) & ACI RM
     L.append(r"""\section*{Supplement S3: Controlled Synthetic Perturbations (Re-Referencing Q3 Cells) and Physical Mechanisms}
 
 \subsection*{Table S3a: All 18 Arm-2 Re-Referencing Cells (VisA and KSDD2)}
-The perturbation experiments use seeds 0--4 only, so the clean FAR here differs from the 20-seed values of Table~III (e.g., KSDD2 DINOv3-HR 6.3\% vs.\ 9.40\%). Equal re-referenced FAR values in different cells are coincidences of the alarm counts (e.g., 420 of 4,470 normals for both DINOv3-HR and AnomalyDINO under KSDD2 blur~2).
+The perturbation experiments use seeds 0--4 only, so the clean FAR here differs from the 20-seed values of Table~IV (e.g., KSDD2 DINOv3-HR 6.3\% vs.\ 9.40\%). Equal re-referenced FAR values in different cells are coincidences of the alarm counts (e.g., 420 of 4,470 normals for both DINOv3-HR and AnomalyDINO under KSDD2 blur~2).
 \begin{center}
 \small
 \begin{tabular}{@{}lllrrrr@{}}
@@ -311,7 +311,7 @@ Category / Summary & DINOv3-HR Off. (\%) & DINOv3-HR Shuf. (\%) & AnomalyDINO Of
         L.append(r"""\bottomrule
 \end{tabular}
 \\[2pt]
-{\footnotesize Paired standalone re-extraction (identical code, bank size, and seeds for official vs.\ shuffled splits). DINOv3-HR matches Table~III identically (13.38\%); minor official-split difference for AnomalyDINO vs.\ Table~III (17.27\% vs.\ 15.74\%) reflects standalone foreground-mask/seed re-run.}
+{\footnotesize Paired standalone re-extraction (identical code, bank size, and seeds for official vs.\ shuffled splits). DINOv3-HR matches Table~IV identically (13.38\%); minor official-split difference for AnomalyDINO vs.\ Table~IV (17.27\% vs.\ 15.74\%) reflects standalone foreground-mask/seed re-run.}
 \end{center}
 """)
 
@@ -516,7 +516,7 @@ Detector & VisA & KSDD2 & MVTec AD & MVTec AD 2 (regular) \\
         L.append(r"""\bottomrule
 \end{tabular}
 \\[2pt]
-{\footnotesize Bank of 80 normals ($g \cup l$) for AnomalyDINO, PaDiM and PatchCore; 50 for Hybrid Gate and 30 for DINOv3-HR (Table~I). Mean over seeds within a category, then over categories; 95\% CI by category-cluster bootstrap (KSDD2: seeds). MVTec AD 2: regular-lighting test images of the validation split; no disjoint Hybrid Gate scores exist there.}
+{\footnotesize Bank of 80 normals ($g \cup l$) for AnomalyDINO, PaDiM and PatchCore; 50 for Hybrid Gate and 30 for DINOv3-HR (Table~III). Mean over seeds within a category, then over categories; 95\% CI by category-cluster bootstrap (KSDD2: seeds). MVTec AD 2: regular-lighting test images of the validation split; no disjoint Hybrid Gate scores exist there.}
 \end{center}
 """)
         ad = json.load(open(os.path.join(EXP, "anomalydino_official", "summary.json")))
