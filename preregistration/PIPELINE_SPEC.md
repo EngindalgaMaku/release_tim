@@ -301,6 +301,25 @@ Ek olarak: koşullu ARL0'ı nominalin yarısının altında kalan kurulum payı 
 **Makale metni:** Sonuç ne olursa olsun Stage 4'e şu eklenir: alarm oranı FAR'ın ve π·(recall)'ın karışımını izler; π küçükken recall kaybı alarm oranında görünmez, bunu yalnızca periyodik kusur denetimi gösterir. Gandy–Kvaløy (2013) bootstrap sınırları uygulanmaz; alternatif olarak atıflı kalır.
 **Önceden yazılan beklenti (geçti/kaldı yok):** Asıl fayda Faz I tahmininden gelir: eşleşik ANOS0'da D0'ın kısa-ARL payı Faz I kartlarından belirgin biçimde yüksek kalır (istasyonlar arası FAR yayılımını kaldırmaz). n_I = 500'de D2 ile plug-in arasındaki fark küçülür (yaklaşık 1 pp içinde); 3σ, eğik dağılım nedeniyle bu ikisine yakın ya da biraz kötü olabilir. ANOS1'de Faz I kartları birbirine yakın, D0'dan hızlı olmalı. Sonuç hangi yönde çıkarsa çıksın raporlanır.
 
+## 6q. Stage 4: kabul edilmiş istasyonlarda izleme (kabul koşullu 6p) — ÖN KAYIT 16 Aralık 2026; `scripts/run_accepted_monitoring.py` bu commit'ten sonra veri üzerinde ilk kez çalıştırılır
+**Neden:** İç inceleme (16 Aralık 2026, §2): 6p her başlangıç hücresini izlemeye alıyor, Aşama 2 kabul koşulunu (K ≤ K_A, 6l) uygulamıyor; makale ise Stage 4'ü "post-verification" izleme olarak sunuyor (özet, Şekil 1 ve 6, VI-A). Soru: Faz I tahmininin kısa-çalışma payını düşürme etkisi yalnızca kabul edilmiş istasyonlarda da sürüyor mu? Kapsam dondurma kararının (v2.4) yazar onaylı istisnasıdır (16 Aralık 2026).
+**Sabit tutulanlar (6p ile birebir; fonksiyonlar `run_matched_anos0.py`'den içe aktarılır):** W = 50, n_I = 500, π = 0; kartlar D0, Faz I kσ p-chart, Faz I kesin plug-in Binom, D2 Beta-Binom; ızgaralar; veri ve yükleyiciler (VisA, KSDD2, MVTec AD disjoint Gate N = 30; MVTec AD 2 Gate LOO); istasyon başına 200 eşli Faz I çekimi (veri seti başına default_rng(42)); kısa çalışma ölçütü ANOS0 < 2.500; eşik R0 sabit.
+**Kabul (yeni):** Her istasyon için Faz I ve Faz II'den bağımsız M_ver = 150 normallik doğrulama örneği varsayılır. Kural 6l (`run_acceptance_rule.rule`): L = %15, δ_A = 0,05, önsel Beta(N + 1 − r, r), q = 0,90; N istasyonun kalibrasyon boyutu (6p'deki gibi). Kabul olasılığı analitik: w_i = P[Binom(150, f_i) ≤ K_A(N_i, 150)]. Her istasyon × Faz I çekimine w_i / 200 ağırlığı verilir. Ağırlıklı medyan: birikimli ağırlığı ≥ 1/2 olan en küçük değer.
+**Analizler:**
+- **(A) Birincil:** f_i = 6p'deki ölçülmüş temiz FAR. Her kart kabul ağırlıklı popülasyonda yeniden ayarlanır (ağırlıklı medyan ANOS0 ≥ 5.000 olan en küçük ızgara değeri). Çıktı: parametre, ağırlıklı medyan, ağırlıklı kısa-çalışma payı, beklenen kabul oranı.
+- **(B) İkincil:** 6p parametreleri değiştirilmeden ağırlıklı kısa-çalışma payı. Bu hesap iç incelemede zaten yapıldığı için ön kayıtlı değildir; yalnızca karşılaştırma için raporlanır.
+- **(C) Duyarlılık (FAR belirsizliği):** Her hücrede k_i (test normallerindeki alarm) ve n_i (test normali sayısı) skor dosyalarından alınır. Her hücre için 200 gerçekleşme: f* ~ Beta(k_i + 0,5, n_i − k_i + 0,5) ve bundan bağımsız bir Faz I çekimi x ~ Binom(500, f*) (veri seti başına default_rng(43)). Kabul ağırlığı f*'tan yeniden hesaplanır; (A) bu birleşik gerçekleşmeler üzerinde tekrarlanır.
+- **Kayma grupları:** 6p'deki gibi |ort. Δf| ≥ 5 pp grupları; (A) parametreleriyle hücre başına Faz I çekimleri üzerinden medyan ANOS1, sonra hücreler üzerinde kabul ağırlıklı medyan; D2'nin en az o kadar hızlı olduğu grupların payı.
+**Öz-kontrol:** Yeni çıktı üretmeden önce, ağırlıksız durumda 6p'nin kendi ayar fonksiyonuyla `matched_anos0_6p.json` parametreleri ve medyanları birebir yeniden üretilir; tutmazsa çalıştırma durur. Sentetik veriyle birim testi (`--selftest`) commit'ten önce çalıştırıldı (veri dosyası okunmadı).
+**Önceden sabitlenen karar kuralı (makale metni):**
+- **K1:** (A)'da D0 kısa-çalışma payı − D2 kısa-çalışma payı her dört veri setinde ≥ 5 pp ise "Faz I tahmini kısa-çalışma payını düşürür" iddiası kabul edilmiş istasyonlar için korunur; özet, Şekil 6 ve Şekil 1 (A) sayılarıyla güncellenir.
+- **K2:** Aksi halde iddia özet ve VI-A'da "kabul koşulu uygulanmamış tüm başlangıç hücreleri" ile sınırlanır; kabul sonrası sonuç ayrı cümleyle ve ek tabloda raporlanır; Şekil 1'deki "Short-run share: 8–11%" kaldırılır ya da koşullu yazılır.
+- (C), (A) ile aynı K1/K2 sınıflamasını vermezse sonuç "FAR tahmin belirsizliğine duyarlı" diye raporlanır ve K1 kullanılmaz.
+- 5 pp eşiği yazar onaylıdır (16 Aralık 2026); bir standarttan gelmez.
+**Önceden yazılan beklenti (geçti/kaldı yok):** Kabul yüksek FAR'lı hücreleri ayıklar ve D0'ın payını belirgin düşürür; yeniden ayardan sonra D0–D2 farkı daralır; MVTec AD 2'de fark sıfıra yaklaşabilir ya da tersine dönebilir. Sonuç hangi yönde çıkarsa çıksın raporlanır.
+**Kapsam dışı:** Kabulden sonra eşik değişimi (R1, R2, Φ) ve yeniden doğrulama; makalede sınırlılık olarak yazılır.
+**Çıktı:** `experiments/gate_dj_stage34/accepted_monitoring_6q.json`.
+
 ## 7. Maliyet modeli 🔶
 E[t(x)] = t_read + t_gate + f(π)·t_stage2, f(π) = π·recall + (1 − π)·FAR.
 - Bileşen süreleri ölçülür ✅; benchmark akışında duvar saati ile toplanabilirlik ±%1–3 ✅.
@@ -351,3 +370,4 @@ E[t(x)] = t_read + t_gate + f(π)·t_stage2, f(π) = π·recall + (1 − π)·FA
 - **v2.2 / 6n (2 Aralık 2026):** S4c Faz I p-chart temel çizgileri ve W3 seçici doğrulaması disjoint Hybrid Gate ile; script commit'ten sonra çalıştırılır.
 - **v2.3 / 6o (2 Aralık 2026):** dedektör AUROC tablosu, yayımlanmış ve yeniden üretilmiş değerlerle; script commit'ten sonra çalıştırılır.
 - **v2.4 / 6p (2 Aralık 2026):** Stage 4 kartları eşleşik medyan ANOS0'da; script commit'ten sonra çalıştırılır. Kapsam bu noktada donduruldu (yazar kararı): sonraki ekler yalnızca istasyon deneyi.
+- **v2.5 / 6q (16 Aralık 2026):** Stage 4 izleme, yalnızca Aşama 2'de kabul edilen istasyonlarda (kabul koşullu 6p); kapsam dondurmasının yazar onaylı istisnası. Script commit'ten sonra veri üzerinde çalıştırılır.
