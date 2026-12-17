@@ -1,5 +1,5 @@
 """
-run_extra_experiments.py -- GPU-free extra experiments for IEEE T-IM revision:
+run_extra_experiments.py -- GPU-free extra experiments for the manuscript revision:
   Exp A: MVTec AD 2 shift AUROC, Oracle@10%FAR recall, and Clipped 1-D WCP (vs Phi / Exact WCP)
   Exp B: Stage 4 Phase I plug-in Binomial p-chart (D_plug) & 3-sigma Shewhart (D_3sig) vs D0/D1/D2
   Exp C: Strict AOI alpha=0.01 theoretical Table I rows + empirical check on KSDD2/VisA scores

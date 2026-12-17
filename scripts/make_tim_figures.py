@@ -1,5 +1,5 @@
 """
-make_tim_figures.py -- Generate publication-grade IEEE T-IM figures (Figs. 1-6)
+make_tim_figures.py -- Generate the manuscript figures (Figs. 1-6)
 ======================================================================================
 Reads directly from verified repository JSON outputs (zero hardcoded guesses).
 Outputs 300-DPI PNG + embedded-font vector PDF into figures/tim/.
@@ -19,7 +19,7 @@ EXP = os.path.join(ROOT, "scripts", "experiments")
 OUT = os.path.join(ROOT, "figures", "tim")
 os.makedirs(OUT, exist_ok=True)
 
-# IEEE T-IM style defaults (Type 42 embedded fonts, colorblind-safe Okabe-Ito)
+# Figure style defaults (Type 42 embedded fonts, colorblind-safe Okabe-Ito)
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
     "font.size": 8.5,

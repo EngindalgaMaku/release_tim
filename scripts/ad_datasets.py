@@ -1,5 +1,5 @@
 """
-Ortak veri seti yukleyicileri (T-IM revizyonu)
+Ortak veri seti yukleyicileri
 =============================================
 Her yukleyici:  train_normal_paths, test_items = loader(category)
   test_items = [(image_path, label{0,1}, mask_path_or_None), ...]

@@ -1,5 +1,5 @@
 """
-cascade_core.py — Son hat (T-IM revizyonu)
+cascade_core.py — Son hat
 =========================================
 Dogruluk ve hiz scriptleri AYNI on-isleme ve modelleri bu modulden kullanir.
 
