@@ -1,0 +1,798 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,longtable,array,tabularx,microtype}
+\usepackage[left=16mm,right=16mm,top=16mm,bottom=18mm,footskip=10mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={Supplementary material for Measurement uncertainty, conformity assessment and alarm-rate monitoring in training-free visual inspection}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt}
+\setlength{\tabcolsep}{3.8pt}
+\setlength{\LTpre}{2pt}
+\setlength{\LTpost}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-1.1ex}{.6ex}{\large\sffamily\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.1ex}{.5ex}{\normalsize\sffamily\bfseries\raggedright}}
+\makeatother
+\raggedbottom
+\begin{document}
+\small
+\begin{center}
+{\large\sffamily Supplementary material\par}
+\medskip
+{\LARGE\bfseries Measurement uncertainty, conformity assessment and alarm-rate monitoring in training-free visual inspection\par}
+\end{center}
+Sections S1--S4 report the verification statistics, threshold comparisons, perturbation tests and monitoring results. Tables combine archived numerical outputs with summaries of the evaluation criteria and outcomes. References to numbered main-text tables follow the order of the accompanying article. Identifiers 6j--6q (with amendments 6p-d1 and 6q-d1) refer to numbered entries of the time-stamped analysis plan archived with the code; each entry was fixed before the corresponding run.
+\section*{Supplement S1. Verification Uncertainty, Transfer Bias, and Station Acceptance}
+
+\subsection*{Table S1a. Verification Standard Uncertainty and 95\% Wilson Half-Widths}
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Dataset & Detector & Med.\ $n_0$ & Med.\ $n_1$ & $u(\widehat{\mathrm{FAR}})$ (pp) & Wilson$_{95}$ FAR (pp) & $u(\widehat{\mathrm{Rec}})$ (pp) & Wilson$_{95}$ Rec (pp) \\
+\midrule
+VisA & Hybrid Gate (N=30) & 100 & 100 & 3.13 & $\pm$6.19 & 3.92 & $\pm$7.63 \\
+VisA & DINOv3-HR & 100 & 100 & 3.36 & $\pm$6.61 & 3.92 & $\pm$7.63 \\
+VisA & AnomalyDINO & 100 & 100 & 3.36 & $\pm$6.61 & 2.71 & $\pm$5.44 \\
+VisA & PaDiM & 100 & 100 & 3.22 & $\pm$6.38 & 4.70 & $\pm$9.07 \\
+VisA & PatchCore & 100 & 100 & 3.00 & $\pm$6.18 & 4.39 & $\pm$8.48 \\
+KSDD2 & Hybrid Gate (N=30) & 894 & 110 & 1.03 & $\pm$2.03 & 2.91 & $\pm$5.76 \\
+KSDD2 & DINOv3-HR & 894 & 110 & 0.93 & $\pm$1.82 & 2.97 & $\pm$5.88 \\
+KSDD2 & AnomalyDINO & 894 & 110 & 0.85 & $\pm$1.68 & 3.18 & $\pm$6.25 \\
+KSDD2 & PaDiM & 894 & 110 & 0.97 & $\pm$1.90 & 3.75 & $\pm$7.29 \\
+KSDD2 & PatchCore & 894 & 110 & 0.94 & $\pm$1.85 & 2.92 & $\pm$5.78 \\
+MVTec AD & Hybrid Gate (N=30) & 28 & 89 & 5.85 & $\pm$11.46 & 0.00 & $\pm$3.16 \\
+MVTec AD & DINOv3-HR & 28 & 89 & 5.52 & $\pm$11.36 & 0.00 & $\pm$3.16 \\
+MVTec AD & AnomalyDINO & 28 & 89 & 5.37 & $\pm$12.13 & 0.00 & $\pm$3.01 \\
+MVTec AD & PaDiM & 28 & 89 & 6.13 & $\pm$12.19 & 3.91 & $\pm$7.83 \\
+MVTec AD & PatchCore & 28 & 89 & 6.13 & $\pm$12.27 & 1.12 & $\pm$3.49 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Table S1b. MVTec AD 15-Category Transfer Bias ($\eta$ in SD / Clean FAR Excess over 9.80\% in pp)}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Category & Gate (LOO) & DINOv3-HR & AnomalyDINO & PaDiM & PatchCore \\
+\midrule
+bottle & +0.05 / -4.6 & -0.15 / -4.1 & +0.71 / +5.9 & +0.24 / +1.9 & +0.01 / -7.1 \\
+cable & -0.20 / -7.8 & +0.05 / -3.6 & -0.20 / -4.9 & -0.11 / +3.0 & -0.13 / +0.0 \\
+capsule & +0.02 / -0.0 & +0.04 / +1.7 & +0.33 / +1.7 & +0.11 / -0.5 & +0.03 / -0.5 \\
+carpet & +0.51 / +1.6 & +0.19 / +7.9 & +0.10 / +9.1 & +0.72 / +11.3 & +0.85 / +25.2 \\
+grid & +0.52 / +9.0 & +0.71 / +15.9 & +1.28 / +35.9 & +0.15 / +1.6 & +0.24 / +10.2 \\
+hazelnut & -0.14 / -5.8 & +0.04 / -6.1 & +0.36 / -7.2 & +0.20 / +6.3 & -0.39 / -7.9 \\
+leather & +0.72 / +18.6 & -0.11 / -1.2 & +1.23 / +31.1 & +0.77 / +16.0 & +1.46 / +36.0 \\
+metal\_nut & -0.31 / -6.4 & +0.12 / +4.5 & +0.35 / -1.4 & +0.09 / +2.5 & +0.21 / +4.3 \\
+pill & -0.22 / -6.2 & +0.03 / -0.2 & -0.10 / -2.3 & -0.11 / -2.1 & +0.05 / -2.3 \\
+screw & -0.11 / -2.1 & +0.01 / +3.0 & +0.24 / +1.9 & +0.11 / +2.8 & +0.18 / +1.9 \\
+tile & -0.02 / -1.3 & -0.03 / -3.7 & -0.02 / -4.8 & -0.03 / +0.3 & +0.08 / -3.9 \\
+toothbrush & +0.69 / +16.9 & +0.01 / +3.5 & -0.13 / -9.8 & +0.48 / +21.0 & +0.38 / +17.3 \\
+transistor & +0.01 / +4.4 & -0.15 / -3.1 & +0.09 / -2.4 & +0.13 / -1.8 & +0.17 / -1.7 \\
+wood & +0.66 / +21.2 & +0.99 / +29.7 & +0.66 / +32.6 & +0.04 / +18.1 & +1.14 / +32.3 \\
+zipper & +0.12 / +2.7 & +0.55 / +9.3 & +0.03 / +3.5 & +0.36 / +5.7 & +0.52 / +12.4 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize The DINOv3-HR, AnomalyDINO, PaDiM and PatchCore columns follow the primary Table~4 run (for AnomalyDINO, mean clean FAR 15.74\%; cf.\ standalone paired shuffle re-run in Table~S1c). The Hybrid Gate column is the LOO variant ($N_{\mathrm{cal}}=50$, nominal 9.80\%), not the disjoint variant of Table~4.}
+\end{center}
+
+\clearpage
+\begingroup\renewcommand{\arraystretch}{0.84}
+\subsection*{Table S1c. MVTec AD Train+Test Normal Shuffle Control (15 Categories $\times$ 20 Seeds, $N_{\mathrm{cal}}=50$)}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Category / Summary & DINOv3-HR Off. (\%) & DINOv3-HR Shuf. (\%) & AnomalyDINO Off. (\%) & AnomalyDINO Shuf. (\%) \\
+\midrule
+bottle & 5.75 & 8.00 & 17.25 & 8.00 \\
+cable & 6.21 & 11.29 & 5.60 & 8.28 \\
+capsule & 11.52 & 10.65 & 14.78 & 11.09 \\
+carpet & 17.68 & 13.04 & 19.82 & 11.96 \\
+grid & 25.71 & 8.33 & 44.29 & 10.24 \\
+hazelnut & 3.75 & 9.88 & 7.00 & 10.75 \\
+leather & 8.59 & 12.03 & 49.22 & 7.97 \\
+metal\_nut & 14.32 & 11.36 & 10.91 & 12.05 \\
+pill & 9.62 & 7.69 & 7.12 & 8.27 \\
+screw & 12.80 & 10.37 & 11.22 & 10.49 \\
+tile & 6.06 & 11.97 & 6.06 & 10.76 \\
+toothbrush & 13.33 & 11.67 & 0.00 & 10.42 \\
+transistor & 6.75 & 9.33 & 8.42 & 8.33 \\
+wood & 39.47 & 11.05 & 42.11 & 8.68 \\
+zipper & 19.06 & 9.53 & 15.31 & 8.59 \\
+\midrule
+\textbf{Mean (95\% CI)} & \textbf{13.38} [9.23, 18.26] & \textbf{10.41} [9.62, 11.17] & \textbf{17.27} [10.28, 25.46] & \textbf{9.72} [9.05, 10.47] \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize Paired standalone re-extraction (identical code, bank size, and seeds for official vs.\ shuffled splits). DINOv3-HR matches Table~4 identically (13.38\%); minor official-split difference for AnomalyDINO vs.\ Table~4 (17.27\% vs.\ 15.74\%) reflects standalone foreground-mask/seed re-run.}
+\end{center}
+
+\subsection*{Table S1d. Station Acceptance Rule $K \le K_A$ (Registered as analysis plan 6l; $L = 15\%$, $\delta_A = 0.05$, $q = 0.90$)}
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrrrc@{}}
+\toprule
+$N_{\mathrm{cal}}$ & $M_{\mathrm{ver}}$ & $K_A$ & $A_L$ (\%) & $w$ (pp) & $P(\mathrm{accept})$ (\%) & $R_C$ (\%) & $R_P$ (\%) & Posterior 95\% at $K = 0.1M$ (\%) \\
+\midrule
+30 & 30 & 2 & 6.7 & 8.3 & 50.0 & 1.15 & 36.01 & [3.8, 18.4] \\
+30 & 50 & 4 & 8.0 & 7.0 & 52.8 & 0.69 & 32.72 & [4.4, 17.2] \\
+30 & 100 & 10 & 10.0 & 5.0 & 61.7 & 0.47 & 23.64 & [5.4, 15.6] \\
+30 & 150 & 16 & 10.7 & 4.3 & 64.9 & 0.31 & 20.32 & [6.0, 14.7] \\
+30 & 200 & 23 & 11.5 & 3.5 & 69.3 & 0.34 & 15.90 & [6.4, 14.1] \\
+30 & 400 & 50 & 12.5 & 2.5 & 74.3 & 0.23 & 10.79 & [7.3, 13.0] \\
+\midrule
+50 & 30 & 2 & 6.7 & 8.3 & 47.2 & 1.00 & 42.63 & [4.4, 17.2] \\
+50 & 50 & 4 & 8.0 & 7.0 & 50.0 & 0.63 & 39.42 & [4.9, 16.4] \\
+50 & 100 & 11 & 11.0 & 4.0 & 67.2 & 0.78 & 22.37 & [5.7, 15.2] \\
+50 & 150 & 17 & 11.3 & 3.7 & 68.9 & 0.49 & 20.34 & [6.2, 14.4] \\
+50 & 200 & 23 & 11.5 & 3.5 & 69.9 & 0.33 & 19.22 & [6.6, 13.9] \\
+50 & 400 & 50 & 12.5 & 2.5 & 76.3 & 0.23 & 12.73 & [7.4, 12.9] \\
+\midrule
+100 & 30 & 3 & 10.0 & 5.0 & 65.2 & 1.35 & 30.66 & [5.4, 15.6] \\
+100 & 50 & 6 & 12.0 & 3.0 & 74.8 & 1.43 & 21.15 & [5.7, 15.2] \\
+100 & 100 & 12 & 12.0 & 3.0 & 75.1 & 0.81 & 20.23 & [6.2, 14.4] \\
+100 & 150 & 18 & 12.0 & 3.0 & 75.5 & 0.51 & 19.53 & [6.6, 13.9] \\
+100 & 200 & 25 & 12.5 & 2.5 & 79.4 & 0.49 & 15.57 & [6.8, 13.6] \\
+100 & 400 & 52 & 13.0 & 2.0 & 83.7 & 0.29 & 11.05 & [7.5, 12.7] \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize $K_A$ is the largest alarm count with specific risk $P(Y > L \mid K) \le \delta_A$ under the posterior $\mathrm{Beta}(a + K,\, b + M - K)$; acceptance limit $A_L = K_A / M$; guard band $w = L - A_L$. $R_C$ and $R_P$ are the global consumer's and producer's risks of JCGM 106 under the Beta-Binomial predictive distribution of $K$. Analytical values agree with a $2 \times 10^6$-sample Monte Carlo check.}
+\end{center}
+
+\subsection*{Table S1e. Observed and predicted acceptance using test normals for verification}
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Dataset & Detector & Units & Cells & Observed (\%) & Predicted (\%) & Diff. [95\% CI] (pp) & Median post.\ width (pp) \\
+\midrule
+VisA & Hybrid Gate (disj.) & 12 & 240 & 62.5 & 58.0 & +4.5 [-11.3, +19.9] & 10.5 \\
+VisA & DINOv3-HR & 12 & 240 & 55.8 & 60.9 & -5.1 [-21.7, +11.6] & 10.3 \\
+VisA & AnomalyDINO & 12 & 240 & 55.0 & 60.9 & -5.9 [-19.0, +7.5] & 10.3 \\
+VisA & PaDiM & 12 & 240 & 59.6 & 60.9 & -1.3 [-12.2, +9.3] & 10.0 \\
+VisA & PatchCore & 12 & 240 & 62.9 & 60.9 & +2.0 [-9.2, +12.9] & 9.7 \\
+\midrule
+KSDD2 & Hybrid Gate (disj.) & 20 & 20 & 60.0 & 77.6 & -17.6 [-42.6, +2.4] & 4.0 \\
+KSDD2 & DINOv3-HR & 20 & 20 & 85.0 & 81.1 & +3.9 [-11.1, +18.9] & 3.5 \\
+KSDD2 & AnomalyDINO & 20 & 20 & 95.0 & 81.1 & +13.9 [+3.9, +18.9] & 3.3 \\
+KSDD2 & PaDiM & 20 & 20 & 90.0 & 81.1 & +8.9 [-6.1, +18.9] & 3.7 \\
+KSDD2 & PatchCore & 20 & 20 & 80.0 & 81.1 & -1.1 [-21.1, +13.9] & 3.6 \\
+\midrule
+MVTec AD & Hybrid Gate (disj.) & 15 & 300 & 38.7 & 44.3 & -5.6 [-19.6, +8.6] & 15.1 \\
+MVTec AD & DINOv3-HR & 15 & 300 & 42.3 & 46.1 & -3.7 [-19.7, +12.5] & 13.1 \\
+MVTec AD & AnomalyDINO & 15 & 300 & 42.3 & 46.1 & -3.7 [-22.7, +16.1] & 13.0 \\
+MVTec AD & PaDiM & 15 & 300 & 26.7 & 46.1 & -19.4 [-28.8, -9.1] & 13.3 \\
+MVTec AD & PatchCore & 15 & 300 & 37.0 & 46.1 & -9.1 [-25.6, +9.4] & 13.3 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize Each cell is a calibration--test split; $K$ is the alarm count on its $M$ test normals at the $\mathrm{R}_0$ conformal threshold, and the station is accepted if $K \le K_A(M)$. Observed and predicted (Beta-Binomial) acceptance are averaged within units (categories; splits for KSDD2) and then across units; CIs are cluster-bootstrap over units. Pre-stated expectation (6l): observed $\approx$ predicted on VisA and KSDD2, lower on MVTec AD.}
+\end{center}
+
+\clearpage
+\endgroup
+\subsection*{Table S1f. Operating characteristic of the acceptance rule and risks under transfer bias ($N_{\mathrm{cal}} = 50$, $L = 15\%$, $\delta_A = 0.05$)}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & $M_{\mathrm{ver}} = 30$ & $100$ & $150$ & $400$ \\
+ & ($K_A = 2$) & ($K_A = 11$) & ($K_A = 17$) & ($K_A = 50$) \\
+\midrule
+\multicolumn{5}{@{}l}{(a) $P(\mathrm{accept} \mid Y)$ (\%) for a station with true FAR $Y$} \\
+$Y = 5\%$ & 81.2 & 99.6 & 99.9 & 100.0 \\
+$Y = 10\%$ & 41.1 & 70.3 & 75.8 & 95.6 \\
+$Y = 12.5\%$ & 25.8 & 39.5 & 39.0 & 53.8 \\
+$Y = 15\%$ ($= L$) & 15.1 & 16.3 & 12.4 & 8.9 \\
+$Y = 17.5\%$ & 8.4 & 5.1 & 2.5 & 0.4 \\
+$Y = 20\%$ & 4.4 & 1.3 & 0.4 & 0.0 \\
+\midrule
+\multicolumn{5}{@{}l}{(b) Field FAR mean shifted by $\Delta$; acceptance (\%) / non-conforming among accepted (\%)} \\
+$\Delta = 0$ (mean 9.8\%; 11.2\% $> L$) & 47.2 / 2.13 & 67.2 / 1.16 & 68.9 / 0.71 & 76.3 / 0.30 \\
+$\Delta = +2$~pp (22.2\% $> L$) & 35.8 / 5.13 & 52.4 / 2.62 & 53.4 / 1.60 & 60.9 / 0.63 \\
+$\Delta = +4$~pp (36.7\% $> L$) & 26.4 / 10.43 & 38.2 / 5.15 & 38.4 / 3.13 & 44.6 / 1.17 \\
+$\Delta = +6$~pp (52.8\% $> L$) & 19.0 / 18.48 & 26.1 / 9.07 & 25.6 / 5.54 & 29.9 / 1.99 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize $K_A$ is set from the laboratory law $Y \sim \mathrm{Beta}(5, 46)$ as in Table~2 and is not changed in (b). In (b) the field FAR follows a Beta distribution with mean $9.80\% + \Delta$ and the same concentration $a + b = 51$; the $\Delta = 0$ row reproduces Table~2. Analytical values (binomial verification counts); no benchmark data are used.}
+\end{center}
+
+
+\subsection*{Table S1g. Station acceptance rule at $q = 0.99$ ($L = 2\%$, $\delta_A = 0.05$)}
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrrrc@{}}
+\toprule
+$N_{\mathrm{cal}}$ & $M_{\mathrm{ver}}$ & $K_A$ & $A_L$ (\%) & $w$ (pp) & $P(\mathrm{accept})$ (\%) & $R_C$ (\%) & $R_P$ (\%) & Posterior 95\% at $K = 0.01M$ (\%) \\
+\midrule
+100 & 150 & 1 & 0.67 & 1.33 & 64.1 & 1.20 & 23.84 & [0.25, 2.86] \\
+100 & 400 & 4 & 1.00 & 1.00 & 67.4 & 0.37 & 19.72 & [0.33, 2.04] \\
+100 & 1{,}000 & 14 & 1.40 & 0.60 & 76.3 & 0.27 & 10.71 & [0.50, 1.67] \\
+100 & 2{,}000 & 31 & 1.55 & 0.45 & 79.3 & 0.15 & 7.63 & [0.62, 1.47] \\
+\midrule
+300 & 150 & 1 & 0.67 & 1.33 & 59.3 & 0.78 & 35.50 & [0.36, 2.26] \\
+300 & 400 & 5 & 1.25 & 0.75 & 74.3 & 0.59 & 20.30 & [0.40, 1.86] \\
+300 & 1{,}000 & 15 & 1.50 & 0.50 & 82.3 & 0.35 & 12.08 & [0.53, 1.61] \\
+300 & 2{,}000 & 32 & 1.60 & 0.40 & 85.5 & 0.19 & 8.71 & [0.63, 1.44] \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize Same definitions as Table~S1d, with the calibration law $\mathrm{Beta}(N + 1 - r, r)$ at $q = 0.99$ ($r = 100$ for $N = 100$, $r = 298$ for $N = 300$). Analytical values; no benchmark data are used.}
+\end{center}
+
+
+\subsection*{Table S1h (post-hoc). Acceptance rule under AR(1) score dependence ($N_{\mathrm{cal}} = 50$, $q = 0.90$, $L = 15\%$, $M_{\mathrm{ver}} = 150$, $K_A = 17$)}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+ & \multicolumn{5}{c}{(A) Calibration and verification from one dependent stream} & \multicolumn{2}{c}{(B) Independent calibration} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-8}
+$\rho$ & $P(Y > L)$ & Cov.\ $[3.3, 19.2]$ & SD$(Y)$ (pp) & $R_C$ & Non-conf.\ if accepted & $R_C$ & Non-conf.\ if accepted \\
+\midrule
+0 & 11.1 & 95.1 & 4.11 & 0.49 & 0.71 & 0.49 & 0.72 \\
+0.1 & 12.4 & 94.2 & 4.30 & 0.58 & 0.86 & 0.58 & 0.84 \\
+0.2 & 13.9 & 92.9 & 4.55 & 0.73 & 1.09 & 0.66 & 0.96 \\
+0.3 & 15.8 & 91.1 & 4.87 & 0.94 & 1.44 & 0.81 & 1.18 \\
+0.6 & 24.5 & 80.5 & 6.70 & 2.14 & 3.55 & 1.48 & 2.18 \\
+0.9 & 46.3 & 51.0 & 14.44 & 6.92 & 14.24 & 3.59 & 5.40 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize Values in \% unless stated; non-conf.\ if accepted $= P(Y > L \mid K \le K_A)$. Scores are a stationary Gaussian AR(1) process with standard normal marginal and lag-one correlation $\rho$ between consecutive parts; an alarm is a score above the conformal threshold. (A) The 50 calibration and 150 verification scores are consecutive values of one stream; (B) calibration scores are independent and only the verification stream is dependent. 200{,}000 simulated stations per row. The row $\rho = 0$ reproduces the analytical values of Table~2 and Section~3.3.}
+\end{center}
+
+\subsection*{Table S1i (post-hoc). Acceptance rule with a non-informative prior or a classical plan ($L = 15\%$, $\delta_A = 0.05$)}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rlccccccc@{}}
+\toprule
+ & & & \multicolumn{4}{c}{No transfer bias} & \multicolumn{2}{c}{$+6$~pp bias} \\
+\cmidrule(lr){4-7}\cmidrule(l){8-9}
+$M_{\mathrm{ver}}$ & Rule for $K_A$ & $K_A$ & $P(\mathrm{accept})$ & $R_C$ & $R_P$ & Non-conf.\ if accepted & $P(\mathrm{accept})$ & Non-conf.\ if accepted \\
+\midrule
+30 & Laboratory Beta(5, 46) & 2 & 47.2 & 1.00 & 42.6 & 2.13 & 19.0 & 18.48 \\
+ & Jeffreys Beta(1/2, 1/2) & 1 & 26.4 & 0.29 & 62.6 & 1.09 & 7.8 & 12.43 \\
+\addlinespace
+100 & Laboratory Beta(5, 46) & 11 & 67.2 & 0.78 & 22.4 & 1.16 & 26.1 & 9.07 \\
+ & Jeffreys Beta(1/2, 1/2) & 9 & 52.8 & 0.23 & 36.2 & 0.43 & 15.3 & 4.35 \\
+ & Clopper--Pearson & 8 & 44.8 & 0.11 & 44.1 & 0.24 & 11.0 & 2.78 \\
+\addlinespace
+150 & Laboratory Beta(5, 46) & 17 & 68.9 & 0.49 & 20.3 & 0.71 & 25.6 & 5.54 \\
+ & Jeffreys / Clopper--Pearson & 15 & 59.3 & 0.17 & 29.6 & 0.29 & 17.8 & 2.73 \\
+\addlinespace
+400 & Laboratory Beta(5, 46) & 50 & 76.3 & 0.23 & 12.7 & 0.30 & 29.9 & 1.99 \\
+ & Jeffreys Beta(1/2, 1/2) & 48 & 73.1 & 0.12 & 15.8 & 0.16 & 26.4 & 1.16 \\
+ & Clopper--Pearson & 47 & 71.5 & 0.08 & 17.4 & 0.12 & 24.7 & 0.87 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize Values in \%. $K_A$ is the largest count with $P(Y > L \mid K) \le \delta_A$ under the stated prior, or, for Clopper--Pearson, with a one-sided 95\% upper confidence bound $\le L$. Risks are evaluated for stations whose FAR follows the laboratory law $\mathrm{Beta}(5, 46)$ (no bias) or a Beta law with mean $9.80\% + 6$~pp and the same concentration $a + b = 51$, as in Table~S1f. At $M_{\mathrm{ver}} = 30$ and $150$ Clopper--Pearson gives the same $K_A$ as the Jeffreys prior; a flat $\mathrm{Beta}(1, 1)$ prior gives $K_A = 1$, $8$, $15$ and $48$. Analytical values; no benchmark data are used.}
+\end{center}
+
+\clearpage
+\section*{Supplement S2. Full 60-Combination Baseline Comparison (Including PAC Recall Cost and ACI)}
+\subsection*{Table S2a. Recalibration and baseline comparisons}
+Rows with $M_{\mathrm{rec}} = 10$ and $20$ are not directly comparable: each uses the categories that keep at least five evaluation normals after $V$ is drawn ($|E| \ge 5$), so the category subsets and $\mathrm{R}_0$ values differ. Table~S2a lists mean FAR (\%), FAR RMSE vs.\ 9.80\% (pp), and Defect Recall (\%) for $\mathrm{R}_0$, selector $\Phi$, Deng's PAC ($r_{\mathrm{PAC}}=49$ at $N=50$), fixed-threshold WCP, and, as a cautionary diagnostic only, a per-point (\textit{exact}) score-space variant of WCP across all 60 dataset--scenario--detector--$M_{\mathrm{rec}}$ combinations. \textit{Caution:} because the density ratio is estimated on the anomaly score itself, the per-point variant assigns larger weights to higher-scoring test items and suppresses alarms on defects by construction. Its recall collapse (columns WCP$_{\mathrm{ex}}$ here and in Table~S2c) is therefore a property of score-space weighting, not of covariate-shift WCP as defined by Tibshirani \textit{et al.}, and is not used for any conclusion in the main text. The pre-registered comparison uses the fixed-threshold variant WCP$_{\mathrm{fix}}$.
+
+\begingroup\scriptsize
+\begin{longtable}{@{}lrrrrr@{}}
+\toprule
+Dataset $|$ Scenario $|$ Detector $|$ $M_{\mathrm{rec}}$ & $\mathrm{R}_0$ (F/R/Rec) & $\Phi$ (F/R/Rec) & PAC (F/R/Rec) & WCP$_{\mathrm{fix}}$ (F/R/Rec) & WCP$_{\mathrm{ex}}$ (F/R/Rec) \\
+\midrule
+\endfirsthead
+\toprule
+Dataset $|$ Scenario $|$ Detector $|$ $M_{\mathrm{rec}}$ & $\mathrm{R}_0$ (F/R/Rec) & $\Phi$ (F/R/Rec) & PAC (F/R/Rec) & WCP$_{\mathrm{fix}}$ (F/R/Rec) & WCP$_{\mathrm{ex}}$ (F/R/Rec) \\
+\midrule
+\endhead
+
+VisA $|$ clean $|$ Hybrid Gate $|$ 10$^{\dagger}$ & 9.4/6.9/72.0 & 9.1/5.9/72.1 & 3.5/7.5/54.9 & 8.7/6.3/70.0 & --- \\
+VisA $|$ clean $|$ Hybrid Gate $|$ 20$^{\dagger}$ & 9.4/7.1/72.0 & 9.1/5.8/72.5 & 3.5/7.5/54.9 & 8.3/6.0/70.1 & --- \\
+VisA $|$ clean $|$ DINOv3-HR $|$ 10 & 10.6/6.1/73.1 & 10.1/5.7/72.8 & 4.0/6.9/55.9 & 9.8/7.3/69.7 & 9.5/8.0/60.0 \\
+VisA $|$ clean $|$ DINOv3-HR $|$ 20 & 10.5/6.3/73.1 & 9.9/5.6/73.1 & 4.0/7.0/55.9 & 9.0/6.5/69.4 & 8.6/7.0/60.6 \\
+VisA $|$ clean $|$ AnomalyDINO $|$ 10 & 10.4/5.8/88.0 & 10.1/5.6/87.8 & 4.2/6.6/77.9 & 9.8/7.4/85.6 & 9.7/8.2/66.2 \\
+VisA $|$ clean $|$ AnomalyDINO $|$ 20 & 10.4/6.1/88.0 & 10.2/5.7/87.9 & 4.2/6.7/77.9 & 9.2/6.5/85.8 & 9.0/7.0/68.0 \\
+VisA $|$ clean $|$ PaDiM $|$ 10 & 9.9/5.6/47.5 & 9.8/5.3/47.2 & 3.6/7.1/27.7 & 10.3/7.4/46.1 & 10.2/8.1/43.7 \\
+VisA $|$ clean $|$ PaDiM $|$ 20 & 9.9/5.8/47.5 & 9.9/5.4/47.6 & 3.6/7.1/27.7 & 9.9/6.6/45.8 & 9.7/7.1/44.0 \\
+VisA $|$ clean $|$ PatchCore $|$ 10 & 9.1/6.2/68.1 & 9.0/5.7/68.3 & 3.5/7.3/53.1 & 9.6/7.2/66.6 & 9.6/7.9/58.9 \\
+VisA $|$ clean $|$ PatchCore $|$ 20 & 9.1/6.3/68.1 & 9.1/5.5/68.7 & 3.6/7.4/53.1 & 8.9/6.3/66.4 & 8.8/6.8/59.6 \\
+MVTec AD $|$ clean $|$ Hybrid Gate $|$ 10$^{\dagger}$ & 12.9/12.8/93.1 & 11.3/10.5/93.7 & 5.8/9.4/85.7 & 10.3/10.2/92.2 & --- \\
+MVTec AD $|$ clean $|$ Hybrid Gate $|$ 20$^{\dagger}$ & 11.7/13.2/90.6 & 11.0/10.4/92.3 & 5.0/10.2/80.6 & 9.6/10.2/90.9 & --- \\
+MVTec AD $|$ clean $|$ DINOv3-HR $|$ 10 & 13.4/13.0/92.7 & 11.6/10.9/92.3 & 7.0/10.7/86.5 & 10.9/11.3/90.1 & 8.8/9.9/58.2 \\
+MVTec AD $|$ clean $|$ DINOv3-HR $|$ 20 & 9.9/9.9/90.2 & 9.5/9.0/90.1 & 4.3/8.7/82.0 & 8.0/9.0/87.6 & 7.5/9.0/64.0 \\
+MVTec AD $|$ clean $|$ AnomalyDINO $|$ 10 & 16.8/18.5/97.2 & 11.6/12.4/97.2 & 7.8/13.1/94.5 & 9.1/11.5/94.0 & 6.5/9.4/48.8 \\
+MVTec AD $|$ clean $|$ AnomalyDINO $|$ 20 & 12.4/15.7/96.1 & 8.5/9.1/96.3 & 3.6/10.5/92.7 & 7.6/10.2/94.9 & 7.3/10.1/66.1 \\
+MVTec AD $|$ clean $|$ PaDiM $|$ 10 & 14.5/12.2/65.6 & 11.9/9.5/64.6 & 6.5/8.2/53.0 & 10.5/10.1/62.5 & 9.4/10.4/38.5 \\
+MVTec AD $|$ clean $|$ PaDiM $|$ 20 & 14.5/13.5/61.4 & 10.7/9.2/60.3 & 6.0/9.0/47.9 & 8.8/9.4/57.4 & 7.6/9.5/33.7 \\
+MVTec AD $|$ clean $|$ PatchCore $|$ 10 & 16.8/17.5/94.4 & 11.5/10.6/94.1 & 8.5/10.8/88.9 & 9.3/9.4/91.8 & 7.1/9.4/54.8 \\
+MVTec AD $|$ clean $|$ PatchCore $|$ 20 & 16.7/18.8/93.2 & 10.4/10.4/93.2 & 8.1/11.5/88.0 & 8.3/9.0/91.4 & 5.8/8.6/55.3 \\
+KSDD2 $|$ clean $|$ Hybrid Gate $|$ 10$^{\dagger}$ & 10.6/6.3/86.7 & 10.0/5.7/86.9 & 3.0/7.2/73.9 & 9.3/6.9/84.3 & --- \\
+KSDD2 $|$ clean $|$ Hybrid Gate $|$ 20$^{\dagger}$ & 10.6/6.3/86.7 & 10.2/5.1/87.4 & 3.0/7.2/73.9 & 8.7/5.9/84.4 & --- \\
+KSDD2 $|$ clean $|$ DINOv3-HR $|$ 10 & 9.4/4.2/87.5 & 9.6/3.8/88.0 & 4.8/6.2/80.5 & 10.5/6.5/86.7 & 10.2/7.4/69.4 \\
+KSDD2 $|$ clean $|$ DINOv3-HR $|$ 20 & 9.4/4.2/87.5 & 10.1/3.7/88.5 & 4.9/6.2/80.5 & 10.4/5.5/87.6 & 10.3/5.9/73.9 \\
+KSDD2 $|$ clean $|$ AnomalyDINO $|$ 10 & 7.6/3.9/86.5 & 8.0/3.6/87.1 & 4.0/6.6/77.5 & 9.9/5.7/86.8 & 10.0/6.5/76.7 \\
+KSDD2 $|$ clean $|$ AnomalyDINO $|$ 20 & 7.6/3.9/86.5 & 8.3/3.2/87.5 & 4.0/6.6/77.5 & 9.3/4.4/86.8 & 9.4/5.0/80.3 \\
+KSDD2 $|$ clean $|$ PaDiM $|$ 10 & 9.4/3.9/80.4 & 9.4/3.5/80.8 & 4.0/6.3/67.1 & 9.6/5.7/78.8 & 9.5/6.7/65.6 \\
+KSDD2 $|$ clean $|$ PaDiM $|$ 20 & 9.4/3.9/80.4 & 9.7/3.1/81.5 & 4.0/6.3/67.1 & 9.8/4.9/80.3 & 9.7/5.6/70.4 \\
+KSDD2 $|$ clean $|$ PatchCore $|$ 10 & 10.1/5.4/89.3 & 9.5/4.2/89.2 & 3.6/6.6/80.9 & 9.7/6.6/87.4 & 9.8/7.4/71.6 \\
+KSDD2 $|$ clean $|$ PatchCore $|$ 20 & 10.1/5.4/89.3 & 9.6/4.0/89.5 & 3.6/6.6/80.9 & 9.2/5.2/88.2 & 9.3/5.7/77.7 \\
+MVTec AD 2 $|$ shift\_1 $|$ Hybrid Gate $|$ 4 & 33.4/38.6/47.8 & 13.6/16.3/20.6 & 17.6/27.3/28.9 & 6.9/13.2/15.7 & 4.1/11.2/5.2 \\
+MVTec AD 2 $|$ shift\_1 $|$ Hybrid Gate $|$ 6 & 15.5/16.7/15.3 & 11.9/14.8/12.3 & 7.0/12.2/9.5 & 7.9/13.1/10.0 & 6.7/12.6/3.8 \\
+MVTec AD 2 $|$ shift\_2 $|$ Hybrid Gate $|$ 4 & 44.7/49.2/59.8 & 19.6/20.1/28.5 & 33.0/44.3/48.7 & 10.4/14.7/21.9 & 6.3/13.0/12.1 \\
+MVTec AD 2 $|$ shift\_2 $|$ Hybrid Gate $|$ 6 & 30.3/27.3/42.2 & 14.5/17.7/21.5 & 18.3/18.0/25.7 & 14.6/16.8/19.2 & 6.3/13.3/6.7 \\
+MVTec AD 2 $|$ shift\_3 $|$ Hybrid Gate $|$ 4 & 45.0/48.7/57.3 & 13.9/16.1/23.6 & 27.9/37.5/39.9 & 7.7/12.6/19.0 & 3.5/11.3/7.1 \\
+MVTec AD 2 $|$ shift\_3 $|$ Hybrid Gate $|$ 6 & 33.6/32.0/34.5 & 12.7/16.9/14.7 & 17.1/17.8/20.3 & 12.7/16.2/15.2 & 6.6/14.2/4.2 \\
+MVTec AD 2 $|$ overexposed $|$ Hybrid Gate $|$ 4 & 16.8/14.4/23.2 & 15.4/14.2/21.6 & 8.9/11.4/16.8 & 13.3/15.1/19.9 & 10.7/15.5/13.4 \\
+MVTec AD 2 $|$ overexposed $|$ Hybrid Gate $|$ 6 & 13.9/15.3/15.3 & 12.1/14.7/13.7 & 7.3/12.4/10.3 & 9.6/14.4/12.0 & 8.6/14.1/5.9 \\
+MVTec AD 2 $|$ underexposed $|$ Hybrid Gate $|$ 4 & 13.4/13.7/23.4 & 12.5/13.5/22.2 & 7.5/10.9/16.1 & 12.9/15.5/21.9 & 10.6/16.0/18.6 \\
+MVTec AD 2 $|$ underexposed $|$ Hybrid Gate $|$ 6 & 13.2/14.7/14.5 & 11.6/14.1/13.0 & 5.5/10.9/9.3 & 10.1/14.5/11.6 & 9.7/14.7/6.9 \\
+MVTec AD 2 $|$ shift\_1 $|$ DINOv3-HR $|$ 4 & 40.0/48.9/56.3 & 15.8/16.8/28.7 & 30.5/45.8/47.5 & 7.6/13.5/22.9 & 6.5/13.7/10.2 \\
+MVTec AD 2 $|$ shift\_1 $|$ DINOv3-HR $|$ 6 & 13.9/16.5/24.8 & 10.9/15.0/22.3 & 7.0/11.9/17.5 & 10.2/15.5/20.5 & 9.8/15.8/14.2 \\
+MVTec AD 2 $|$ shift\_2 $|$ DINOv3-HR $|$ 4 & 57.6/64.3/78.8 & 16.8/18.4/33.5 & 52.3/62.5/72.2 & 6.6/11.3/27.6 & 5.4/11.6/19.0 \\
+MVTec AD 2 $|$ shift\_2 $|$ DINOv3-HR $|$ 6 & 61.5/65.1/75.5 & 14.6/16.3/33.1 & 53.8/61.3/65.5 & 7.2/12.8/23.5 & 3.8/12.1/8.6 \\
+MVTec AD 2 $|$ shift\_3 $|$ DINOv3-HR $|$ 4 & 61.8/65.4/77.0 & 18.3/17.6/32.4 & 53.1/62.4/67.6 & 7.4/13.5/23.6 & 5.2/13.2/11.0 \\
+MVTec AD 2 $|$ shift\_3 $|$ DINOv3-HR $|$ 6 & 60.8/65.0/69.0 & 14.7/15.5/27.7 & 53.2/60.9/57.2 & 7.5/13.7/19.5 & 5.3/13.1/9.8 \\
+MVTec AD 2 $|$ overexposed $|$ DINOv3-HR $|$ 4 & 14.0/14.7/29.4 & 12.8/13.1/28.6 & 8.0/10.9/24.2 & 13.1/14.5/28.4 & 11.5/15.3/22.9 \\
+MVTec AD 2 $|$ overexposed $|$ DINOv3-HR $|$ 6 & 12.1/17.3/23.2 & 9.4/14.7/21.6 & 4.6/10.8/15.7 & 10.2/15.9/21.9 & 10.5/16.6/17.0 \\
+MVTec AD 2 $|$ underexposed $|$ DINOv3-HR $|$ 4 & 14.6/14.9/29.9 & 13.4/13.9/29.0 & 8.5/11.2/24.8 & 13.5/15.0/28.6 & 11.9/15.7/23.2 \\
+MVTec AD 2 $|$ underexposed $|$ DINOv3-HR $|$ 6 & 13.0/18.1/24.2 & 10.2/15.4/21.9 & 5.7/11.8/17.0 & 10.7/16.3/22.1 & 10.7/16.6/16.0 \\
+MVTec AD 2 $|$ shift\_1 $|$ AnomalyDINO $|$ 4 & 60.6/65.2/63.2 & 22.1/25.5/24.9 & 53.3/64.2/58.9 & 4.3/11.5/9.4 & 3.5/11.5/4.4 \\
+MVTec AD 2 $|$ shift\_1 $|$ AnomalyDINO $|$ 6 & 21.3/20.4/26.5 & 13.1/16.1/20.8 & 6.3/11.2/17.8 & 6.5/12.3/16.7 & 5.2/12.1/6.5 \\
+MVTec AD 2 $|$ shift\_2 $|$ AnomalyDINO $|$ 4 & 75.1/70.9/85.2 & 30.3/30.9/39.9 & 65.1/66.9/79.9 & 9.0/18.2/19.1 & 1.4/11.4/2.6 \\
+MVTec AD 2 $|$ shift\_2 $|$ AnomalyDINO $|$ 6 & 76.3/72.0/82.7 & 34.2/34.1/33.7 & 71.3/69.0/76.0 & 14.8/23.2/14.6 & 0.4/9.9/0.7 \\
+MVTec AD 2 $|$ shift\_3 $|$ AnomalyDINO $|$ 4 & 87.2/80.8/87.2 & 32.3/32.0/30.7 & 85.2/79.7/85.8 & 6.4/16.6/7.5 & 1.1/10.5/0.2 \\
+MVTec AD 2 $|$ shift\_3 $|$ AnomalyDINO $|$ 6 & 74.5/70.8/74.5 & 34.9/34.9/32.9 & 71.3/69.0/72.2 & 15.3/23.2/14.6 & 1.0/10.0/0.1 \\
+MVTec AD 2 $|$ overexposed $|$ AnomalyDINO $|$ 4 & 24.1/25.6/32.2 & 18.3/20.6/30.5 & 10.8/15.3/26.9 & 14.6/18.8/28.1 & 10.9/17.0/16.8 \\
+MVTec AD 2 $|$ overexposed $|$ AnomalyDINO $|$ 6 & 11.9/14.1/19.7 & 9.7/13.4/18.2 & 4.1/10.5/13.7 & 9.0/14.9/17.3 & 8.9/15.1/11.3 \\
+MVTec AD 2 $|$ underexposed $|$ AnomalyDINO $|$ 4 & 24.5/25.3/37.2 & 17.6/19.9/33.1 & 11.4/14.5/29.5 & 13.5/18.0/28.9 & 9.7/16.5/16.8 \\
+MVTec AD 2 $|$ underexposed $|$ AnomalyDINO $|$ 6 & 17.4/18.2/29.5 & 10.2/14.4/21.5 & 6.4/12.1/19.2 & 8.0/14.8/17.6 & 6.8/14.6/8.4 \\
+\bottomrule
+\multicolumn{6}{@{}p{0.95\linewidth}@{}}{\footnotesize $^{\dagger}$Hybrid Gate with disjoint calibration ($N_{\mathrm{cal}}=30$, RMSE vs.\ 9.68\%; analysis plan 6m); exact score-space WCP not recomputed. MVTec AD 2 Gate rows: LOO.} \\
+\end{longtable}\endgroup
+
+\clearpage
+\subsection*{Table S2b. Streaming Adaptive Conformal Inference (ACI, Streams $\ge 100$ Normals)}
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Dataset $|$ Detector & Streams & ACI FAR (\%) & $\mathrm{R}_0$ FAR (\%) & ACI RMSE (pp) & $\mathrm{R}_0$ RMSE (pp) & ACI Recall (\%) \\
+\midrule
+visa|gate & 140 & 9.8 & 11.7 & 4.6 & 7.7 & 62.1 \\
+visa|dinov3\_hr & 140 & 10.3 & 11.6 & 4.0 & 5.8 & 63.6 \\
+visa|anomalydino & 140 & 10.0 & 11.2 & 3.9 & 5.7 & 82.1 \\
+visa|padim & 140 & 10.0 & 10.9 & 3.6 & 5.0 & 39.3 \\
+visa|patchcore & 140 & 9.2 & 10.0 & 4.0 & 5.2 & 60.8 \\
+ksdd2|gate & 20 & 9.4 & 10.6 & 1.3 & 6.3 & 87.3 \\
+ksdd2|dinov3\_hr & 20 & 9.7 & 9.4 & 0.8 & 4.2 & 88.5 \\
+ksdd2|anomalydino & 20 & 9.0 & 7.6 & 1.2 & 3.9 & 88.8 \\
+ksdd2|padim & 20 & 9.6 & 9.4 & 0.7 & 3.9 & 82.5 \\
+ksdd2|patchcore & 20 & 9.3 & 10.1 & 1.0 & 5.4 & 90.2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Table S2c (post-hoc): MVTec AD 2 Oracle Recall at the Empirical P90 Normal-Score Threshold, with Score-Space WCP Variants as Cautionary Diagnostics (AnomalyDINO, $M_{\mathrm{rec}}=6$, Matched Seed)}
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Condition & P90 recall (\%) & $\Phi$ FAR / Rec (\%) & WCP$_{\mathrm{clip}}$ FAR / Rec (\%) & WCP$_{\mathrm{ex}}$ FAR / Rec (\%) & AUROC (\%) \\
+\midrule
+regular (same cells) & 20.5 & --- & --- & --- & 57.6 \\
+overexposed & 23.2 & 9.7 / 18.2 & 8.9 / 16.3 & 8.9 / 11.3 & 51.4 \\
+underexposed & 27.3 & 10.2 / 21.5 & 7.3 / 15.2 & 6.8 / 8.4 & 54.2 \\
+shift\_1 & 22.7 & 13.1 / 20.8 & 5.2 / 13.9 & 5.2 / 6.5 & 54.7 \\
+shift\_2 & 24.5 & 34.2 / 33.7 & 6.6 / 7.7 & 0.4 / 0.7 & 52.5 \\
+shift\_3 & 23.7 & 34.9 / 32.9 & 8.7 / 8.5 & 1.0 / 0.1 & 49.9 \\
+\midrule
+\multicolumn{6}{@{}l@{}}{\textit{Clean MVTec AD ($M_{\mathrm{rec}}=10$, matched seed, FAR / Recall \%):}} \\
+
+Hybrid Gate & --- & 10.5 / 94.1 & 10.2 / 88.7 & 9.2 / 61.1 & --- \\
+DINOv3-HR & --- & 11.6 / 92.3 & 10.4 / 84.6 & 8.8 / 58.2 & --- \\
+AnomalyDINO & --- & 11.6 / 97.2 & 8.0 / 77.8 & 6.5 / 48.8 & --- \\
+PaDiM & --- & 11.9 / 64.6 & 10.0 / 55.2 & 9.4 / 38.5 & --- \\
+PatchCore & --- & 11.5 / 94.1 & 8.1 / 75.5 & 7.1 / 54.8 & --- \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize The oracle threshold is the empirical 90th percentile of the shifted normals of each cell (11 and 12 normals in the two $M_{\mathrm{rec}}=6$ categories), so its realized FAR is 9.1\% and 16.7\% rather than 10\%. The clean Hybrid Gate row uses LOO calibration.}
+\end{center}
+
+\clearpage
+\subsection*{Table S2d (post-hoc, registered before first run as analysis plan 6j): Paired Recall at Condition-Specific Empirical P90 Thresholds, Regular vs.\ Shifted Lighting in the Same MVTec AD 2 Cells}
+Oracle threshold = 90th percentile of the condition's normal scores in each cell; difference = shifted $-$ regular, paired within cell; 95\% CI by category-cluster bootstrap (2,000 resamples). Subsets $M_{\mathrm{rec}}=4/6$ are the cells used in the recalibration analyses (4 and 2 categories, so CIs are approximate); ``all'' uses every cell with both conditions. Realized FAR at these thresholds is 10.3--13.0\% under regular lighting and 9.1--25.0\% under shifted lighting, so the comparison is not at equal FAR. Descriptive only.
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Detector & Condition $|$ Subset & Cells & Rec.\ regular & Rec.\ shifted & $\Delta$ Rec.\ [95\% CI] (pp) & AUROC reg.\ / shifted \\
+\midrule
+Hybrid Gate & shift\_1 $|$ M4 & 80 & 22.0 & 26.3 & +4.3 [-2.8, +14.5] & 63.6 / 55.1 \\
+Hybrid Gate & shift\_1 $|$ M6 & 40 & 16.8 & 15.8 & -1.0 [-4.7, +2.7] & 57.2 / 47.1 \\
+Hybrid Gate & shift\_1 $|$ all & 160 & 35.8 & 50.0 & +14.2 [+4.7, +24.9] & 70.1 / 69.5 \\
+Hybrid Gate & shift\_2 $|$ M4 & 80 & 22.0 & 22.0 & -0.0 [-2.0, +2.3] & 63.6 / 60.2 \\
+Hybrid Gate & shift\_2 $|$ M6 & 40 & 16.8 & 17.5 & +0.7 [-2.7, +4.0] & 57.2 / 56.7 \\
+Hybrid Gate & shift\_2 $|$ all & 140 & 34.3 & 44.3 & +10.0 [+0.7, +23.6] & 69.8 / 72.1 \\
+Hybrid Gate & shift\_3 $|$ M4 & 80 & 22.0 & 25.8 & +3.8 [-2.8, +10.5] & 63.6 / 57.1 \\
+Hybrid Gate & shift\_3 $|$ M6 & 40 & 16.8 & 20.3 & +3.5 [-5.7, +12.7] & 57.2 / 54.3 \\
+Hybrid Gate & shift\_3 $|$ all & 140 & 34.3 & 46.2 & +11.9 [+2.7, +23.3] & 69.8 / 70.2 \\
+DINOv3-HR & shift\_1 $|$ M4 & 80 & 29.3 & 30.8 & +1.4 [-5.2, +9.8] & 62.0 / 56.1 \\
+DINOv3-HR & shift\_1 $|$ M6 & 40 & 24.2 & 29.5 & +5.3 [-3.7, +14.3] & 61.1 / 59.4 \\
+DINOv3-HR & shift\_1 $|$ all & 160 & 44.8 & 50.4 & +5.5 [-2.7, +15.0] & 72.4 / 69.2 \\
+DINOv3-HR & shift\_2 $|$ M4 & 80 & 29.3 & 32.7 & +3.3 [-3.8, +9.7] & 62.0 / 55.7 \\
+DINOv3-HR & shift\_2 $|$ M6 & 40 & 24.2 & 31.8 & +7.7 [+3.7, +11.7] & 61.1 / 56.3 \\
+DINOv3-HR & shift\_2 $|$ all & 140 & 43.2 & 48.3 & +5.1 [-3.2, +15.5] & 71.6 / 67.0 \\
+DINOv3-HR & shift\_3 $|$ M4 & 80 & 29.3 & 30.0 & +0.7 [-4.5, +5.3] & 62.0 / 58.2 \\
+DINOv3-HR & shift\_3 $|$ M6 & 40 & 24.2 & 28.7 & +4.5 [+2.0, +7.0] & 61.1 / 54.9 \\
+DINOv3-HR & shift\_3 $|$ all & 140 & 43.2 & 47.7 & +4.5 [-2.8, +14.9] & 71.6 / 68.9 \\
+AnomalyDINO & shift\_1 $|$ M4 & 80 & 31.8 & 21.6 & -10.2 [-24.4, +2.2] & 64.3 / 49.7 \\
+AnomalyDINO & shift\_1 $|$ M6 & 40 & 20.5 & 22.7 & +2.2 [-0.7, +5.0] & 57.6 / 54.7 \\
+AnomalyDINO & shift\_1 $|$ all & 160 & 48.6 & 50.5 & +2.0 [-10.1, +12.1] & 75.3 / 69.1 \\
+AnomalyDINO & shift\_2 $|$ M4 & 80 & 31.8 & 29.8 & -1.9 [-9.5, +5.2] & 64.3 / 56.6 \\
+AnomalyDINO & shift\_2 $|$ M6 & 40 & 20.5 & 24.5 & +4.0 [+0.0, +8.0] & 57.6 / 52.5 \\
+AnomalyDINO & shift\_2 $|$ all & 140 & 45.6 & 51.0 & +5.4 [-2.6, +13.4] & 73.6 / 69.5 \\
+AnomalyDINO & shift\_3 $|$ M4 & 80 & 31.8 & 22.9 & -8.8 [-22.2, +3.2] & 64.3 / 49.0 \\
+AnomalyDINO & shift\_3 $|$ M6 & 40 & 20.5 & 23.7 & +3.2 [-1.7, +8.0] & 57.6 / 49.9 \\
+AnomalyDINO & shift\_3 $|$ all & 140 & 45.6 & 47.6 & +2.0 [-10.7, +13.6] & 73.6 / 66.1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section*{Supplement S3. Controlled Synthetic Perturbations (Re-Referencing Cells) and Physical Mechanisms}
+
+\subsection*{Table S3a. All 18 Arm-2 Re-Referencing Cells (VisA and KSDD2)}
+The perturbation experiments use seeds 0--4 only, so the clean FAR here differs from the 20-seed values of Table~4 (e.g., KSDD2 DINOv3-HR 6.3\% vs.\ 9.40\%). Equal re-referenced FAR values in different cells are coincidences of the alarm counts (e.g., 420 of 4,470 normals for both DINOv3-HR and AnomalyDINO under KSDD2 blur~2).
+\begin{center}
+\small
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+Dataset & Detector & Perturbation & Clean FAR (\%) & Re-ref FAR (\%) & $\Delta\mathrm{Recall}$ (pp) & 95\% CI (pp) \\
+\midrule
+VisA & Hybrid Gate & gain:0.6 & 9.7 & 9.9 & -1.2 & [-3.7, +0.9] \\
+VisA & Hybrid Gate & gain:1.5 & 9.7 & 8.8 & -9.8 & [-13.2, -6.1] \\
+VisA & Hybrid Gate & blur:2 & 9.7 & 9.2 & -1.0 & [-2.4, +0.5] \\
+VisA & DINOv3-HR & gain:0.6 & 10.1 & 9.6 & +0.1 & [-0.8, +1.1] \\
+VisA & DINOv3-HR & gain:1.5 & 10.1 & 10.1 & -5.8 & [-8.0, -3.8] \\
+VisA & DINOv3-HR & blur:2 & 10.1 & 9.4 & -0.3 & [-1.4, +0.7] \\
+VisA & AnomalyDINO & gain:0.6 & 10.7 & 10.4 & -0.3 & [-0.9, +0.2] \\
+VisA & AnomalyDINO & gain:1.5 & 10.7 & 9.4 & -6.6 & [-9.3, -4.6] \\
+VisA & AnomalyDINO & blur:2 & 10.7 & 9.4 & -0.5 & [-1.3, +0.4] \\
+KSDD2 & Hybrid Gate & gain:0.6 & 10.7 & 10.4 & -0.2 & [-2.4, +1.5] \\
+KSDD2 & Hybrid Gate & gain:1.5 & 10.7 & 8.4 & -3.5 & [-6.0, -0.9] \\
+KSDD2 & Hybrid Gate & blur:2 & 10.7 & 9.4 & -6.0 & [-7.8, -4.2] \\
+KSDD2 & DINOv3-HR & gain:0.6 & 6.3 & 7.2 & +0.2 & [-0.4, +0.7] \\
+KSDD2 & DINOv3-HR & gain:1.5 & 6.3 & 7.4 & +0.2 & [-0.7, +1.1] \\
+KSDD2 & DINOv3-HR & blur:2 & 6.3 & 9.4 & +2.9 & [+1.6, +4.4] \\
+KSDD2 & AnomalyDINO & gain:0.6 & 8.2 & 7.6 & -0.7 & [-2.5, +1.3] \\
+KSDD2 & AnomalyDINO & gain:1.5 & 8.2 & 8.5 & -0.5 & [-2.0, +0.9] \\
+KSDD2 & AnomalyDINO & blur:2 & 8.2 & 9.4 & -0.4 & [-5.5, +3.5] \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Table S3b. Pixel Saturation ($=255$) and Effective Blur $\sigma$ at Model Input Resolutions}
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Dataset & Med.\ $H \times W$ & Sat.\ Clean & Sat.\ g1.25 & Sat.\ g1.5 & Sat.\ $\gamma$0.7 & Eff.\ $\sigma$ @256 & Eff.\ $\sigma$ @448 & Eff.\ $\sigma$ @512 \\
+\midrule
+VisA & $1070\times1404$ & 0.82\% & 6.53\% & 10.37\% & 0.82\% & 0.42 & 0.73 & 0.84 \\
+MVTec AD & $1024\times1024$ & 3.95\% & 9.52\% & 18.74\% & 3.95\% & 0.50 & 0.88 & 1.00 \\
+KSDD2 & $638\times229$ & 0.01\% & 0.01\% & 0.01\% & 0.01\% & 1.34 & 2.34 & 2.68 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection*{Table S3c (post-hoc, registered before first run as analysis plan 6k): Exactly $k$ Defective Items in the Field Sample $V$}
+Mean $\Delta$FAR / $\Delta$Recall (pp) relative to $k=0$ (paired within split); $^{*}$: tolerated ($\Delta$FAR CI within $\pm 2$~pp and $\Delta$Recall CI lower bound $\ge -2$~pp); in parentheses: share of installations losing $>5$~pp recall. Hybrid Gate uses the disjoint calibration (analysis plan 6m); LOO values are in Table~S4d.
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}llrlll@{}}
+\toprule
+Dataset $|$ Detector & Rule & $M_{\mathrm{rec}}$ & $k=1$ & $k=2$ & $k=3$ \\
+\midrule
+KSDD2 $|$ AnomalyDINO & $\mathrm{R1}$ & 10 & -0.5 / -0.7$^{*}$ (1\%) & -1.1 / -1.6$^{*}$ (5\%) & -2.1 / -3.5 (27\%) \\
+KSDD2 $|$ AnomalyDINO & $\mathrm{R2}$ & 10 & -1.1 / -1.7 (12\%) & -2.1 / -3.6 (24\%) & -2.9 / -5.5 (53\%) \\
+KSDD2 $|$ AnomalyDINO & $\mathrm{R3}$ & 10 & -7.1 / -35.1 (77\%) & -8.2 / -49.5 (93\%) & -8.4 / -56.0 (96\%) \\
+KSDD2 $|$ AnomalyDINO & $\Phi$ & 10 & -1.1 / -1.7 (12\%) & -2.1 / -3.7 (25\%) & -3.0 / -5.8 (55\%) \\
+KSDD2 $|$ AnomalyDINO & $\mathrm{R1}$ & 20 & -0.3 / -0.3$^{*}$ (0\%) & -0.5 / -0.6$^{*}$ (0\%) & -0.8 / -1.1$^{*}$ (1\%) \\
+KSDD2 $|$ AnomalyDINO & $\mathrm{R2}$ & 20 & -1.0 / -1.4$^{*}$ (9\%) & -1.9 / -3.0 (23\%) & -2.7 / -4.7 (47\%) \\
+KSDD2 $|$ AnomalyDINO & $\mathrm{R3}$ & 20 & -3.8 / -7.2 (46\%) & -7.7 / -26.1 (83\%) & -8.9 / -38.4 (96\%) \\
+KSDD2 $|$ AnomalyDINO & $\Phi$ & 20 & -1.0 / -1.4$^{*}$ (8\%) & -1.9 / -3.0 (23\%) & -2.6 / -4.6 (45\%) \\
+KSDD2 $|$ DINOv3-HR & $\mathrm{R1}$ & 10 & -0.7 / -0.6$^{*}$ (2\%) & -1.6 / -1.3$^{*}$ (5\%) & -2.8 / -2.7 (20\%) \\
+KSDD2 $|$ DINOv3-HR & $\mathrm{R2}$ & 10 & -1.4 / -1.1$^{*}$ (6\%) & -2.5 / -2.2 (15\%) & -3.6 / -3.8 (32\%) \\
+KSDD2 $|$ DINOv3-HR & $\mathrm{R3}$ & 10 & -7.6 / -35.9 (78\%) & -9.0 / -51.9 (96\%) & -9.2 / -59.0 (99\%) \\
+KSDD2 $|$ DINOv3-HR & $\Phi$ & 10 & -1.5 / -1.2$^{*}$ (7\%) & -2.8 / -2.5 (17\%) & -4.0 / -4.6 (38\%) \\
+KSDD2 $|$ DINOv3-HR & $\mathrm{R1}$ & 20 & -0.4 / -0.2$^{*}$ (0\%) & -0.8 / -0.5$^{*}$ (0\%) & -1.3 / -0.8$^{*}$ (2\%) \\
+KSDD2 $|$ DINOv3-HR & $\mathrm{R2}$ & 20 & -1.1 / -0.9$^{*}$ (4\%) & -2.2 / -1.8 (10\%) & -3.2 / -3.0 (23\%) \\
+KSDD2 $|$ DINOv3-HR & $\mathrm{R3}$ & 20 & -3.7 / -5.6 (37\%) & -7.7 / -25.1 (79\%) & -9.0 / -37.6 (93\%) \\
+KSDD2 $|$ DINOv3-HR & $\Phi$ & 20 & -1.1 / -0.9$^{*}$ (4\%) & -2.1 / -1.8 (10\%) & -3.1 / -2.9 (24\%) \\
+KSDD2 $|$ Hybrid Gate & $\mathrm{R1}$ & 10 & -1.0 / -0.9$^{*}$ (4\%) & -2.0 / -2.2 (14\%) & -3.5 / -4.6 (38\%) \\
+KSDD2 $|$ Hybrid Gate & $\mathrm{R2}$ & 10 & -1.9 / -2.9 (24\%) & -4.0 / -6.2 (49\%) & -6.0 / -10.6 (79\%) \\
+KSDD2 $|$ Hybrid Gate & $\mathrm{R3}$ & 10 & -7.8 / -34.9 (78\%) & -9.1 / -50.0 (94\%) & -9.3 / -57.6 (99\%) \\
+KSDD2 $|$ Hybrid Gate & $\Phi$ & 10 & -1.9 / -2.9 (26\%) & -3.7 / -5.9 (48\%) & -5.3 / -9.1 (75\%) \\
+KSDD2 $|$ Hybrid Gate & $\mathrm{R1}$ & 20 & -0.5 / -0.4$^{*}$ (0\%) & -0.9 / -0.9$^{*}$ (1\%) & -1.4 / -1.4$^{*}$ (5\%) \\
+KSDD2 $|$ Hybrid Gate & $\mathrm{R2}$ & 20 & -1.6 / -2.0 (13\%) & -3.2 / -4.8 (37\%) & -4.8 / -7.8 (63\%) \\
+KSDD2 $|$ Hybrid Gate & $\mathrm{R3}$ & 20 & -3.9 / -6.6 (47\%) & -7.3 / -24.2 (80\%) & -8.9 / -37.2 (93\%) \\
+KSDD2 $|$ Hybrid Gate & $\Phi$ & 20 & -1.5 / -1.9 (12\%) & -2.9 / -4.3 (34\%) & -4.1 / -6.7 (56\%) \\
+MVTec AD $|$ AnomalyDINO & $\mathrm{R1}$ & 10 & -1.3 / -0.3$^{*}$ (1\%) & -2.9 / -0.7 (3\%) & -4.8 / -1.3 (8\%) \\
+MVTec AD $|$ AnomalyDINO & $\mathrm{R2}$ & 10 & -2.0 / -0.4 (2\%) & -4.1 / -0.8 (5\%) & -6.4 / -1.5 (10\%) \\
+MVTec AD $|$ AnomalyDINO & $\mathrm{R3}$ & 10 & -8.5 / -45.3 (89\%) & -8.9 / -61.4 (97\%) & -9.0 / -69.8 (99\%) \\
+MVTec AD $|$ AnomalyDINO & $\Phi$ & 10 & -2.0 / -0.5 (2\%) & -4.1 / -1.0 (6\%) & -6.1 / -1.8 (13\%) \\
+MVTec AD $|$ AnomalyDINO & $\mathrm{R1}$ & 20 & -0.4 / -0.1$^{*}$ (0\%) & -1.0 / -0.3$^{*}$ (1\%) & -1.5 / -0.5 (2\%) \\
+MVTec AD $|$ AnomalyDINO & $\mathrm{R2}$ & 20 & -1.4 / -0.3$^{*}$ (1\%) & -3.1 / -0.8 (4\%) & -4.9 / -1.3 (8\%) \\
+MVTec AD $|$ AnomalyDINO & $\mathrm{R3}$ & 20 & -4.3 / -1.9 (15\%) & -9.1 / -29.8 (85\%) & -9.6 / -45.9 (97\%) \\
+MVTec AD $|$ AnomalyDINO & $\Phi$ & 20 & -1.1 / -0.3$^{*}$ (2\%) & -2.3 / -0.8 (4\%) & -3.3 / -1.3 (8\%) \\
+MVTec AD $|$ DINOv3-HR & $\mathrm{R1}$ & 10 & -1.3 / -0.7$^{*}$ (4\%) & -2.7 / -1.6 (11\%) & -4.4 / -2.9 (22\%) \\
+MVTec AD $|$ DINOv3-HR & $\mathrm{R2}$ & 10 & -1.4 / -0.8$^{*}$ (5\%) & -2.7 / -1.7 (12\%) & -4.2 / -2.8 (20\%) \\
+MVTec AD $|$ DINOv3-HR & $\mathrm{R3}$ & 10 & -7.9 / -39.9 (82\%) & -8.6 / -54.9 (92\%) & -8.8 / -62.7 (95\%) \\
+MVTec AD $|$ DINOv3-HR & $\Phi$ & 10 & -1.7 / -0.9 (6\%) & -3.4 / -2.1 (16\%) & -5.0 / -3.5 (26\%) \\
+MVTec AD $|$ DINOv3-HR & $\mathrm{R1}$ & 20 & -0.5 / -0.4$^{*}$ (2\%) & -0.9 / -0.7$^{*}$ (4\%) & -1.3 / -1.2 (7\%) \\
+MVTec AD $|$ DINOv3-HR & $\mathrm{R2}$ & 20 & -1.1 / -0.8$^{*}$ (5\%) & -2.2 / -1.8 (12\%) & -3.2 / -3.0 (21\%) \\
+MVTec AD $|$ DINOv3-HR & $\mathrm{R3}$ & 20 & -3.9 / -4.5 (23\%) & -7.8 / -27.5 (80\%) & -8.4 / -40.9 (91\%) \\
+MVTec AD $|$ DINOv3-HR & $\Phi$ & 20 & -1.0 / -0.8$^{*}$ (5\%) & -1.9 / -1.8 (12\%) & -2.5 / -2.7 (20\%) \\
+MVTec AD $|$ Hybrid Gate & $\mathrm{R1}$ & 10 & -1.4 / -1.0$^{*}$ (6\%) & -2.9 / -2.2 (15\%) & -4.8 / -3.9 (27\%) \\
+MVTec AD $|$ Hybrid Gate & $\mathrm{R2}$ & 10 & -2.3 / -1.5 (10\%) & -4.7 / -3.2 (22\%) & -7.1 / -5.4 (34\%) \\
+MVTec AD $|$ Hybrid Gate & $\mathrm{R3}$ & 10 & -8.2 / -43.0 (86\%) & -8.7 / -58.8 (95\%) & -8.9 / -66.8 (98\%) \\
+MVTec AD $|$ Hybrid Gate & $\Phi$ & 10 & -2.2 / -1.5 (11\%) & -4.2 / -3.4 (23\%) & -6.0 / -5.6 (35\%) \\
+MVTec AD $|$ Hybrid Gate & $\mathrm{R1}$ & 20 & -0.5 / -0.5$^{*}$ (2\%) & -1.0 / -1.0$^{*}$ (5\%) & -1.7 / -1.8 (11\%) \\
+MVTec AD $|$ Hybrid Gate & $\mathrm{R2}$ & 20 & -1.9 / -1.7 (11\%) & -3.7 / -3.4 (23\%) & -5.6 / -5.6 (37\%) \\
+MVTec AD $|$ Hybrid Gate & $\mathrm{R3}$ & 20 & -4.1 / -3.9 (23\%) & -8.0 / -28.9 (84\%) & -8.7 / -43.2 (94\%) \\
+MVTec AD $|$ Hybrid Gate & $\Phi$ & 20 & -1.5 / -1.6 (11\%) & -2.8 / -3.3 (23\%) & -3.8 / -5.3 (35\%) \\
+VisA $|$ AnomalyDINO & $\mathrm{R1}$ & 10 & -1.2 / -1.2$^{*}$ (8\%) & -2.6 / -2.9 (23\%) & -4.1 / -5.2 (41\%) \\
+VisA $|$ AnomalyDINO & $\mathrm{R2}$ & 10 & -1.5 / -1.3$^{*}$ (9\%) & -2.8 / -2.7 (21\%) & -4.0 / -4.6 (38\%) \\
+VisA $|$ AnomalyDINO & $\mathrm{R3}$ & 10 & -7.1 / -34.6 (77\%) & -8.2 / -49.5 (91\%) & -8.5 / -57.6 (95\%) \\
+VisA $|$ AnomalyDINO & $\Phi$ & 10 & -1.7 / -1.6 (12\%) & -3.2 / -3.5 (28\%) & -4.6 / -6.1 (50\%) \\
+VisA $|$ AnomalyDINO & $\mathrm{R1}$ & 20 & -0.6 / -0.6$^{*}$ (2\%) & -1.3 / -1.2$^{*}$ (6\%) & -2.0 / -2.1 (12\%) \\
+VisA $|$ AnomalyDINO & $\mathrm{R2}$ & 20 & -1.2 / -1.0$^{*}$ (6\%) & -2.5 / -2.2 (16\%) & -3.6 / -3.6 (29\%) \\
+VisA $|$ AnomalyDINO & $\mathrm{R3}$ & 20 & -3.7 / -6.4 (42\%) & -7.0 / -25.0 (81\%) & -8.2 / -38.0 (93\%) \\
+VisA $|$ AnomalyDINO & $\Phi$ & 20 & -1.3 / -1.1$^{*}$ (7\%) & -2.5 / -2.3 (17\%) & -3.5 / -3.7 (30\%) \\
+VisA $|$ DINOv3-HR & $\mathrm{R1}$ & 10 & -0.9 / -1.5 (11\%) & -1.9 / -3.5 (27\%) & -3.0 / -6.4 (46\%) \\
+VisA $|$ DINOv3-HR & $\mathrm{R2}$ & 10 & -1.1 / -1.9 (14\%) & -2.2 / -4.2 (32\%) & -3.4 / -6.8 (48\%) \\
+VisA $|$ DINOv3-HR & $\mathrm{R3}$ & 10 & -5.4 / -23.8 (58\%) & -6.7 / -35.6 (75\%) & -7.1 / -41.9 (81\%) \\
+VisA $|$ DINOv3-HR & $\Phi$ & 10 & -1.2 / -2.3 (17\%) & -2.4 / -5.1 (37\%) & -3.7 / -8.3 (54\%) \\
+VisA $|$ DINOv3-HR & $\mathrm{R1}$ & 20 & -0.4 / -0.7$^{*}$ (3\%) & -0.9 / -1.5 (8\%) & -1.4 / -2.4 (16\%) \\
+VisA $|$ DINOv3-HR & $\mathrm{R2}$ & 20 & -0.9 / -1.6 (12\%) & -1.8 / -3.5 (27\%) & -2.8 / -5.6 (42\%) \\
+VisA $|$ DINOv3-HR & $\mathrm{R3}$ & 20 & -3.0 / -7.2 (40\%) & -5.5 / -20.0 (68\%) & -6.6 / -29.3 (80\%) \\
+VisA $|$ DINOv3-HR & $\Phi$ & 20 & -0.9 / -1.7 (13\%) & -1.8 / -3.6 (27\%) & -2.7 / -5.4 (41\%) \\
+VisA $|$ Hybrid Gate & $\mathrm{R1}$ & 10 & -1.0 / -1.7 (13\%) & -2.2 / -3.9 (30\%) & -3.4 / -6.9 (49\%) \\
+VisA $|$ Hybrid Gate & $\mathrm{R2}$ & 10 & -1.4 / -2.5 (21\%) & -2.8 / -5.5 (42\%) & -4.1 / -9.1 (61\%) \\
+VisA $|$ Hybrid Gate & $\mathrm{R3}$ & 10 & -5.5 / -24.4 (61\%) & -6.9 / -36.7 (78\%) & -7.4 / -43.5 (84\%) \\
+VisA $|$ Hybrid Gate & $\Phi$ & 10 & -1.6 / -2.8 (23\%) & -2.9 / -6.1 (44\%) & -4.2 / -9.9 (63\%) \\
+VisA $|$ Hybrid Gate & $\mathrm{R1}$ & 20 & -0.6 / -0.8$^{*}$ (4\%) & -1.1 / -1.8 (11\%) & -1.7 / -2.9 (21\%) \\
+VisA $|$ Hybrid Gate & $\mathrm{R2}$ & 20 & -1.2 / -1.8 (15\%) & -2.3 / -4.1 (34\%) & -3.4 / -6.7 (52\%) \\
+VisA $|$ Hybrid Gate & $\mathrm{R3}$ & 20 & -3.1 / -6.4 (40\%) & -5.7 / -19.3 (68\%) & -7.0 / -29.0 (81\%) \\
+VisA $|$ Hybrid Gate & $\Phi$ & 20 & -1.1 / -1.9 (16\%) & -2.2 / -4.1 (34\%) & -3.2 / -6.5 (50\%) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section*{Supplement S4. Latency, Pre-Registration Summary, Monitoring Baselines, and Detector Checks}
+\subsection*{Table S4a. Component-Level Inference Latency (RTX 4060 Laptop 8 GB, 3 Repeats, ms/image)}
+\begin{center}
+\small
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Dataset & VLM Backbone & Read (ms) & VLM (ms) & LR-DINO (ms) & HR-DINO (ms) & DINO-only FPS & Dense VLM+HR FPS \\
+\midrule
+MVTec AD & SigLIP 2 B/16-256 & 18.2 & 11.4 & 16.0 & 43.1 & 16.3 & 13.8 \\
+VisA & SigLIP 2 B/16-256 & 6.3 & 10.4 & 14.2 & 44.4 & 19.8 & 16.4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Table S4b. Summary of Pre-Registered Evaluation Criteria and Outcomes}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+Evaluation Step & Primary Pre-Registered Criterion & Outcome \\
+\midrule
+LOO vs.\ Disjoint Calibration & Equivalence within $\pm 2$~pp & AnomalyDINO: pass (3/3); Gate: MVTec $-1.26$~pp (disjoint used) \\
+Spread Consistency & Non-circular A/B ratio $\in [0.80, 1.25]$, CI $\ni 1$ & 9/12 pass (MVTec bias + KSDD2 ADINO negative bias) \\
+PatchCore VisA Consistency & Out-of-sample $|D| \le 5$~pp & Pass ($D = -2.92$~pp; CI $[-10.3, +5.4]$~pp) \\
+Automated Selector $\Phi$ & No-shift RMSE $\ge 75\%$, recall $\ge -2$~pp, alert $\le 5\%$; $M_{\mathrm{rec}}=4$ alert $\ge 80\%$ & First 3 pass (all 5 detectors); $M_{\mathrm{rec}}=4$ strong-shift alert fails \\
+Baseline Comparison & RMSE(WCP) $-$ RMSE($\Phi$) CI $<0$ in $\ge 50\%$ & Comparable under the three-way rule (neither in $\ge 50\%$; not an equivalence test): fixed WCP better in 21.7\% vs.\ $\Phi$ 40.0\%, disjoint Gate; exact WCP 25.0\% vs.\ $\Phi$ 41.7\%, LOO Gate \\
+Contamination Tolerance & Largest $\pi^*$ such that for every grid $\pi' \le \pi^*$ the 95\% CI of $\Delta\overline{\mathrm{FAR}}$ lies within $\pm 2$~pp and the lower 95\% bound of $\Delta\overline{\mathrm{Rec}}$ is $\ge -2$~pp & $\mathrm{R}_1$: 5--10\%; $\Phi$: 5\% (14/18); $\mathrm{R}_3$: 0--1\% \\
+Synthetic Perturbations & Shape adequacy $\ge 75\%$, strong-shift loss $\ge 75\%$, re-ref recovery $\ge 75\%$ & Adequacy pass (98.1\%); loss pass (75.0\%); re-ref fails (66.7\%, recall) \\
+Phase I/II Monitoring & $\mathrm{ANOS}_0 \ge 4{,}000$, faster than $\mathrm{D}_0 \ge 75\%$, detect drops & First 2 pass (100\% at nominal settings, not $\mathrm{ANOS}_0$-matched; see S4f); drop detection fails (1/5, $W=50$ discreteness) \\
+\midrule
+Post-hoc / Exploratory & Added after the main analyses; 6j--6q registered before running, the rest exploratory & MVTec shuffle (S1c), oracle \& clipped WCP (S2c), paired regular-vs-shift recall at condition-specific empirical P90 thresholds (S2d, registered as 6j before running), fixed-$k$ contamination (S3c, registered as 6k before running), station acceptance rule (S1d--S1e, 6l), Phase~I $p$-charts \& $\alpha=0.01$ (S4c), disjoint-Gate re-runs of Stages 3--4 (S4d, 6m/6n), detector AUROC (S4e, 6o), charts at a common minimum $\mathrm{ANOS}_0$ (S4f, 6p), accepted-station monitoring (S4g, 6q; amended as 6q-d1 before the complete run); 6j--6q were registered before running \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{Table S4c. Phase I $p$-Chart Monitoring Baselines ($n_{\mathrm{I}}=500$, Share $\mathrm{ANOS}_0 < 2{,}500$) and $\alpha=0.01$ KSDD2 Check}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Dataset (Stage 4) & $\mathrm{D}_0$ (Lab) & $\mathrm{D}_1$ (Lab 2-s) & Phase I $3\sigma$ $p$-chart & Phase I plug-in Binom. & $\mathrm{D}_2$ (Beta-Binom.) \\
+\midrule
+VisA & 15.3\% & 10.4\% & 8.0\% & 3.4\% & 1.1\% \\
+KSDD2 & 6.7\% & 3.3\% & 8.8\% & 3.2\% & 1.1\% \\
+MVTec AD & 30.7\% & 28.3\% & 7.0\% & 3.4\% & 1.2\% \\
+MVTec AD 2 & 23.5\% & 17.5\% & 7.7\% & 3.7\% & 1.4\% \\
+\midrule
+\multicolumn{6}{@{}l@{}}{\textit{Empirical KSDD2 check at $q=0.99$ (mean FAR and share above $L$; see note):}} \\
+
+Hybrid Gate & \multicolumn{2}{r}{N=100: 0.91\% ($>2\%$: 12.0\%)} & \multicolumn{3}{r}{N=300: 1.04\% ($>3\%$: 2.0\%)} \\
+DINOv3-HR & \multicolumn{2}{r}{N=100: 0.87\% ($>2\%$: 10.5\%)} & \multicolumn{3}{r}{N=300: 1.12\% ($>3\%$: 1.5\%)} \\
+AnomalyDINO & \multicolumn{2}{r}{N=100: 0.85\% ($>2\%$: 10.5\%)} & \multicolumn{3}{r}{N=300: 1.07\% ($>3\%$: 2.5\%)} \\
+PaDiM & \multicolumn{2}{r}{N=100: 0.92\% ($>2\%$: 12.5\%)} & \multicolumn{3}{r}{N=300: 0.94\% ($>3\%$: 0.0\%)} \\
+PatchCore & \multicolumn{2}{r}{N=100: 0.87\% ($>2\%$: 11.5\%)} & \multicolumn{3}{r}{N=300: 0.96\% ($>3\%$: 1.5\%)} \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize Stage 4 rows are the post-hoc identical-draw run; VisA, KSDD2 and MVTec AD rows use Hybrid Gate with disjoint calibration and per-detector $\mathrm{D}_0$/$\mathrm{D}_1$ limits (analysis plan 6n), MVTec AD 2 uses LOO Gate. In the pre-registered monitoring run with disjoint Gate (6m, per-detector evaluation), the $\mathrm{D}_2$ share is 1.1/1.0/1.2/1.3\% (VisA/KSDD2/MVTec AD/MVTec AD 2). The $\alpha=0.01$ rows ($N_{\mathrm{cal}}=100$ / $300$, 200 resampled splits) compare with the Beta-Binomial predictions $P(>2\%)=14.7\%$ at $N=100$ and $P(>3\%)=1.6\%$ at $N=300$; they use LOO z-normalization for Hybrid Gate. KSDD2 $\alpha=0.01$ splits are resampled from the 894 clean test normals, i.e., calibration and evaluation are exchangeable by construction (non-independent across draws; per-split FAR SE $\approx \pm 0.33$~pp). Beta-Binomial predictions use the evaluation size $894-N$.}
+\end{center}
+
+\clearpage
+\subsection*{Table S4d. Stage 3--4 comparison of LOO and disjoint Hybrid Gate calibration (6m, 6n)}
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & LOO Gate ($N_{\mathrm{cal}}=50$) & Disjoint Gate ($N_{\mathrm{cal}}=30$) \\
+\midrule
+Physical limits: strong-shift cells without recall recovery (VisA/KSDD2) & 87.5\% & 75.0\% \\
+Re-reference: no-shift alarm rate, three primary detectors & 2.05\% & 2.22\% \\
+Re-reference: Gate mean recall cost of $\Phi$, VisA & -0.79 pp & -0.35 pp \\
+Re-reference: Gate mean recall cost of $\Phi$, KSDD2 & -0.93 pp & +0.02 pp \\
+Re-reference: Gate mean recall cost of $\Phi$, MVTec AD & +0.12 pp & +1.35 pp \\
+Baselines: combinations with $\Phi$ / WCP better (of 60) & 41.7 / 21.7\% & 40.0 / 21.7\% \\
+Baselines: Gate RMSE $\mathrm{R}_0$ / $\Phi$ / PAC FAR, VisA, $M_{\mathrm{rec}}=10$ & 6.1 / 5.6 pp / 3.9\% & 6.9 / 5.9 pp / 3.5\% \\
+Baselines: Gate RMSE $\mathrm{R}_0$ / $\Phi$ / PAC FAR, KSDD2, $M_{\mathrm{rec}}=10$ & 4.8 / 3.9 pp / 4.3\% & 6.3 / 5.7 pp / 3.0\% \\
+Baselines: Gate RMSE $\mathrm{R}_0$ / $\Phi$ / PAC FAR, MVTec AD, $M_{\mathrm{rec}}=10$ & 11.2 / 10.0 pp / 6.1\% & 12.8 / 10.5 pp / 5.8\% \\
+Exactly $k$ defective: $k=1$ tolerated, $\mathrm{R}_1$ / $\mathrm{R}_2$ / $\Phi$ (of 18) & 16 / 12 / 9 & 16 / 8 / 6 \\
+Exactly $k$ defective: $k=2$ tolerated, $\mathrm{R}_1$ (of 18) & 8 & 9 \\
+Monitoring: short-run share $\mathrm{D}_0$ / $\mathrm{D}_2$, VisA & 16.7 / 1.1\% & 15.3 / 1.1\% \\
+Monitoring: short-run share $\mathrm{D}_0$ / $\mathrm{D}_2$, KSDD2 & 11.7 / 1.1\% & 6.7 / 1.0\% \\
+Monitoring: short-run share $\mathrm{D}_0$ / $\mathrm{D}_2$, MVTec AD & 30.8 / 1.2\% & 30.7 / 1.2\% \\
+Phase~I charts: short-run share $3\sigma$ / plug-in $p$-chart, VisA & 7.8 / 3.4\% & 8.0 / 3.4\% \\
+Phase~I charts: short-run share $3\sigma$ / plug-in $p$-chart, KSDD2 & 8.5 / 3.2\% & 8.8 / 3.2\% \\
+Phase~I charts: short-run share $3\sigma$ / plug-in $p$-chart, MVTec AD & 7.2 / 3.4\% & 7.0 / 3.4\% \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize Analysis code unchanged; only the Gate calibration scores (and z-normalization) are replaced by the 30 disjoint calibration normals, with conformal target 9.68\%. Pooled rows combine Gate with the other two primary detectors. Monitoring rows evaluate $\mathrm{D}_0$/$\mathrm{D}_1$ limits per detector (Gate $N=30$, others $N=50$); the 6m runner had applied $N=30$ limits to all three detectors, which this per-detector evaluation corrects (it reproduces the original monitoring values on LOO data). Toothbrush (MVTec AD) has 10 disjoint calibration normals; its RMSE is computed against 9.68\% as for the other categories. Not covered (LOO only): MVTec AD 2, re-referencing, the non-circular spread test, and the equal-total-$N$ control.}
+\end{center}
+
+\subsection*{Table S4e. Image-Level AUROC (\%) in the Paper's Cells (analysis plan 6o) and Reproductions of Published Protocols}
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Detector & VisA & KSDD2 & MVTec AD & MVTec AD 2 (regular) \\
+\midrule
+Hybrid Gate (disjoint) & 90.4 [84.7, 94.8] & 96.3 [96.2, 96.4] & 98.4 [97.3, 99.4] & --- \\
+DINOv3-HR & 89.8 [82.3, 94.7] & 95.2 [95.1, 95.4] & 97.3 [94.7, 99.1] & 72.4 [62.7, 81.2] \\
+AnomalyDINO & 95.8 [93.3, 97.8] & 96.1 [95.9, 96.2] & 98.9 [98.0, 99.7] & 75.3 [63.9, 85.3] \\
+PaDiM & 80.6 [74.5, 86.6] & 92.6 [92.0, 93.1] & 87.4 [82.0, 92.3] & --- \\
+PatchCore & 88.0 [82.2, 93.5] & 96.1 [95.9, 96.2] & 97.1 [95.2, 98.6] & --- \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize Bank of 80 normals ($g \cup l$) for AnomalyDINO, PaDiM and PatchCore; 50 for Hybrid Gate and 30 for DINOv3-HR (Table~3). Mean over seeds within a category, then over categories; 95\% CI by category-cluster bootstrap (KSDD2: seeds). MVTec AD 2: regular-lighting test images of the validation split; no disjoint Hybrid Gate scores exist there.}
+\end{center}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{0.32\linewidth}p{0.21\linewidth}p{0.25\linewidth}p{0.12\linewidth}@{}}
+\toprule
+Method and setting & Reproduced & Published & Ours (Table above) \\
+\midrule
+AnomalyDINO-S 448, MVTec AD, 1/2/4/8/16-shot & 96.5 / 96.7 / 97.6 / 98.0 / 98.3 & 96.5 / 96.7 / 97.6 / 98.0 / 98.3 & 98.9 (80 normals) \\
+AnomalyDINO-S 448, VisA, 1/2/4/8/16-shot & 85.6 / 88.3 / 91.2 / 92.5 / 93.8 & 85.6 / 88.3 / 91.3 / 92.6 / 93.8 & 95.8 (80 normals) \\
+AnomalyDINO-S 448, full training set & --- & 99.3 (MVTec AD) / 97.2 (VisA) & --- \\
+PatchCore WRN-50, MVTec AD, 50 / full normals (anomalib) & 95.1 / 98.2 & 98.0 (anomalib, full); 99.0 (PatchCore-1\%) & 97.1 \\
+PaDiM R18, MVTec AD, 50 / full normals (anomalib) & 86.5 / 91.3 & 89.1 (anomalib, full) & 87.4 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize Published: AnomalyDINO-S at 448 px (Damm \textit{et al.}, WACV 2025, Tables 2--3 and supplementary Table 5); PatchCore-1\% (Roth \textit{et al.}, CVPR 2022, Table S1); anomalib README image AUROC (seed 42) for PatchCore WRN-50 and PaDiM ResNet-18. Reproductions: official AnomalyDINO few-shot protocol (3 seeds) and anomalib 2.7.1 runs. Pre-registered expectation (6o): each in-cell value lies between the method's few-normal and full-training reproductions; this holds for all four checks.}
+\end{center}
+
+\clearpage
+\subsection*{Table S4f. Stage 4 Charts at a Common Minimum Median In-Control ANOS$_0$, All Baseline Cells (analysis plan 6p)}
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Dataset & $\mathrm{D}_0$ (lab) & Phase I $k\sigma$ & Phase I plug-in Binom. & $\mathrm{D}_2$ (Beta-Binom.) \\
+\midrule
+VisA & 44.0\% (5{,}345) & 20.8\% (5{,}331) & 10.7\% (5{,}331) & 8.6\% (5{,}891) \\
+KSDD2 & 38.3\% (6{,}303) & 21.2\% (5{,}132) & 10.2\% (5{,}284) & 8.1\% (5{,}769) \\
+MVTec AD & 46.6\% (8{,}583) & 20.9\% (5{,}026) & 11.1\% (5{,}018) & 9.2\% (5{,}223) \\
+MVTec AD 2 & 30.4\% (12{,}812) & 20.4\% (5{,}319) & 10.3\% (5{,}319) & 10.2\% (5{,}263) \\
+\midrule
+Median $\mathrm{ANOS}_1$, 40 shift groups & 102 & 141 & 125 & 151 \\
+Groups with $\mathrm{D}_2$ at least as fast & 50\% & 40\% & 55\% & --- \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize Entries: share of stations with $\mathrm{ANOS}_0 < 2{,}500$ images (achieved median $\mathrm{ANOS}_0$ in parentheses). Each chart's single parameter ($\delta$ or the multiplier $k$) is tuned per dataset to the grid value with the lowest median $\mathrm{ANOS}_0$ at or above $5{,}000$ images (ties: first value in grid order); achieved medians differ because the window count is discrete. Stations: monitoring cells $\times$ 200 Phase~I draws ($n_{\mathrm{I}} = 500$), shared by all Phase~I charts. Hybrid Gate: disjoint calibration on VisA, KSDD2 and MVTec AD ($\mathrm{D}_0$ with $N = 30$), LOO on MVTec AD 2. Shift groups: $|\text{mean }\Delta f| \ge 5$~pp. All baseline cells, without the Stage~2 acceptance rule (accepted stations: Table~S4g). Cells in sorted order (amendment 6p-d1); the original run, which assigned Phase~I draws in unsorted file order, differs by at most 0.35~pp in the short-run shares. The 20 MVTec AD toothbrush Hybrid Gate cells ($N_{\mathrm{cal}} = 10$) were evaluated with $N = 30$ limits; using $N = 10$ for these cells leaves all tabulated summaries unchanged at the reported precision.}
+\end{center}
+
+\subsection*{Table S4g. Stage 4 Charts on Stations Accepted at Stage 2 (analysis plan 6q, amendment 6q-d1)}
+\begin{center}
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Dataset & Analysis & $\mathrm{D}_0$ (lab) & Phase I $k\sigma$ & Phase I plug-in Binom. & $\mathrm{D}_2$ (Beta-Binom.) \\
+\midrule
+VisA (acc.\ 64\%) & (A) & 40.9\% (5{,}331) & 23.4\% (5{,}331) & 16.5\% (5{,}234) & 13.2\% (5{,}331) \\
+ & (B) & 17.7\% (74{,}087) & 23.4\% (5{,}331) & 8.8\% (7{,}363) & 6.6\% (8{,}873) \\
+ & (C) & 40.0\% (6{,}038) & 26.1\% (5{,}294) & 18.9\% (5{,}209) & 14.7\% (5{,}845) \\
+KSDD2 (acc.\ 70\%) & (A) & 29.7\% (6{,}545) & 22.5\% (5{,}003) & 12.2\% (5{,}415) & 13.6\% (5{,}463) \\
+ & (B) & 15.7\% (22{,}001) & 23.7\% (4{,}907) & 8.4\% (6{,}692) & 6.2\% (8{,}547) \\
+ & (C) & 32.2\% (9{,}067) & 25.8\% (5{,}109) & 15.1\% (5{,}425) & 15.6\% (5{,}515) \\
+MVTec AD (acc.\ 55\%) & (A) & 34.7\% (15{,}682) & 28.3\% (5{,}018) & 21.5\% (5{,}020) & 18.8\% (5{,}459) \\
+ & (B) & 7.3\% (1{,}686{,}565) & 24.5\% (5{,}901) & 7.6\% (10{,}816) & 5.5\% (12{,}743) \\
+ & (C) & 34.3\% (15{,}626) & 28.9\% (5{,}025) & 20.5\% (5{,}368) & 24.7\% (5{,}117) \\
+MVTec AD 2 (acc.\ 53\%) & (A) & 28.1\% (15{,}309) & 27.2\% (5{,}018) & 15.4\% (5{,}319) & 17.1\% (5{,}268) \\
+ & (B) & 2.4\% (953{,}680) & 24.1\% (5{,}454) & 9.3\% (7{,}506) & 8.6\% (7{,}506) \\
+ & (C) & 36.8\% (7{,}386) & 26.4\% (5{,}128) & 15.4\% (5{,}342) & 15.2\% (5{,}536) \\
+\midrule
+Median $\mathrm{ANOS}_1$, 40 groups & (A) & 307 & 161 & 92 & 100 \\
+Groups with $\mathrm{D}_2$ at least as fast & (A) & 90\% & 48\% & 68\% & --- \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize Entries: acceptance-weighted share of stations with $\mathrm{ANOS}_0 < 2{,}500$ images (weighted median $\mathrm{ANOS}_0$ in parentheses). Each station is weighted by its probability of passing the Stage~2 rule of Table~2 and Table~S1d ($M_{\mathrm{ver}} = 150$, $L = 15\%$, $\delta_A = 0.05$) given its clean FAR; ``acc.'' is the expected acceptance rate. (A) charts retuned on the accepted population (grid value with the lowest weighted median $\mathrm{ANOS}_0$ at or above $5{,}000$; on MVTec AD and MVTec AD 2 no $\mathrm{D}_0$ grid value gives a median between $5{,}000$ and about $15{,}000$ because its limit is an integer count); (B) parameters of Table~S4f unchanged (medians not matched; exploratory, not pre-registered); (C) as (A) with each station's FAR drawn from its Jeffreys posterior. Pre-registered decision criterion (D0 minus D2 share $\ge 5$~pp in every dataset under (A)): met; (C) gives the same result. Cells in sorted order (amendment 6q-d1); the self-check reproduced $\mathrm{D}_0$ of Table~S4f exactly and all tuned parameters. Shift groups as in Table~S4f, medians over cells weighted by acceptance. The 20 MVTec AD toothbrush Hybrid Gate cells ($N_{\mathrm{cal}} = 10$) were evaluated with $N = 30$ limits and acceptance limit; using $N = 10$ for these cells leaves all tabulated summaries unchanged at the reported precision.}
+\end{center}
+
+\subsection*{Table S4h. Detector implementation details}
+\begin{center}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Detector & Implementation \\
+\midrule
+Hybrid Gate & Sum of two z-scores, each standardized with the mean and SD ($\mathrm{ddof} = 1$) of its own calibration scores. (i) SigLIP 2 ViT-B/16 at 256 px (open\_clip \texttt{ViT-B-16-SigLIP2-256}, WebLI weights) image embedding $e$: $s_v = 0.3\,(1 - \cos(e, \bar{e}_N)) + 0.7\,(\cos(e, t_{\mathrm{anom}}) - \cos(e, t_{\mathrm{norm}}))$, with $\bar{e}_N$ the normalized mean embedding of the bank and $t_{\cdot}$ the mean of seven normal and seven anomaly prompt templates. (ii) DINOv3 ViT-B/16 (LVD-1689M, pinned revision) last-layer patch tokens (register tokens removed) at 320 px; patch score = mean cosine distance to the $k = 5$ nearest bank patches; image score = maximum over patches. Leave-one-out calibration removes the scored image's own embedding and patches. \\
+DINOv3-HR & Same DINOv3 backbone at 512 px; bank of 400 randomly sampled patches per bank image (12,000 rows for 30 images); $k = 5$ mean cosine distance, map bilinearly upsampled to $256 \times 256$; image score = maximum of the map. \\
+AnomalyDINO & Official implementation, DINOv2 ViT-S/14, shorter edge 448 px, ``agnostic'' preprocessing: background masking and rotation augmentation of references per the official category table for MVTec AD and VisA; no masking and rotation on for KSDD2 and MVTec AD 2 (official default for custom data). 1-NN cosine patch distance; image score = mean of the top 1\% patch distances. Leave-one-out removes all rotated copies of the scored image. \\
+PaDiM & \texttt{anomalib} 2.7.1 PadimModel, ResNet18, layers 1--3, 256 px, default feature subsampling; image score = anomalib \texttt{pred\_score}. Exact leave-one-out by closed-form rank-1 downdate of the mean and inverse covariance. \\
+PatchCore & \texttt{anomalib} 2.7.1 PatchcoreModel, Wide ResNet-50-2, layers 2--3, 256 px, 9 neighbors, K-center-greedy coreset of 10\% built once from all bank images; image score = anomalib \texttt{pred\_score}. Approximate leave-one-out removes the coreset rows that came from the scored image. \\
+All & ImageNet normalization; split-conformal threshold $X_{(\lceil (N+1)q \rceil)}$ of the calibration scores; fixed seeds per category and seed index. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+
+\subsection*{Table S4i (post-hoc). Chart $\mathrm{D}_2$ under AR(1) score dependence (nominal design $\alpha_w = 0.01$, $W = 50$, $n_{\mathrm{I}} = 500$)}
+\begin{center}
+\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$\rho$ & Share with $\mathrm{ANOS}_0 < 2{,}500$ (\%) & Median $\mathrm{ANOS}_0$ (images) \\
+\midrule
+0 & 1.5 & 15{,}400 \\
+0.1 & 2.4 & 11{,}100 \\
+0.2 & 7.5 & 6{,}900 \\
+0.3 & 18.1 & 4{,}650 \\
+0.6 & 83.6 & 960 \\
+0.9 & 100.0 & 210 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize Station FAR $Y \sim \mathrm{Beta}(5, 46)$; Phase~I and Phase~II alarms come from one AR(1) score stream with lag-one correlation $\rho$. For each station, signals are counted in 4{,}000 non-overlapping Phase~II windows of $W = 50$ images. With $s$ signals, $\mathrm{ANOS}_0$ is estimated as $50 \times 4{,}000 / \max(s, 0.5)$, which caps the estimate at $400{,}000$ images for stations without signals. Under serial dependence, this rate-based measure need not equal the expected delay to the first signal from a fresh start; 1{,}500 stations per row (800 for $\rho = 0.1, 0.2$). Limits are not retuned.}
+\end{center}
+
+\end{document}
