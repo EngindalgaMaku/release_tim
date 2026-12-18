@@ -613,7 +613,7 @@ Contamination Tolerance & Largest $\pi^*$ such that for every grid $\pi' \le \pi
 Synthetic Perturbations & Shape adequacy $\ge 75\%$, strong-shift loss $\ge 75\%$, re-ref recovery $\ge 75\%$ & Adequacy pass (98.1\%); loss pass (75.0\%); re-ref fails (66.7\%, recall) \\
 Phase I/II Monitoring & $\mathrm{ANOS}_0 \ge 4{,}000$, faster than $\mathrm{D}_0 \ge 75\%$, detect drops & First 2 pass (100\% at nominal settings, not $\mathrm{ANOS}_0$-matched; see S4f); drop detection fails (1/5, $W=50$ discreteness) \\
 \midrule
-Post-hoc / Exploratory & Added after the main analyses; 6j--6q registered before running, the rest exploratory & MVTec shuffle (S1c), oracle \& clipped WCP (S2c), paired regular-vs-shift recall at condition-specific empirical P90 thresholds (S2d, registered as 6j before running), fixed-$k$ contamination (S3c, registered as 6k before running), station acceptance rule (S1d--S1e, 6l), Phase~I $p$-charts \& $\alpha=0.01$ (S4c), disjoint-Gate re-runs of Stages 3--4 (S4d, 6m/6n), detector AUROC (S4e, 6o), charts at a common minimum $\mathrm{ANOS}_0$ (S4f, 6p), accepted-station monitoring (S4g, 6q; amended as 6q-d1 before the complete run); 6j--6q were registered before running \\
+Post-hoc / Exploratory & Added after the main analyses; 6j--6r registered before running, the rest exploratory & MVTec shuffle (S1c), oracle \& clipped WCP (S2c), paired regular-vs-shift recall at condition-specific empirical P90 thresholds (S2d, registered as 6j before running), fixed-$k$ contamination (S3c, registered as 6k before running), station acceptance rule (S1d--S1e, 6l), Phase~I $p$-charts \& $\alpha=0.01$ (S4c), disjoint-Gate re-runs of Stages 3--4 (S4d, 6m/6n), detector AUROC (S4e, 6o), charts at a common minimum $\mathrm{ANOS}_0$ (S4f, 6p), accepted-station monitoring (S4g, 6q; amended as 6q-d1 before the complete run), monitoring at $q = 0.99$ (S4j, 6r); 6j--6r were registered before running \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -793,6 +793,30 @@ $\rho$ & Share with $\mathrm{ANOS}_0 < 2{,}500$ (\%) & Median $\mathrm{ANOS}_0$ 
 \end{tabular}
 \\[2pt]
 {\footnotesize Station FAR $Y \sim \mathrm{Beta}(5, 46)$; Phase~I and Phase~II alarms come from one AR(1) score stream with lag-one correlation $\rho$. For each station, signals are counted in 4{,}000 non-overlapping Phase~II windows of $W = 50$ images. With $s$ signals, $\mathrm{ANOS}_0$ is estimated as $50 \times 4{,}000 / \max(s, 0.5)$, which caps the estimate at $400{,}000$ images for stations without signals. Under serial dependence, this rate-based measure need not equal the expected delay to the first signal from a fresh start; 1{,}500 stations per row (800 for $\rho = 0.1, 0.2$). Limits are not retuned.}
+\end{center}
+
+
+\subsection*{Table S4j. Stage 4 charts at $q = 0.99$ on synthetic accepted stations (analysis plan 6r, registered before running)}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrlllll@{}}
+\toprule
+$W$ / $n_{\mathrm{I}}$ & $N_{\mathrm{cal}}$ & $\Delta$ (pp) & Acc. (\%) & $\mathrm{D}_0$ & $k\sigma$ & Plug-in & $\mathrm{D}_2$ & $\mathrm{ANOS}_1$ $\mathrm{D}_0$ / $\mathrm{D}_2$ \\
+\midrule
+200 / 2{,}000 & 100 & $+0.0$ & 67.6 & 21.3 (20{,}625) & 24.2 (5{,}214) & 23.2 (5{,}266) & 24.2 (5{,}179) & 2{,}390 / 1{,}030 \\
+200 / 2{,}000 & 100 & $+0.5$ & 48.2 & 36.2 (5{,}121) & 22.8 (5{,}222) & 18.5 (5{,}873) & 21.3 (5{,}623) & 807 / 904 \\
+200 / 2{,}000 & 300 & $+0.0$ & 81.9 & 20.8 (9{,}230) & 21.8 (5{,}012) & 20.1 (5{,}344) & 23.6 (5{,}029) & 960 / 768 \\
+200 / 2{,}000 & 300 & $+0.5$ & 58.5 & 16.2 (9{,}490) & 19.7 (5{,}013) & 16.4 (5{,}166) & 17.7 (5{,}206) & 783 / 686 \\
+\midrule
+50 / 500 & 100 & $+0.0$ & 67.6 & 8.2 (42{,}713) & 33.7 (5{,}224) & 33.8 (5{,}196) & 17.0 (9{,}619) & 6{,}161 / 1{,}466 \\
+50 / 500 & 100 & $+0.5$ & 48.2 & 16.9 (12{,}615) & 31.0 (5{,}750) & 31.1 (5{,}606) & 23.6 (6{,}251) & 1{,}963 / 1{,}018 \\
+50 / 500 & 300 & $+0.0$ & 81.9 & 20.3 (6{,}918) & 29.2 (6{,}053) & 29.3 (5{,}933) & 28.0 (5{,}099) & 1{,}134 / 852 \\
+50 / 500 & 300 & $+0.5$ & 58.5 & 1.2 (24{,}920) & 25.4 (6{,}620) & 25.6 (6{,}265) & 17.5 (7{,}590) & 2{,}293 / 960 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize Entries: acceptance-weighted share (\%) of stations with $\mathrm{ANOS}_0 < 2{,}500$ images (weighted median $\mathrm{ANOS}_0$ in parentheses). Station FAR $f \sim \mathrm{Beta}(N + 1 - r, r)$ with $r = \lceil (N + 1) \cdot 0.99 \rceil$; for $\Delta = +0.5$~pp the mean is shifted with the same concentration. 4{,}000 stations per row, 200 Phase~I draws each. Stations are weighted by their probability of passing the rule of Table~S1g ($L = 2\%$, $\delta_A = 0.05$; $M_{\mathrm{ver}} = 400$ for $N_{\mathrm{cal}} = 100$ and $1{,}000$ for $300$). Each chart is tuned per row to the smallest grid value with weighted median $\mathrm{ANOS}_0 \ge 5{,}000$ images. $\mathrm{ANOS}_1$: weighted median of per-station medians after the FAR doubles. Registered decision rule (primary design $W = 200$, $\Delta = 0$): $\mathrm{D}_0 - \mathrm{D}_2 \ge 5$~pp at both $N_{\mathrm{cal}}$; not met (K2). No benchmark data are used.}
 \end{center}
 
 \end{document}

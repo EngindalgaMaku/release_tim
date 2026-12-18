@@ -41,6 +41,7 @@ Steps 1-3 and the draft outputs of step 4 were checked on 16 Dec 2026 in a clean
 | Monitoring | `analyze_w8_monitoring.py`, `run_extra_experiments.py` |
 | Stage 4 charts at a common minimum median ANOS0, all baseline cells (6p, re-run in sorted cell order as 6p-d1; Table S4f, Fig. 6b) | `run_matched_anos0.py` (writes `matched_anos0_6p_sorted.json`; the original 6p output `matched_anos0_6p.json` is kept for reference) |
 | Stage 4 charts for accepted stations only (6q, amendment 6q-d1; Table S4g, Fig. 6a) | `run_accepted_monitoring.py` (`--selftest` checks the acceptance weights without data) |
+| Stage 4 charts at q = 0.99 on synthetic accepted stations (6r, registered and pushed before running; Table S4j; no data needed) | `run_low_far_monitoring.py` (`--selftest` runs a small synthetic check without writing) |
 | AR(1) dependence sensitivity of the acceptance rule and the D2 chart (post-hoc, Tables S1h, S4i; no data needed) | `ar1_sensitivity.py`, `ar1_independent_calibration.py` |
 | Prior sensitivity of the acceptance rule: Jeffreys, flat and Clopper-Pearson (post-hoc, Table S1i; no data needed) | `prior_sensitivity.py` |
 | Table 5 (prediction-error decomposition) | `analyze_e24_budget.py` |
@@ -49,7 +50,7 @@ Steps 1-3 and the draft outputs of step 4 were checked on 16 Dec 2026 in a clean
 | Supplement tables in the earlier draft layout | `make_supplement.py`; draft figures: `make_tim_figures.py` |
 
 ## Supplement and figures
-`make_supplement.py` writes the supplement of the earlier archived draft. The submitted supplement, `paper/supplement.tex`, was edited by hand from that output: headings, table numbering and notes were revised, Table S2a was regrouped, and Tables S1f-S1i, S4h and S4i were added. The numbers in the added tables come from `acceptance_analytic.py` (S1f, S1g), `ar1_sensitivity.py` and `ar1_independent_calibration.py` (S1h, S4i) and `prior_sensitivity.py` (S1i). Table S4h describes the detector settings used in the scoring scripts and has no generating script. All other supplement tables carry the numbers produced by `make_supplement.py` from `results/`.
+`make_supplement.py` writes the supplement of the earlier archived draft. The submitted supplement, `paper/supplement.tex`, was edited by hand from that output: headings, table numbering and notes were revised, Table S2a was regrouped, and Tables S1f-S1i, S4h, S4i and S4j were added. The numbers in the added tables come from `acceptance_analytic.py` (S1f, S1g), `ar1_sensitivity.py` and `ar1_independent_calibration.py` (S1h, S4i), `prior_sensitivity.py` (S1i) and `run_low_far_monitoring.py` (S4j). Table S4h describes the detector settings used in the scoring scripts and has no generating script. All other supplement tables carry the numbers produced by `make_supplement.py` from `results/`.
 
 The figures of the manuscript are produced by `review_figures.py`. They match the submitted figures in content and layout; small text-rendering differences can occur between matplotlib versions. `make_tim_figures.py` produces the earlier draft layout.
 
