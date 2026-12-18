@@ -34,7 +34,7 @@ Steps 1-3 and the draft outputs of step 4 were checked on 16 Dec 2026 in a clean
 | Contamination | `analyze_w11_contamination.py`; fixed-k follow-up (post-hoc, 6k, Table S3c): `run_k_contamination.py` |
 | Controlled perturbations / re-referencing | `analyze_g2.py`, `audit_m2_g2.py` |
 | MVTec AD 2 oracle recall and score-space WCP diagnostics (post-hoc, Table S2c) | `run_extra_experiments.py` |
-| Matched-FAR regular-vs-shift control (post-hoc, registered as 6j, Table S2d) | `run_b1_matched_far_control.py` |
+| Paired regular-vs-shift recall at condition-specific P90 thresholds (post-hoc, registered as 6j, Table S2d) | `run_b1_matched_far_control.py` |
 | Station acceptance rule (post-hoc, registered as 6l, Tables 2, S1d, S1e) | `run_acceptance_rule.py --part AB` (the default `--part A` recomputes only part A and keeps a stored part B) |
 | Stage 3-4 with disjoint Hybrid Gate (6m, 6n; Table S4d) | `run_gate_dj_stage34.py`, `run_gate_dj_w8_split.py`, `run_gate_dj_pchart.py` |
 | Detector AUROC vs published (6o, Table S4e) | `run_auroc_table.py`; published-protocol reproductions: AnomalyDINO with the authors' code (github.com/dammsi/AnomalyDINO; `run_anomalydino.py --shots 1 2 4 8 16 --num_seeds 3 --preprocess agnostic --faiss_on_cpu`, DINOv2 ViT-S/14 at 448 px; VisA official 1cls split via `prepare_visa_1cls.py`), PaDiM and PatchCore with `run_padim_anomalib.py`, `run_patchcore_anomalib.py` (anomalib 2.7.1) |
